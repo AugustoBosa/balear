@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="pt-BR" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funda de Rami</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E6ECE4; --grid:rgba(24,48,42,.07); --grid2:rgba(24,48,42,.13);
+  --panel:#F5F7F2; --ink:#18302A; --muted:#4E6359; --line:#C3D1C6;
+  --rami:#B8975A; --rami-d:#7E6230; --mark:#A87800; --warn:#C2410C; --ok:#1F7A4D;
+  --display:"Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --body:"Atkinson Hyperlegible", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15302A; --grid:rgba(236,239,230,.05); --grid2:rgba(236,239,230,.10);
+    --panel:#1C3B33; --ink:#ECEFE6; --muted:#A9B9AE; --line:#2F5A4D;
+    --rami:#D8C192; --rami-d:#A58B57; --mark:#F2C230; --warn:#FF8A66; --ok:#5FD39A;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15302A; --grid:rgba(236,239,230,.05); --grid2:rgba(236,239,230,.10);
+  --panel:#1C3B33; --ink:#ECEFE6; --muted:#A9B9AE; --line:#2F5A4D;
+  --rami:#D8C192; --rami-d:#A58B57; --mark:#F2C230; --warn:#FF8A66; --ok:#5FD39A;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); font:17px/1.6 var(--body);
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),
+    linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+}
+main{max-width:1000px;margin:0 auto;padding:0 16px 80px}
+h1,h2,h3{font-family:var(--display);line-height:1;margin:0;letter-spacing:.01em}
+h1{font-size:clamp(56px,13vw,132px);font-weight:900;text-transform:uppercase}
+h2{font-size:clamp(34px,6vw,52px);font-weight:900;text-transform:uppercase;margin-bottom:14px}
+h3{font-size:28px;font-weight:700;text-transform:uppercase;margin-bottom:8px}
+p{margin:0 0 12px}
+a{color:inherit}
+.mono,.m{font-family:var(--mono)}
+.m{color:var(--mark);font-weight:700;white-space:nowrap}
+.muted{color:var(--muted)}
+section{margin-top:72px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+svg{display:block;max-width:100%;height:auto}
+svg text{font-family:var(--mono)}
+.warn{color:var(--warn);font-weight:700}
+.okc{color:var(--ok);font-weight:700}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+
+/* hero */
+header.hero{padding:48px 0 0}
+.hero h1 span{color:var(--rami)}
+.hero .lead{font-size:20px;max-width:640px;margin-top:14px}
+.ruler{height:34px;margin:28px 0 0;border-top:2px solid var(--mark);
+  background:
+    repeating-linear-gradient(90deg,var(--mark) 0 2px,transparent 2px 60px) top/100% 22px no-repeat,
+    repeating-linear-gradient(90deg,var(--mark) 0 1px,transparent 1px 12px) top/100% 10px no-repeat;
+  opacity:.8}
+.label-card{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px}
+.label-card div{border-left:3px solid var(--rami);padding:4px 12px}
+.label-card b{display:block;font-family:var(--mono);font-size:20px}
+.label-card small{color:var(--muted)}
+
+/* calc */
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:18px}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:700}
+label.f span{font-weight:400;color:var(--muted);font-size:14px}
+input,select{font:inherit;font-family:var(--mono);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:10px 12px;min-height:44px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:700 15px var(--body);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:10px 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed="true"],.btn.primary{background:var(--rami);color:#1b1407;border-color:var(--rami)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:500}
+td.n{font-family:var(--mono);font-weight:700;color:var(--mark);white-space:nowrap}
+.meter{height:16px;border-radius:3px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.meter i{display:block;height:100%;background:var(--rami);transition:width .4s}
+.meter.over i{background:var(--warn)}
+.alert{border-left:4px solid var(--warn);padding:10px 14px;margin-top:12px;background:color-mix(in srgb,var(--warn) 10%,transparent)}
+.alert:empty{display:none}
+.tablewrap{overflow-x:auto}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.gallery svg{max-height:360px;margin:0 auto}
+.js .gallery{display:none}
+.nojs .player,.nojs #segBraid,.nojs .themebtn,.nojs .calc-grid{display:none}
+.js .nojs-only{display:none}
+.anim .r0{animation:r0 12s infinite}@keyframes r0{0%,4.2%{opacity:0}7.2%,92%{opacity:1}100%{opacity:0}}.anim .r1{animation:r1 12s infinite}@keyframes r1{0%,12.5%{opacity:0}15.5%,92%{opacity:1}100%{opacity:0}}.anim .r2{animation:r2 12s infinite}@keyframes r2{0%,20.8%{opacity:0}23.8%,92%{opacity:1}100%{opacity:0}}.anim .r3{animation:r3 12s infinite}@keyframes r3{0%,29.2%{opacity:0}32.2%,92%{opacity:1}100%{opacity:0}}.anim .r4{animation:r4 12s infinite}@keyframes r4{0%,37.5%{opacity:0}40.5%,92%{opacity:1}100%{opacity:0}}.anim .r5{animation:r5 12s infinite}@keyframes r5{0%,45.8%{opacity:0}48.8%,92%{opacity:1}100%{opacity:0}}.anim .r6{animation:r6 12s infinite}@keyframes r6{0%,54.2%{opacity:0}57.2%,92%{opacity:1}100%{opacity:0}}.anim .r7{animation:r7 12s infinite}@keyframes r7{0%,62.5%{opacity:0}65.5%,92%{opacity:1}100%{opacity:0}}.anim .r8{animation:r8 12s infinite}@keyframes r8{0%,70.8%{opacity:0}73.8%,92%{opacity:1}100%{opacity:0}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 5s infinite}
+.d2{animation-name:draw2}
+@keyframes draw{0%{stroke-dashoffset:1}35%,100%{stroke-dashoffset:0}}
+@keyframes draw2{0%,35%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}
+.pop{opacity:0;animation:pop 5s infinite}
+@keyframes pop{0%,62%{opacity:0}68%,95%{opacity:1}100%{opacity:0}}
+.whipg{transform-origin:283px 110px;animation:whip 1.6s infinite}
+@keyframes whip{0%{transform:rotate(0)}35%{transform:rotate(-35deg)}55%{transform:rotate(18deg)}62%{transform:rotate(4deg)}100%{transform:rotate(0)}}
+.spark{opacity:0;animation:spark 1.6s infinite}
+@keyframes spark{0%,55%{opacity:0}60%{opacity:1}70%,100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.draw{stroke-dashoffset:0}.pop{opacity:1}}
+/* braid player */
+.player{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:20px;align-items:start}
+@media (max-width:700px){.player{grid-template-columns:1fr}}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px}
+.stage svg{margin:0 auto;max-height:470px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.say{font-size:19px;min-height:5.2em;border-left:4px solid var(--mark);padding:6px 14px}
+.say .dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-1px;margin-right:4px;border:1px solid rgba(0,0,0,.35)}
+.legend{font-size:14px;color:var(--muted)}
+.legend svg{display:inline;vertical-align:middle}
+
+/* steps */
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps>li{counter-increment:s;display:grid;grid-template-columns:64px 1fr;gap:16px;padding:26px 0;border-top:1px solid var(--line)}
+ol.steps>li::before{content:counter(s);font:900 64px/0.85 var(--display);color:var(--rami)}
+@media (max-width:600px){ol.steps>li{grid-template-columns:1fr}ol.steps>li::before{font-size:48px}}
+.time{font-family:var(--mono);font-size:13px;color:var(--muted);margin-bottom:6px}
+.fig{margin:14px 0;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px}
+.fig figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+ul.tight{margin:6px 0 12px;padding-left:20px}
+ul.tight li{margin:4px 0}
+.tip{border-left:4px solid var(--ok);padding:8px 14px;margin:10px 0;background:color-mix(in srgb,var(--ok) 8%,transparent)}
+.danger{border-left:4px solid var(--warn);padding:8px 14px;margin:10px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.check li{list-style:none;margin:6px 0}
+.check{padding-left:0}
+.check input{width:22px;height:22px;min-height:0;vertical-align:-5px;margin-right:8px;accent-color:var(--rami)}
+.themebtn{position:fixed;top:12px;right:12px;z-index:5}
+footer{margin-top:60px;color:var(--muted);font-size:14px}
+
+/* motion */
+.spin{transform-origin:100px 100px;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.coreIn{animation:coreIn 4s ease-in-out infinite}
+@keyframes coreIn{0%,15%{transform:translateX(-90px);opacity:0}40%,85%{transform:none;opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+@media print{
+  body{background:#fff;color:#000}
+  .themebtn,.controls,.player .stage,.seg,#popper,.noprint{display:none!important}
+  section{margin-top:24px;break-inside:avoid-page}
+  .panel,.fig{border-color:#999}
+}
+</style>
+</head>
+<body>
+<button class="btn themebtn noprint" id="themeBtn" type="button" aria-label="Alternar tema claro ou escuro">◐ Tema</button>
+<main>
+
+<header class="hero">
+  <div class="eyebrow">Guia de bancada · funda balear trançada</div>
+  <h1>Funda de <span>rami</span></h1>
+  <p class="lead">Do rolo de barbante até a ponta que estala. Digite sua altura na calculadora e todas as medidas desta página mudam para o seu tamanho.</p>
+  <div class="ruler" aria-hidden="true"></div>
+  <div class="label-card">
+    <div><b>REF 3225</b><small>Barbante Itimura Têxtil</small></div>
+    <div><b>100% rami</b><small>fibra longa, forte, desfia bem na ponta</small></div>
+    <div><b>Tex 990</b><small>0,99 g por metro · ≈ 1,1 mm de diâmetro</small></div>
+    <div><b>30 m</b><small>dá para 1 funda com folga para treino</small></div>
+  </div>
+</header>
+
+<section id="anatomia">
+  <div class="eyebrow">Visão geral</div>
+  <h2>Anatomia da sua funda</h2>
+  <p>Medidas da altura que está na calculadora. A corda fica mais grossa perto da bolsa e afina até a ponta. Isso dá peso onde a pedra está e faz a ponta andar mais rápido, como um chicote.</p>
+  <div class="fig"><svg id="anat" viewBox="0 0 1000 250" role="img" aria-label="Desenho da funda com medidas"><g><path d="M63.80952380952381 100 C10 60 10 140 63.80952380952381 100" stroke="var(--rami)" stroke-width="7" fill="none" stroke-linecap="round"></path><path d="M63.80952380952381 100 C10 60 10 140 63.80952380952381 100" stroke="var(--rami-d)" stroke-width="7" fill="none" stroke-dasharray="4 6" opacity="0.6"></path><path d="M63.80952380952381 100H359.04761904761904" stroke="var(--rami)" stroke-width="8" fill="none" stroke-linecap="round"></path><path d="M63.80952380952381 100H359.04761904761904" stroke="var(--rami-d)" stroke-width="8" fill="none" stroke-dasharray="4 6" opacity="0.6"></path><path d="M359.04761904761904 100H430.4761904761905" stroke="var(--rami)" stroke-width="11" fill="none" stroke-linecap="round"></path><path d="M359.04761904761904 100H430.4761904761905" stroke="var(--rami-d)" stroke-width="11" fill="none" stroke-dasharray="4 6" opacity="0.6"></path><path d="M430.4761904761905 100C450.4761904761905 50 467.6190476190476 50 487.6190476190476 100" stroke="var(--rami)" stroke-width="6" fill="none" stroke-linecap="round"></path><path d="M430.4761904761905 100C450.4761904761905 50 467.6190476190476 50 487.6190476190476 100" stroke="var(--rami-d)" stroke-width="6" fill="none" stroke-dasharray="4 6" opacity="0.6"></path><path d="M430.4761904761905 100C450.4761904761905 150 467.6190476190476 150 487.6190476190476 100" stroke="var(--rami)" stroke-width="6" fill="none" stroke-linecap="round"></path><path d="M430.4761904761905 100C450.4761904761905 150 467.6190476190476 150 487.6190476190476 100" stroke="var(--rami-d)" stroke-width="6" fill="none" stroke-dasharray="4 6" opacity="0.6"></path><ellipse cx="459.04761904761904" cy="100" rx="19.047619047619037" ry="16" fill="var(--muted)"></ellipse><path d="M487.6190476190476 100H582.8571428571429" stroke="var(--rami)" stroke-width="11" fill="none" stroke-linecap="round"></path><path d="M487.6190476190476 100H582.8571428571429" stroke="var(--rami-d)" stroke-width="11" fill="none" stroke-dasharray="4 6" opacity="0.6"></path><path d="M582.8571428571429 100H773.3333333333333" stroke="var(--rami)" stroke-width="8" fill="none" stroke-linecap="round"></path><path d="M582.8571428571429 100H773.3333333333333" stroke="var(--rami-d)" stroke-width="8" fill="none" stroke-dasharray="4 6" opacity="0.6"></path><path d="M773.3333333333333 100H797.1428571428571" stroke="var(--rami)" stroke-width="8" fill="none" stroke-linecap="round"></path><path d="M773.3333333333333 100H797.1428571428571" stroke="var(--rami-d)" stroke-width="8" fill="none" stroke-dasharray="3 5" opacity="0.6"></path><path d="M797.1428571428571 100H820.9523809523808" stroke="var(--rami)" stroke-width="6.9" fill="none" stroke-linecap="round"></path><path d="M797.1428571428571 100H820.9523809523808" stroke="var(--rami-d)" stroke-width="6.9" fill="none" stroke-dasharray="3 5" opacity="0.6"></path><path d="M820.9523809523808 100H844.7619047619047" stroke="var(--rami)" stroke-width="5.8" fill="none" stroke-linecap="round"></path><path d="M820.9523809523808 100H844.7619047619047" stroke="var(--rami-d)" stroke-width="5.8" fill="none" stroke-dasharray="3 5" opacity="0.6"></path><path d="M844.7619047619047 100H868.5714285714284" stroke="var(--rami)" stroke-width="4.699999999999999" fill="none" stroke-linecap="round"></path><path d="M844.7619047619047 100H868.5714285714284" stroke="var(--rami-d)" stroke-width="4.699999999999999" fill="none" stroke-dasharray="3 5" opacity="0.6"></path><path d="M868.5714285714284 100H892.3809523809523" stroke="var(--rami)" stroke-width="3.5999999999999996" fill="none" stroke-linecap="round"></path><path d="M868.5714285714284 100H892.3809523809523" stroke="var(--rami-d)" stroke-width="3.5999999999999996" fill="none" stroke-dasharray="3 5" opacity="0.6"></path><circle cx="892.3809523809523" cy="100" r="9" fill="var(--rami-d)"></circle><path d="M901.3809523809523 100H916.1904761904761" stroke="var(--rami)" stroke-width="3" fill="none" stroke-linecap="round"></path><path d="M901.3809523809523 100H916.1904761904761" stroke="var(--rami-d)" stroke-width="3" fill="none" stroke-dasharray="2 3" opacity="0.6"></path><path d="M916.1904761904761 100L939.9999999999999 90" stroke="var(--rami)" stroke-width="1.5" fill="none"></path><path d="M916.1904761904761 100L939.9999999999999 95" stroke="var(--rami)" stroke-width="1.5" fill="none"></path><path d="M916.1904761904761 100L939.9999999999999 100" stroke="var(--rami)" stroke-width="1.5" fill="none"></path><path d="M916.1904761904761 100L939.9999999999999 105" stroke="var(--rami)" stroke-width="1.5" fill="none"></path><path d="M916.1904761904761 100L939.9999999999999 110" stroke="var(--rami)" stroke-width="1.5" fill="none"></path><text x="40" y="52" text-anchor="start" fill="var(--muted)" font-size="13">laço</text><text x="247.14285714285714" y="78" text-anchor="middle" fill="var(--muted)" font-size="13">corda de retenção</text><text x="459.04761904761904" y="48" text-anchor="middle" fill="var(--muted)" font-size="13">bolsa</text><text x="690" y="78" text-anchor="middle" fill="var(--muted)" font-size="13">corda de soltura</text><text x="892.3809523809523" y="56" text-anchor="middle" fill="var(--muted)" font-size="13">nó</text><text x="939.9999999999999" y="78" text-anchor="end" fill="var(--muted)" font-size="13">chicote</text><path d="M359.04761904761904 156V148H582.8571428571429V156" stroke="var(--ok)" stroke-width="2" fill="none"></path><text x="470.95238095238096" y="172" text-anchor="middle" fill="var(--ok)" font-size="13">+ alma (mais grossa)</text><path d="M773.3333333333333 156V148H892.3809523809523V156" stroke="var(--ok)" stroke-width="2" fill="none"></path><text x="832.8571428571428" y="172" text-anchor="middle" fill="var(--ok)" font-size="13">afina 25</text><path d="M63.80952380952381 184V196M63.80952380952381 190H430.4761904761905M430.4761904761905 184V196" stroke="var(--mark)" stroke-width="2" fill="none"></path><text x="247.14285714285714" y="212" text-anchor="middle" fill="var(--mark)" font-size="14">77 cm</text><path d="M430.4761904761905 184V196M430.4761904761905 190H487.6190476190476M487.6190476190476 184V196" stroke="var(--mark)" stroke-width="2" fill="none"></path><text x="459.04761904761904" y="212" text-anchor="middle" fill="var(--mark)" font-size="14">12</text><path d="M487.6190476190476 184V196M487.6190476190476 190H892.3809523809523M892.3809523809523 184V196" stroke="var(--mark)" stroke-width="2" fill="none"></path><text x="690" y="212" text-anchor="middle" fill="var(--mark)" font-size="14">85 cm</text><path d="M892.3809523809523 184V196M892.3809523809523 190H939.9999999999999M939.9999999999999 184V196" stroke="var(--mark)" stroke-width="2" fill="none"></path><text x="916.1904761904761" y="212" text-anchor="middle" fill="var(--mark)" font-size="14">10</text><text x="500" y="242" text-anchor="middle" fill="var(--muted)" font-size="13">total do laço à ponta ≈ 189 cm · espessura ≈ 3,5 mm</text></g></svg></div>
+</section>
+
+<section id="calc">
+  <div class="eyebrow">Passo 0 · antes de cortar</div>
+  <h2>Calculadora de corte</h2>
+  <div class="panel">
+    <p class="nojs-only alert" style="border-color:var(--mark)">Este visualizador não roda a calculadora. Medidas abaixo para <b>1,75 m</b>, trança redonda de 4, 2 barbantes por fio e 2 almas. Para calcular a sua altura, abra o arquivo no navegador (Chrome) do celular ou do PC.</p>
+    <div class="calc-grid">
+      <label class="f">Sua altura (cm)
+        <input id="h" type="number" min="120" max="215" step="1" value="175" inputmode="numeric">
+        <span>Corda = altura × 0,44 (ombro até a ponta dos dedos)</span>
+      </label>
+      <div class="f"><b>Tipo de trança</b>
+        <div class="seg" id="segType" role="group" aria-label="Tipo de trança">
+          <button type="button" data-v="3">3 fios</button>
+          <button type="button" data-v="4" aria-pressed="true">4 redonda</button>
+          <button type="button" data-v="8">8 redonda</button>
+        </div>
+      </div>
+      <div class="f"><b>Barbantes por fio</b>
+        <div class="seg" id="segPly" role="group" aria-label="Barbantes por fio">
+          <button type="button" data-v="1">1</button>
+          <button type="button" data-v="2" aria-pressed="true">2</button>
+          <button type="button" data-v="3">3</button>
+        </div>
+        <span class="muted" style="font-size:14px">Cada "fio" da trança pode ser 1, 2 ou 3 barbantes lado a lado.</span>
+      </div>
+      <div class="f"><b>Alma extra (engrossar)</b>
+        <div class="seg" id="segCore" role="group" aria-label="Fios de alma extra">
+          <button type="button" data-v="0">nenhuma</button>
+          <button type="button" data-v="2" aria-pressed="true">2 fios</button>
+          <button type="button" data-v="4">4 fios</button>
+        </div>
+        <span class="muted" style="font-size:14px">Fios escondidos no centro, só perto da bolsa.</span>
+      </div>
+    </div>
+
+    <div class="tablewrap"><table>
+      <thead><tr><th>O que cortar</th><th>Qtd.</th><th>Comprimento</th><th>Para quê</th></tr></thead>
+      <tbody>
+        <tr><td>Fios da trança</td><td class="n"><span data-c="ends">8</span> pedaços</td><td class="n"><span data-c="L">275</span> cm</td><td><span data-c="N">4</span> fios × <span data-c="p">2</span> barbante(s). Toda a funda, do laço à ponta.</td></tr>
+        <tr data-show="cores"><td>Alma (engrossar)</td><td class="n"><span data-c="corePieces">4</span> pedaços</td><td class="n">22 cm</td><td>Metade antes da bolsa, metade depois.</td></tr>
+        <tr><td>Amarração do laço</td><td class="n">1 pedaço</td><td class="n">60 cm</td><td>Enrolar e travar a junta do laço do dedo.</td></tr>
+        <tr><td><b>Total usado</b></td><td></td><td class="n"><span data-c="totalM">23,5</span> m</td><td>Sobra: <b data-c="leftM">6,5</b> m do rolo de 30 m.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="meter" id="meter"><i></i></div>
+    <div class="muted" style="font-size:14px">Uso do rolo de 30 m · espessura da corda ≈ <b class="m"><span data-c="diam">3,5</span> mm</b> (<b class="m"><span data-c="diamCore">3,9</span> mm</b> com alma)</div>
+    <div class="alert" id="alert" role="status"></div>
+
+    <h3 style="margin-top:22px">Medidas finais da funda</h3>
+    <div class="tablewrap"><table>
+      <tbody>
+        <tr><td>Laço do dedo</td><td class="n">10 cm trançado → 5 cm dobrado</td></tr>
+        <tr><td>Corda de retenção (laço até a bolsa)</td><td class="n"><span data-c="ret">77</span> cm</td></tr>
+        <tr><td>Bolsa fendida</td><td class="n">12 cm</td></tr>
+        <tr><td>Corda de soltura (bolsa até o nó)</td><td class="n"><span data-c="rel">85</span> cm</td></tr>
+        <tr><td>Afinamento (dentro da soltura, no fim)</td><td class="n">últimos 25 cm</td></tr>
+        <tr><td>Ponta de chicote (depois do nó)</td><td class="n">10 cm</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="trancas">
+  <div class="eyebrow">Aprenda o movimento antes de cortar</div>
+  <h2>As três tranças</h2>
+  <p>Pratique 10 cm com sobras de barbante. Cada cor é um fio. Linha <b>cheia e grossa</b> = o fio passa <b>por cima</b>. Linha <b>clara e fina</b> = o fio passa <b>por trás</b>.</p>
+  <div class="seg noprint" id="segBraid" role="tablist" aria-label="Escolher trança" style="margin-bottom:14px">
+    <button type="button" data-v="3">3 fios (chata)</button>
+    <button type="button" data-v="4" aria-pressed="true">4 redonda</button>
+    <button type="button" data-v="8">8 redonda</button>
+    <button type="button" data-v="f4">4 chata (bolsa)</button>
+  </div>
+<div class="gallery anim"><figure class="fig"><h3>3 fios (chata)</h3><svg viewBox="0 0 220 470" role="img" aria-label="Trança 3 fios (chata)"><rect x="40" y="14" width="140" height="14" rx="3" fill="var(--rami-d)"/><path d="M76 26V30" stroke="#E4572E" stroke-width="7" stroke-linecap="round"></path><path d="M110 26V30" stroke="#2F80ED" stroke-width="7" stroke-linecap="round"></path><path d="M144 26V30" stroke="#F2C230" stroke-width="7" stroke-linecap="round"></path><g class="r r0"><g></g><g><path d="M76 30C76 53 76 53 76 76" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M76 30C76 53 76 53 76 76" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M110 30C110 53 144 53 144 76" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M110 30C110 53 144 53 144 76" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M144 30C144 53 110 53 110 76" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M144 30C144 53 110 53 110 76" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r1"><g></g><g><path d="M110 76C110 99 76 99 76 122" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M110 76C110 99 76 99 76 122" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M144 76C144 99 144 99 144 122" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M144 76C144 99 144 99 144 122" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M76 76C76 99 110 99 110 122" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M76 76C76 99 110 99 110 122" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r2"><g></g><g><path d="M76 122C76 145 76 145 76 168" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M76 122C76 145 76 145 76 168" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M110 122C110 145 144 145 144 168" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M110 122C110 145 144 145 144 168" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M144 122C144 145 110 145 110 168" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M144 122C144 145 110 145 110 168" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r3"><g></g><g><path d="M110 168C110 191 76 191 76 214" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M110 168C110 191 76 191 76 214" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M144 168C144 191 144 191 144 214" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M144 168C144 191 144 191 144 214" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M76 168C76 191 110 191 110 214" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M76 168C76 191 110 191 110 214" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r4"><g></g><g><path d="M76 214C76 237 76 237 76 260" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M76 214C76 237 76 237 76 260" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M110 214C110 237 144 237 144 260" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M110 214C110 237 144 237 144 260" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M144 214C144 237 110 237 110 260" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M144 214C144 237 110 237 110 260" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r5"><g></g><g><path d="M110 260C110 283 76 283 76 306" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M110 260C110 283 76 283 76 306" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M144 260C144 283 144 283 144 306" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M144 260C144 283 144 283 144 306" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M76 260C76 283 110 283 110 306" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M76 260C76 283 110 283 110 306" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r6"><g></g><g><path d="M76 306C76 329 76 329 76 352" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M76 306C76 329 76 329 76 352" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M110 306C110 329 144 329 144 352" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M110 306C110 329 144 329 144 352" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M144 306C144 329 110 329 110 352" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M144 306C144 329 110 329 110 352" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r7"><g></g><g><path d="M110 352C110 375 76 375 76 398" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M110 352C110 375 76 375 76 398" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M144 352C144 375 144 375 144 398" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M144 352C144 375 144 375 144 398" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M76 352C76 375 110 375 110 398" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M76 352C76 375 110 375 110 398" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r8"><g></g><g><path d="M76 398C76 421 76 421 76 444" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M76 398C76 421 76 421 76 444" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M110 398C110 421 144 421 144 444" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M110 398C110 421 144 421 144 444" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M144 398C144 421 110 421 110 444" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M144 398C144 421 110 421 110 444" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g></svg><figcaption>Ponta direita por cima do meio. Depois ponta esquerda por cima do meio.</figcaption></figure><figure class="fig"><h3>Redonda de 4</h3><svg viewBox="0 0 220 470" role="img" aria-label="Trança Redonda de 4"><rect x="40" y="14" width="140" height="14" rx="3" fill="var(--rami-d)"/><path d="M59 26V30" stroke="#E4572E" stroke-width="7" stroke-linecap="round"></path><path d="M93 26V30" stroke="#2F80ED" stroke-width="7" stroke-linecap="round"></path><path d="M127 26V30" stroke="#F2C230" stroke-width="7" stroke-linecap="round"></path><path d="M161 26V30" stroke="#8D6E4A" stroke-width="7" stroke-linecap="round"></path><g class="r r0"><g><path d="M161 30C161 41.5 76 41.5 76 53" stroke="#8D6E4A" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><g><path d="M59 30C59 53 59 53 59 76" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M59 30C59 53 59 53 59 76" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M93 30C93 53 93 53 93 76" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M93 30C93 53 93 53 93 76" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M127 30C127 53 161 53 161 76" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M127 30C127 53 161 53 161 76" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M76 53C76 64.5 127 64.5 127 76" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M76 53C76 64.5 127 64.5 127 76" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r1"><g><path d="M59 76C59 87.5 144 87.5 144 99" stroke="#E4572E" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><g><path d="M93 76C93 99 59 99 59 122" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M93 76C93 99 59 99 59 122" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M127 76C127 99 127 99 127 122" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M127 76C127 99 127 99 127 122" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M161 76C161 99 161 99 161 122" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M161 76C161 99 161 99 161 122" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M144 99C144 110.5 93 110.5 93 122" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M144 99C144 110.5 93 110.5 93 122" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r2"><g><path d="M161 122C161 133.5 76 133.5 76 145" stroke="#F2C230" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><g><path d="M59 122C59 145 59 145 59 168" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M59 122C59 145 59 145 59 168" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M93 122C93 145 93 145 93 168" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M93 122C93 145 93 145 93 168" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M127 122C127 145 161 145 161 168" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M127 122C127 145 161 145 161 168" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M76 145C76 156.5 127 156.5 127 168" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M76 145C76 156.5 127 156.5 127 168" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r3"><g><path d="M59 168C59 179.5 144 179.5 144 191" stroke="#2F80ED" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><g><path d="M93 168C93 191 59 191 59 214" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M93 168C93 191 59 191 59 214" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M127 168C127 191 127 191 127 214" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M127 168C127 191 127 191 127 214" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M161 168C161 191 161 191 161 214" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M161 168C161 191 161 191 161 214" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M144 191C144 202.5 93 202.5 93 214" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M144 191C144 202.5 93 202.5 93 214" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r4"><g><path d="M161 214C161 225.5 76 225.5 76 237" stroke="#8D6E4A" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><g><path d="M59 214C59 237 59 237 59 260" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M59 214C59 237 59 237 59 260" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M93 214C93 237 93 237 93 260" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M93 214C93 237 93 237 93 260" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M127 214C127 237 161 237 161 260" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M127 214C127 237 161 237 161 260" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M76 237C76 248.5 127 248.5 127 260" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M76 237C76 248.5 127 248.5 127 260" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r5"><g><path d="M59 260C59 271.5 144 271.5 144 283" stroke="#E4572E" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><g><path d="M93 260C93 283 59 283 59 306" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M93 260C93 283 59 283 59 306" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M127 260C127 283 127 283 127 306" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M127 260C127 283 127 283 127 306" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M161 260C161 283 161 283 161 306" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M161 260C161 283 161 283 161 306" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M144 283C144 294.5 93 294.5 93 306" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M144 283C144 294.5 93 294.5 93 306" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r6"><g><path d="M161 306C161 317.5 76 317.5 76 329" stroke="#F2C230" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><g><path d="M59 306C59 329 59 329 59 352" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M59 306C59 329 59 329 59 352" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M93 306C93 329 93 329 93 352" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M93 306C93 329 93 329 93 352" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M127 306C127 329 161 329 161 352" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M127 306C127 329 161 329 161 352" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M76 329C76 340.5 127 340.5 127 352" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M76 329C76 340.5 127 340.5 127 352" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r7"><g><path d="M59 352C59 363.5 144 363.5 144 375" stroke="#2F80ED" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><g><path d="M93 352C93 375 59 375 59 398" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M93 352C93 375 59 375 59 398" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M127 352C127 375 127 375 127 398" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M127 352C127 375 127 375 127 398" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M161 352C161 375 161 375 161 398" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M161 352C161 375 161 375 161 398" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M144 375C144 386.5 93 386.5 93 398" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M144 375C144 386.5 93 386.5 93 398" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r8"><g><path d="M161 398C161 409.5 76 409.5 76 421" stroke="#8D6E4A" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><g><path d="M59 398C59 421 59 421 59 444" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M59 398C59 421 59 421 59 444" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M93 398C93 421 93 421 93 444" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M93 398C93 421 93 421 93 444" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M127 398C127 421 161 421 161 444" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M127 398C127 421 161 421 161 444" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M76 421C76 432.5 127 432.5 127 444" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M76 421C76 432.5 127 432.5 127 444" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g></svg><figcaption>2 fios em cada mão. Ponta de fora: por trás de 2, volta por cima de 1. Alterna os lados.</figcaption></figure><figure class="fig"><h3>Redonda de 8</h3><svg viewBox="0 0 220 470" role="img" aria-label="Trança Redonda de 8"><rect x="40" y="14" width="140" height="14" rx="3" fill="var(--rami-d)"/><path d="M33 26V30" stroke="#E4572E" stroke-width="7" stroke-linecap="round"></path><path d="M55 26V30" stroke="#2F80ED" stroke-width="7" stroke-linecap="round"></path><path d="M77 26V30" stroke="#F2C230" stroke-width="7" stroke-linecap="round"></path><path d="M99 26V30" stroke="#8D6E4A" stroke-width="7" stroke-linecap="round"></path><path d="M121 26V30" stroke="#2BB673" stroke-width="7" stroke-linecap="round"></path><path d="M143 26V30" stroke="#C04FD8" stroke-width="7" stroke-linecap="round"></path><path d="M165 26V30" stroke="#FF9F1C" stroke-width="7" stroke-linecap="round"></path><path d="M187 26V30" stroke="#7FD6E6" stroke-width="7" stroke-linecap="round"></path><g class="r r0"><g><path d="M187 30C187 41.5 66 41.5 66 53" stroke="#7FD6E6" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><g><path d="M33 30C33 53 33 53 33 76" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M33 30C33 53 33 53 33 76" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M55 30C55 53 55 53 55 76" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M55 30C55 53 55 53 55 76" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M77 30C77 53 77 53 77 76" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M77 30C77 53 77 53 77 76" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M99 30C99 53 99 53 99 76" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M99 30C99 53 99 53 99 76" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M121 30C121 53 143 53 143 76" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M121 30C121 53 143 53 143 76" stroke="#2BB673" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M143 30C143 53 165 53 165 76" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M143 30C143 53 165 53 165 76" stroke="#C04FD8" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M165 30C165 53 187 53 187 76" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M165 30C165 53 187 53 187 76" stroke="#FF9F1C" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M66 53C66 64.5 121 64.5 121 76" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M66 53C66 64.5 121 64.5 121 76" stroke="#7FD6E6" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r1"><g><path d="M33 76C33 87.5 154 87.5 154 99" stroke="#E4572E" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><g><path d="M55 76C55 99 33 99 33 122" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M55 76C55 99 33 99 33 122" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M77 76C77 99 55 99 55 122" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M77 76C77 99 55 99 55 122" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M99 76C99 99 77 99 77 122" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M99 76C99 99 77 99 77 122" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M121 76C121 99 121 99 121 122" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M121 76C121 99 121 99 121 122" stroke="#7FD6E6" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M143 76C143 99 143 99 143 122" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M143 76C143 99 143 99 143 122" stroke="#2BB673" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M165 76C165 99 165 99 165 122" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M165 76C165 99 165 99 165 122" stroke="#C04FD8" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M187 76C187 99 187 99 187 122" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M187 76C187 99 187 99 187 122" stroke="#FF9F1C" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M154 99C154 110.5 99 110.5 99 122" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M154 99C154 110.5 99 110.5 99 122" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r2"><g><path d="M187 122C187 133.5 66 133.5 66 145" stroke="#FF9F1C" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><g><path d="M33 122C33 145 33 145 33 168" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M33 122C33 145 33 145 33 168" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M55 122C55 145 55 145 55 168" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M55 122C55 145 55 145 55 168" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M77 122C77 145 77 145 77 168" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M77 122C77 145 77 145 77 168" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M99 122C99 145 99 145 99 168" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M99 122C99 145 99 145 99 168" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M121 122C121 145 143 145 143 168" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M121 122C121 145 143 145 143 168" stroke="#7FD6E6" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M143 122C143 145 165 145 165 168" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M143 122C143 145 165 145 165 168" stroke="#2BB673" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M165 122C165 145 187 145 187 168" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M165 122C165 145 187 145 187 168" stroke="#C04FD8" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M66 145C66 156.5 121 156.5 121 168" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M66 145C66 156.5 121 156.5 121 168" stroke="#FF9F1C" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r3"><g><path d="M33 168C33 179.5 154 179.5 154 191" stroke="#2F80ED" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><g><path d="M55 168C55 191 33 191 33 214" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M55 168C55 191 33 191 33 214" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M77 168C77 191 55 191 55 214" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M77 168C77 191 55 191 55 214" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M99 168C99 191 77 191 77 214" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M99 168C99 191 77 191 77 214" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M121 168C121 191 121 191 121 214" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M121 168C121 191 121 191 121 214" stroke="#FF9F1C" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M143 168C143 191 143 191 143 214" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M143 168C143 191 143 191 143 214" stroke="#7FD6E6" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M165 168C165 191 165 191 165 214" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M165 168C165 191 165 191 165 214" stroke="#2BB673" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M187 168C187 191 187 191 187 214" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M187 168C187 191 187 191 187 214" stroke="#C04FD8" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M154 191C154 202.5 99 202.5 99 214" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M154 191C154 202.5 99 202.5 99 214" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r4"><g><path d="M187 214C187 225.5 66 225.5 66 237" stroke="#C04FD8" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><g><path d="M33 214C33 237 33 237 33 260" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M33 214C33 237 33 237 33 260" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M55 214C55 237 55 237 55 260" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M55 214C55 237 55 237 55 260" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M77 214C77 237 77 237 77 260" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M77 214C77 237 77 237 77 260" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M99 214C99 237 99 237 99 260" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M99 214C99 237 99 237 99 260" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M121 214C121 237 143 237 143 260" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M121 214C121 237 143 237 143 260" stroke="#FF9F1C" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M143 214C143 237 165 237 165 260" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M143 214C143 237 165 237 165 260" stroke="#7FD6E6" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M165 214C165 237 187 237 187 260" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M165 214C165 237 187 237 187 260" stroke="#2BB673" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M66 237C66 248.5 121 248.5 121 260" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M66 237C66 248.5 121 248.5 121 260" stroke="#C04FD8" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r5"><g><path d="M33 260C33 271.5 154 271.5 154 283" stroke="#F2C230" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><g><path d="M55 260C55 283 33 283 33 306" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M55 260C55 283 33 283 33 306" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M77 260C77 283 55 283 55 306" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M77 260C77 283 55 283 55 306" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M99 260C99 283 77 283 77 306" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M99 260C99 283 77 283 77 306" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M121 260C121 283 121 283 121 306" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M121 260C121 283 121 283 121 306" stroke="#C04FD8" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M143 260C143 283 143 283 143 306" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M143 260C143 283 143 283 143 306" stroke="#FF9F1C" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M165 260C165 283 165 283 165 306" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M165 260C165 283 165 283 165 306" stroke="#7FD6E6" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M187 260C187 283 187 283 187 306" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M187 260C187 283 187 283 187 306" stroke="#2BB673" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M154 283C154 294.5 99 294.5 99 306" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M154 283C154 294.5 99 294.5 99 306" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r6"><g><path d="M187 306C187 317.5 66 317.5 66 329" stroke="#2BB673" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><g><path d="M33 306C33 329 33 329 33 352" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M33 306C33 329 33 329 33 352" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M55 306C55 329 55 329 55 352" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M55 306C55 329 55 329 55 352" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M77 306C77 329 77 329 77 352" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M77 306C77 329 77 329 77 352" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M99 306C99 329 99 329 99 352" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M99 306C99 329 99 329 99 352" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M121 306C121 329 143 329 143 352" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M121 306C121 329 143 329 143 352" stroke="#C04FD8" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M143 306C143 329 165 329 165 352" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M143 306C143 329 165 329 165 352" stroke="#FF9F1C" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M165 306C165 329 187 329 187 352" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M165 306C165 329 187 329 187 352" stroke="#7FD6E6" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M66 329C66 340.5 121 340.5 121 352" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M66 329C66 340.5 121 340.5 121 352" stroke="#2BB673" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r7"><g><path d="M33 352C33 363.5 154 363.5 154 375" stroke="#8D6E4A" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><g><path d="M55 352C55 375 33 375 33 398" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M55 352C55 375 33 375 33 398" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M77 352C77 375 55 375 55 398" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M77 352C77 375 55 375 55 398" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M99 352C99 375 77 375 77 398" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M99 352C99 375 77 375 77 398" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M121 352C121 375 121 375 121 398" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M121 352C121 375 121 375 121 398" stroke="#2BB673" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M143 352C143 375 143 375 143 398" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M143 352C143 375 143 375 143 398" stroke="#C04FD8" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M165 352C165 375 165 375 165 398" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M165 352C165 375 165 375 165 398" stroke="#FF9F1C" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M187 352C187 375 187 375 187 398" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M187 352C187 375 187 375 187 398" stroke="#7FD6E6" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M154 375C154 386.5 99 386.5 99 398" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M154 375C154 386.5 99 386.5 99 398" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r8"><g><path d="M187 398C187 409.5 66 409.5 66 421" stroke="#7FD6E6" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><g><path d="M33 398C33 421 33 421 33 444" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M33 398C33 421 33 421 33 444" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M55 398C55 421 55 421 55 444" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M55 398C55 421 55 421 55 444" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M77 398C77 421 77 421 77 444" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M77 398C77 421 77 421 77 444" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M99 398C99 421 99 421 99 444" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M99 398C99 421 99 421 99 444" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M121 398C121 421 143 421 143 444" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M121 398C121 421 143 421 143 444" stroke="#2BB673" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M143 398C143 421 165 421 165 444" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M143 398C143 421 165 421 165 444" stroke="#C04FD8" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M165 398C165 421 187 421 187 444" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M165 398C165 421 187 421 187 444" stroke="#FF9F1C" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M66 421C66 432.5 121 432.5 121 444" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M66 421C66 432.5 121 432.5 121 444" stroke="#7FD6E6" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g></svg><figcaption>4 fios em cada mão. Ponta de fora: por trás de 5, volta por cima de 2. Alterna os lados.</figcaption></figure><figure class="fig"><h3>Chata de 4 (bolsa)</h3><svg viewBox="0 0 220 470" role="img" aria-label="Trança Chata de 4 (bolsa)"><rect x="40" y="14" width="140" height="14" rx="3" fill="var(--rami-d)"/><path d="M59 26V30" stroke="#E4572E" stroke-width="7" stroke-linecap="round"></path><path d="M93 26V30" stroke="#2F80ED" stroke-width="7" stroke-linecap="round"></path><path d="M127 26V30" stroke="#F2C230" stroke-width="7" stroke-linecap="round"></path><path d="M161 26V30" stroke="#8D6E4A" stroke-width="7" stroke-linecap="round"></path><g class="r r0"><g></g><g><path d="M93 30C93 53 59 53 59 76" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M93 30C93 53 59 53 59 76" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M127 30C127 53 127 53 127 76" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M127 30C127 53 127 53 127 76" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M161 30C161 53 161 53 161 76" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M161 30C161 53 161 53 161 76" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M59 30C59 53 93 53 93 76" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M59 30C59 53 93 53 93 76" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r1"><g><path d="M161 76C161 87.5 113.4 87.5 113.4 99" stroke="#8D6E4A" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><g><path d="M59 76C59 99 59 99 59 122" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M59 76C59 99 59 99 59 122" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M93 76C93 99 127 99 127 122" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M93 76C93 99 127 99 127 122" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M127 76C127 99 161 99 161 122" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M127 76C127 99 161 99 161 122" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M113.4 99C113.4 110.5 93 110.5 93 122" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M113.4 99C113.4 110.5 93 110.5 93 122" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r2"><g></g><g><path d="M93 122C93 145 59 145 59 168" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M93 122C93 145 59 145 59 168" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M127 122C127 145 127 145 127 168" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M127 122C127 145 127 145 127 168" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M161 122C161 145 161 145 161 168" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M161 122C161 145 161 145 161 168" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M59 122C59 145 93 145 93 168" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M59 122C59 145 93 145 93 168" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r3"><g><path d="M161 168C161 179.5 113.4 179.5 113.4 191" stroke="#F2C230" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><g><path d="M59 168C59 191 59 191 59 214" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M59 168C59 191 59 191 59 214" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M93 168C93 191 127 191 127 214" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M93 168C93 191 127 191 127 214" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M127 168C127 191 161 191 161 214" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M127 168C127 191 161 191 161 214" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M113.4 191C113.4 202.5 93 202.5 93 214" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M113.4 191C113.4 202.5 93 202.5 93 214" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r4"><g></g><g><path d="M93 214C93 237 59 237 59 260" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M93 214C93 237 59 237 59 260" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M127 214C127 237 127 237 127 260" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M127 214C127 237 127 237 127 260" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M161 214C161 237 161 237 161 260" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M161 214C161 237 161 237 161 260" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M59 214C59 237 93 237 93 260" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M59 214C59 237 93 237 93 260" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r5"><g><path d="M161 260C161 271.5 113.4 271.5 113.4 283" stroke="#E4572E" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><g><path d="M59 260C59 283 59 283 59 306" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M59 260C59 283 59 283 59 306" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M93 260C93 283 127 283 127 306" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M93 260C93 283 127 283 127 306" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M127 260C127 283 161 283 161 306" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M127 260C127 283 161 283 161 306" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M113.4 283C113.4 294.5 93 294.5 93 306" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M113.4 283C113.4 294.5 93 294.5 93 306" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r6"><g></g><g><path d="M93 306C93 329 59 329 59 352" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M93 306C93 329 59 329 59 352" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M127 306C127 329 127 329 127 352" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M127 306C127 329 127 329 127 352" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M161 306C161 329 161 329 161 352" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M161 306C161 329 161 329 161 352" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M59 306C59 329 93 329 93 352" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M59 306C59 329 93 329 93 352" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r7"><g><path d="M161 352C161 363.5 113.4 363.5 113.4 375" stroke="#2F80ED" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><g><path d="M59 352C59 375 59 375 59 398" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M59 352C59 375 59 375 59 398" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M93 352C93 375 127 375 127 398" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M93 352C93 375 127 375 127 398" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M127 352C127 375 161 375 161 398" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M127 352C127 375 161 375 161 398" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M113.4 375C113.4 386.5 93 386.5 93 398" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M113.4 375C113.4 386.5 93 386.5 93 398" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r8"><g></g><g><path d="M93 398C93 421 59 421 59 444" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M93 398C93 421 59 421 59 444" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M127 398C127 421 127 421 127 444" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M127 398C127 421 127 421 127 444" stroke="#F2C230" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M161 398C161 421 161 421 161 444" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M161 398C161 421 161 421 161 444" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M59 398C59 421 93 421 93 444" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M59 398C59 421 93 421 93 444" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g></svg><figcaption>Ponta esquerda por cima da vizinha. Ponta direita por baixo de 1 e por cima de 1.</figcaption></figure></div>
+  <div class="player">
+    <div class="stage"><svg id="braid" viewBox="0 0 220 470" aria-label="Animação da trança"></svg></div>
+    <div>
+      <h3 id="braidTitle"></h3>
+      <p id="braidIntro"></p>
+      <div class="controls">
+        <button class="btn primary" id="bPlay" type="button">▶ Tocar</button>
+        <button class="btn" id="bStep" type="button">Próximo passo</button>
+        <button class="btn" id="bReset" type="button">Recomeçar</button>
+      </div>
+      <div class="say" id="say" aria-live="polite"></div>
+      <p class="legend">Contagem: <b id="stepN">0</b> cruzamentos. Um ciclo completo = 1 movimento da direita + 1 da esquerda.</p>
+    </div>
+  </div>
+</section>
+
+<section id="passos">
+  <div class="eyebrow">Montagem · ≈ 3 a 4 horas no total</div>
+  <h2>Passo a passo</h2>
+  <ol class="steps">
+
+    <li><div>
+      <h3>Cortar e marcar os fios</h3>
+      <div class="time">≈ 15 min</div>
+      <p>Corte <b class="m"><span data-c="ends">8</span> pedaços de <span data-c="L">275</span> cm</b>. Alinhe todos por uma ponta e amarre um nó simples provisório a <b class="m">8 cm</b> dessa ponta. Esses 8 cm são o "rabo" que vai virar alma do laço.</p>
+      <ul class="tight">
+        <li>Junte os barbantes de cada fio: <b><span data-c="p">2</span> barbante(s) lado a lado = 1 fio</b>. Não torça.</li>
+        <li>Marque com caneta: <b class="m">8 cm</b> (fim do rabo), <b class="m">18 cm</b> (fim do laço), e o começo da bolsa em <b class="m"><span data-c="markPouch">82</span> cm</b> de trança pronta.</li>
+        <li>Molhe levemente as mãos: o rami fica menos áspero e a trança aperta melhor.</li>
+      </ul>
+      <figure class="fig"><svg viewBox="0 0 400 90" role="img" aria-label="1 fio da trança = 2 barbantes juntos, retos, sem torcer."><path d="M20 30H200M20 38H200" stroke="var(--rami)" stroke-width="4" stroke-linecap="round"/><text x="110" y="62" text-anchor="middle" fill="var(--ok)" font-size="13">certo: lado a lado</text><path d="M230 34C250 22 260 46 280 34S310 22 330 34S360 46 380 34" stroke="var(--rami)" stroke-width="4" fill="none"/><path d="M230 46C250 34 260 58 280 46S310 34 330 46S360 58 380 46" stroke="var(--rami-d)" stroke-width="4" fill="none"/><path d="M290 20L340 60M340 20L290 60" stroke="var(--warn)" stroke-width="3"/><text x="305" y="80" text-anchor="middle" fill="var(--warn)" font-size="13">errado: torcido</text></svg><figcaption>1 fio da trança = 2 barbantes juntos, retos, sem torcer.</figcaption></figure>
+      <figure class="fig"><svg id="cutFig" viewBox="0 0 1000 150" role="img" aria-label="Marcações no fio"><g><path d="M50 60H950" stroke="var(--rami)" stroke-width="5" stroke-linecap="round"></path><path d="M50 46V74" stroke="var(--mark)" stroke-width="2"></path><text x="50" y="38" text-anchor="start" fill="var(--mark)" font-size="13">0</text><path d="M76.18181818181819 46V74" stroke="var(--mark)" stroke-width="2"></path><text x="76.18181818181819" y="38" text-anchor="middle" fill="var(--mark)" font-size="13">8 rabo</text><path d="M108.9090909090909 46V74" stroke="var(--mark)" stroke-width="2"></path><text x="108.9090909090909" y="38" text-anchor="middle" fill="var(--mark)" font-size="13">18 laço</text><path d="M50 94V106M50 100H76.18181818181819M76.18181818181819 94V106" stroke="var(--mark)" stroke-width="2" fill="none"></path><text x="63.09090909090909" y="122" text-anchor="middle" fill="var(--mark)" font-size="14"></text><path d="M108.9090909090909 94V106M108.9090909090909 100H950M950 94V106" stroke="var(--mark)" stroke-width="2" fill="none"></path><text x="529.4545454545455" y="122" text-anchor="middle" fill="var(--mark)" font-size="14">257 cm vão para trança + ponta</text><text x="950" y="38" text-anchor="end" fill="var(--mark)" font-size="13">275 cm</text></g></svg>
+        <figcaption>Um fio esticado, com as marcações. O resto do comprimento é consumido pela trança.</figcaption></figure>
+    </div></li>
+
+    <li><div>
+      <h3>Laço do dedo</h3>
+      <div class="time">≈ 20 min</div>
+      <p>Logo depois do nó provisório, separe as pontas em <b>3 grupos</b> e faça <b class="m">10 cm</b> de trança de 3 fios chata (a primeira animação). Depois:</p>
+      <ol class="tight">
+        <li>Desfaça o nó provisório.</li>
+        <li>Dobre os 10 cm trançados ao meio. Forma um laço de <b class="m">5 cm</b>. Teste no dedo médio: deve passar fácil, sem folga.</li>
+        <li>Os rabos de 8 cm ficam deitados junto aos fios principais.</li>
+        <li>Enrole o pedaço de 60 cm bem apertado por <b class="m">2 cm</b> logo abaixo do laço (amarração). Passe a ponta por baixo das voltas e puxe.</li>
+      </ol>
+      <figure class="fig"><svg viewBox="0 0 900 200" role="img" aria-label="Três etapas do laço">
+        <g fill="none" stroke-linecap="round">
+          <text x="10" y="26" fill="var(--muted)" font-size="23">A · trança 10 cm</text>
+          <path d="M20 110 H60" stroke="var(--rami-d)" stroke-width="4" stroke-dasharray="2 4"/>
+          <path d="M60 110 H220" stroke="var(--rami)" stroke-width="12"/>
+          <path d="M60 110 H220" stroke="var(--rami-d)" stroke-width="12" stroke-dasharray="3 7" opacity=".7"/>
+          <path d="M220 104 H280 M220 110 H280 M220 116 H280" stroke="var(--rami)" stroke-width="3"/>
+          <path d="M60 135 V145 H220 V135" stroke="var(--mark)" stroke-width="2"/><text x="118" y="172" fill="var(--mark)" font-size="23">10 cm</text>
+          <path d="M20 85 V75 H60 V85" stroke="var(--mark)" stroke-width="2"/><text x="22" y="66" fill="var(--mark)" font-size="20">rabo 8</text>
+
+          <text x="320" y="26" fill="var(--muted)" font-size="23">B · dobra ao meio</text>
+          <path d="M430 92 H360 a18 18 0 0 0 0 36 H430" stroke="var(--rami)" stroke-width="12"/>
+          <path d="M430 92 H360 a18 18 0 0 0 0 36 H430" stroke="var(--rami-d)" stroke-width="12" stroke-dasharray="3 7" opacity=".7"/>
+          <path d="M430 104 H560 M430 110 H560 M430 116 H560" stroke="var(--rami)" stroke-width="3"/>
+          <path d="M430 92 H500 M430 128 H490" stroke="var(--rami-d)" stroke-width="3" stroke-dasharray="2 4"/>
+          <text x="440" y="160" fill="var(--muted)" font-size="20">rabos juntos</text>
+
+          <text x="610" y="26" fill="var(--muted)" font-size="23">C · amarração 2 cm</text>
+          <path d="M720 92 H650 a18 18 0 0 0 0 36 H720" stroke="var(--rami)" stroke-width="12"/>
+          <path d="M720 92 H650 a18 18 0 0 0 0 36 H720" stroke="var(--rami-d)" stroke-width="12" stroke-dasharray="3 7" opacity=".7"/>
+          <rect x="720" y="88" width="44" height="44" rx="6" fill="var(--rami-d)"/>
+          <path d="M724 88 V132 M732 88 V132 M740 88 V132 M748 88 V132 M756 88 V132" stroke="var(--rami)" stroke-width="3"/>
+          <path d="M764 110 H880" stroke="var(--rami)" stroke-width="12"/>
+          <path d="M764 110 H880" stroke="var(--rami-d)" stroke-width="12" stroke-dasharray="5 5" opacity=".7"/>
+          <path d="M720 150 V160 H764 V150" stroke="var(--mark)" stroke-width="2"/><text x="722" y="184" fill="var(--mark)" font-size="23">2 cm</text>
+        </g></svg>
+        <figcaption>Os rabos ficam dentro da trança principal nos primeiros 6 cm e depois são cortados rente. É o mesmo truque do passo 4.</figcaption></figure>
+    </div></li>
+
+    <li><div>
+      <h3>Corda de retenção</h3>
+      <div class="time">≈ 45 a 70 min</div>
+      <p>Comece a trança escolhida (<b data-c="typeName">redonda de 4 fios</b>) logo abaixo da amarração. Os rabos do laço ficam <b>no centro</b> da trança. Depois de <b class="m">6 cm</b>, corte os rabos rente onde saem. Continue até a marca de <b class="m"><span data-c="ret">77</span> cm</b> medidos a partir da dobra do laço.</p>
+      <ul class="tight">
+        <li><b>Tensão constante:</b> puxe cada fio com a mesma força. Ponto frouxo vira ponto fraco.</li>
+        <li>Prenda o laço num prego ou na maçaneta. As duas mãos ficam livres.</li>
+        <li>A cada 10 cm, meça e aperte a trança com os dedos, de cima para baixo.</li>
+      </ul>
+      <figure class="fig"><svg viewBox="0 0 600 300" role="img" aria-label="Laço preso no prego, 2 fios em cada mão. Puxe os 4 com a mesma força a cada cruzamento."><circle cx="300" cy="18" r="7" fill="var(--muted)"/><text x="318" y="22" text-anchor="start" fill="var(--muted)" font-size="12">prego ou maçaneta</text><ellipse cx="300" cy="40" rx="9" ry="20" fill="none" stroke="var(--rami)" stroke-width="6"/><path d="M300 62V190" stroke="var(--rami)" stroke-width="18" stroke-linecap="round" fill="none"/><path d="M300 62V190" stroke="var(--rami-d)" stroke-width="18" stroke-dasharray="4 6" opacity=".6" fill="none"/><path d="M300 192L222 252" stroke="#E4572E" stroke-width="5" stroke-linecap="round"/><path d="M300 192L246 252" stroke="#2F80ED" stroke-width="5" stroke-linecap="round"/><path d="M300 192L354 252" stroke="#F2C230" stroke-width="5" stroke-linecap="round"/><path d="M300 192L378 252" stroke="#8D6E4A" stroke-width="5" stroke-linecap="round"/><ellipse cx="234" cy="262" rx="34" ry="16" fill="var(--line)"/><ellipse cx="366" cy="262" rx="34" ry="16" fill="var(--line)"/><text x="234" y="294" text-anchor="middle" fill="var(--muted)" font-size="12">mão esquerda: 2 fios</text><text x="366" y="294" text-anchor="middle" fill="var(--muted)" font-size="12">mão direita: 2 fios</text><text x="140" y="236" text-anchor="middle" fill="var(--ok)" font-size="13">mesma força ↙</text><text x="460" y="236" text-anchor="middle" fill="var(--ok)" font-size="13">↘ mesma força</text><path d="M340 70V190" stroke="var(--mark)" stroke-width="2"/><path d="M340 110h10" stroke="var(--mark)" stroke-width="2"/><text x="356" y="114" text-anchor="start" fill="var(--mark)" font-size="12">10 cm</text><path d="M340 150h10" stroke="var(--mark)" stroke-width="2"/><text x="356" y="154" text-anchor="start" fill="var(--mark)" font-size="12">20 cm</text><path d="M340 190h10" stroke="var(--mark)" stroke-width="2"/><text x="356" y="194" text-anchor="start" fill="var(--mark)" font-size="12">30 cm</text><text x="150" y="120" text-anchor="middle" fill="var(--muted)" font-size="13">a cada 10 cm:</text><text x="150" y="138" text-anchor="middle" fill="var(--muted)" font-size="13">meça e aperte</text><path d="M210 128H285" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 3"/></svg><figcaption>Laço preso no prego, 2 fios em cada mão. Puxe os 4 com a mesma força a cada cruzamento.</figcaption></figure>
+    </div></li>
+
+    <li data-show="cores"><div>
+      <h3>Engrossar com alma (antes da bolsa)</h3>
+      <div class="time">≈ 15 min</div>
+      <p>A alma é um pedaço de barbante escondido no centro da trança. Os fios giram em volta dela, e a corda fica mais grossa e pesada perto da bolsa. Use <b class="m"><span data-c="cores">2</span></b> alma(s) de 22 cm. A espessura sobe de <b class="m"><span data-c="diam">3,5</span></b> para <b class="m"><span data-c="diamCore">3,9</span> mm</b>.</p>
+      <h3 style="font-size:22px;margin-top:18px">1 · Preparar a alma</h3>
+      <div class="two"><figure class="fig"><svg viewBox="0 0 240 160" role="img" aria-label="A · Cortar. Um pedaço de 22 cm do mesmo barbante para cada alma."><path d="M20 70H220" stroke="var(--mark)" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M20 95V105M20 100H220M220 95V105" stroke="var(--mark)" stroke-width="2" fill="none"/><text x="120.0" y="117" text-anchor="middle" fill="var(--mark)" font-size="13">22 cm</text><g stroke="var(--warn)" stroke-width="2" fill="none"><circle cx="14" cy="54" r="4"/><circle cx="26" cy="54" r="4"/><path d="M16 50L25 30M24 50L15 30"/></g><g stroke="var(--warn)" stroke-width="2" fill="none"><circle cx="214" cy="54" r="4"/><circle cx="226" cy="54" r="4"/><path d="M216 50L225 30M224 50L215 30"/></g></svg><figcaption><b>A · Cortar.</b> Um pedaço de 22 cm do mesmo barbante para cada alma.</figcaption></figure><figure class="fig"><svg viewBox="0 0 240 160" role="img" aria-label="B · Afinar as pontas. Desfie 2 cm em cada ponta com a agulha e corte metade das fibras. A ponta fina não faz calombo."><path d="M60 70H180" stroke="var(--mark)" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M60 70L22 64M180 70L218 64" stroke="var(--mark)" stroke-width="1.2"/><path d="M60 70L22 67M180 70L218 67" stroke="var(--mark)" stroke-width="1.2"/><path d="M60 70L22 70M180 70L218 70" stroke="var(--mark)" stroke-width="1.2"/><path d="M60 70L22 73M180 70L218 73" stroke="var(--mark)" stroke-width="1.2"/><path d="M60 70L22 76M180 70L218 76" stroke="var(--mark)" stroke-width="1.2"/><path d="M22 95V105M22 100H60M60 95V105" stroke="var(--mark)" stroke-width="2" fill="none"/><text x="41.0" y="117" text-anchor="middle" fill="var(--mark)" font-size="13">2 cm</text><path d="M180 95V105M180 100H218M218 95V105" stroke="var(--mark)" stroke-width="2" fill="none"/><text x="199.0" y="117" text-anchor="middle" fill="var(--mark)" font-size="13">2 cm</text></svg><figcaption><b>B · Afinar as pontas.</b> Desfie 2 cm em cada ponta com a agulha e corte metade das fibras. A ponta fina não faz calombo.</figcaption></figure></div>
+      <h3 style="font-size:22px;margin-top:18px">2 · Colocar, 15 cm antes da bolsa</h3>
+      <div class="two"><figure class="fig"><svg viewBox="0 0 240 160" role="img" aria-label="C · Colocar. A alma fica no meio, entre as duas mãos. 1 cm dela encosta na trança já feita."><path d="M120 24V70" stroke="var(--rami)" stroke-width="24" stroke-linecap="round" fill="none"/><path d="M120 24V70" stroke="var(--rami-d)" stroke-width="24" stroke-dasharray="4 6" opacity=".6" fill="none"/><path d="M120 70L70 140" stroke="#E4572E" stroke-width="5" stroke-linecap="round"/><path d="M120 70L92 140" stroke="#2F80ED" stroke-width="5" stroke-linecap="round"/><path d="M120 70L148 140" stroke="#2BB673" stroke-width="5" stroke-linecap="round"/><path d="M120 70L170 140" stroke="#8D6E4A" stroke-width="5" stroke-linecap="round"/><path d="M120 52V150" stroke="var(--mark)" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M134 52H160" stroke="var(--mark)" stroke-width="1.5"/><text x="164" y="50" text-anchor="start" fill="var(--mark)" font-size="13">1 cm</text><text x="164" y="66" text-anchor="start" fill="var(--mark)" font-size="12">para trás</text><text x="81" y="157" text-anchor="middle" fill="var(--muted)" font-size="12">mão E</text><text x="159" y="157" text-anchor="middle" fill="var(--muted)" font-size="12">mão D</text></svg><figcaption><b>C · Colocar.</b> A alma fica no meio, entre as duas mãos. 1 cm dela encosta na trança já feita.</figcaption></figure><figure class="fig"><svg viewBox="0 0 240 160" role="img" aria-label="D · Travar. 3 cruzamentos bem apertados por cima. Depois corte rente o 1 cm que ficou para trás."><path d="M120 24V120" stroke="var(--rami)" stroke-width="30" stroke-linecap="round" fill="none"/><path d="M120 24V120" stroke="var(--rami-d)" stroke-width="30" stroke-dasharray="4 6" opacity=".6" fill="none"/><path d="M120 40V150" stroke="var(--mark)" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="7 4"/><path d="M150 70V120" stroke="var(--mark)" stroke-width="2"/><text x="158" y="98" text-anchor="start" fill="var(--mark)" font-size="13">3 cruzam.</text><g stroke="var(--warn)" stroke-width="2" fill="none"><circle cx="94" cy="44" r="4"/><circle cx="106" cy="44" r="4"/><path d="M96 40L105 20M104 40L95 20"/></g><text x="84" y="30" text-anchor="end" fill="var(--warn)" font-size="12">corte rente</text></svg><figcaption><b>D · Travar.</b> 3 cruzamentos bem apertados por cima. Depois corte rente o 1 cm que ficou para trás.</figcaption></figure></div>
+      <div class="two"><figure class="fig anim"><svg viewBox="0 0 330 470" style="max-height:470px;margin:0 auto" role="img" aria-label="Animação: alma entrando no meio da trança redonda de 4"><rect x="40" y="14" width="140" height="14" rx="3" fill="var(--rami-d)"/><path d="M59 26V30" stroke="#E4572E" stroke-width="7" stroke-linecap="round"></path><path d="M93 26V30" stroke="#2F80ED" stroke-width="7" stroke-linecap="round"></path><path d="M127 26V30" stroke="#2BB673" stroke-width="7" stroke-linecap="round"></path><path d="M161 26V30" stroke="#8D6E4A" stroke-width="7" stroke-linecap="round"></path><g class="r r0"><g><path d="M161 30C161 41.5 76 41.5 76 53" stroke="#8D6E4A" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><g><path d="M59 30C59 53 59 53 59 76" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M59 30C59 53 59 53 59 76" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M93 30C93 53 93 53 93 76" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M93 30C93 53 93 53 93 76" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M127 30C127 53 161 53 161 76" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M127 30C127 53 161 53 161 76" stroke="#2BB673" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M76 53C76 64.5 127 64.5 127 76" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M76 53C76 64.5 127 64.5 127 76" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r1"><g><path d="M59 76C59 87.5 144 87.5 144 99" stroke="#E4572E" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><g><path d="M93 76C93 99 59 99 59 122" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M93 76C93 99 59 99 59 122" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M127 76C127 99 127 99 127 122" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M127 76C127 99 127 99 127 122" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M161 76C161 99 161 99 161 122" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M161 76C161 99 161 99 161 122" stroke="#2BB673" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M144 99C144 110.5 93 110.5 93 122" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M144 99C144 110.5 93 110.5 93 122" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r2"><g><path d="M161 122C161 133.5 76 133.5 76 145" stroke="#2BB673" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><path d="M110 122V168" stroke="#1b1407" stroke-width="9" opacity=".35"/><path d="M110 122V168" stroke="var(--mark)" stroke-width="6"/><g><path d="M59 122C59 145 59 145 59 168" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M59 122C59 145 59 145 59 168" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M93 122C93 145 93 145 93 168" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M93 122C93 145 93 145 93 168" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M127 122C127 145 161 145 161 168" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M127 122C127 145 161 145 161 168" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M76 145C76 156.5 127 156.5 127 168" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M76 145C76 156.5 127 156.5 127 168" stroke="#2BB673" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><path d="M110 108V122" stroke="var(--mark)" stroke-width="6" stroke-linecap="round"/><text x="178" y="132" text-anchor="start" fill="var(--mark)" font-size="13">← alma entra</text><text x="178" y="148" text-anchor="start" fill="var(--mark)" font-size="13">no meio</text></g><g class="r r3"><g><path d="M59 168C59 179.5 144 179.5 144 191" stroke="#2F80ED" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><path d="M110 168V214" stroke="#1b1407" stroke-width="9" opacity=".35"/><path d="M110 168V214" stroke="var(--mark)" stroke-width="6"/><g><path d="M93 168C93 191 59 191 59 214" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M93 168C93 191 59 191 59 214" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M127 168C127 191 127 191 127 214" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M127 168C127 191 127 191 127 214" stroke="#2BB673" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M161 168C161 191 161 191 161 214" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M161 168C161 191 161 191 161 214" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M144 191C144 202.5 93 202.5 93 214" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M144 191C144 202.5 93 202.5 93 214" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r4"><g><path d="M161 214C161 225.5 76 225.5 76 237" stroke="#8D6E4A" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><path d="M110 214V260" stroke="#1b1407" stroke-width="9" opacity=".35"/><path d="M110 214V260" stroke="var(--mark)" stroke-width="6"/><g><path d="M59 214C59 237 59 237 59 260" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M59 214C59 237 59 237 59 260" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M93 214C93 237 93 237 93 260" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M93 214C93 237 93 237 93 260" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M127 214C127 237 161 237 161 260" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M127 214C127 237 161 237 161 260" stroke="#2BB673" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M76 237C76 248.5 127 248.5 127 260" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M76 237C76 248.5 127 248.5 127 260" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><text x="178" y="228" text-anchor="start" fill="var(--ok)" font-size="13">3 cruzamentos:</text><text x="178" y="244" text-anchor="start" fill="var(--ok)" font-size="13">presa. Corte o</text><text x="178" y="260" text-anchor="start" fill="var(--ok)" font-size="13">rabo de 1 cm</text></g><g class="r r5"><g><path d="M59 260C59 271.5 144 271.5 144 283" stroke="#E4572E" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><path d="M110 260V306" stroke="#1b1407" stroke-width="9" opacity=".35"/><path d="M110 260V306" stroke="var(--mark)" stroke-width="6"/><g><path d="M93 260C93 283 59 283 59 306" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M93 260C93 283 59 283 59 306" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M127 260C127 283 127 283 127 306" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M127 260C127 283 127 283 127 306" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M161 260C161 283 161 283 161 306" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M161 260C161 283 161 283 161 306" stroke="#2BB673" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M144 283C144 294.5 93 294.5 93 306" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M144 283C144 294.5 93 294.5 93 306" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r6"><g><path d="M161 306C161 317.5 76 317.5 76 329" stroke="#2BB673" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><path d="M110 306V352" stroke="#1b1407" stroke-width="9" opacity=".35"/><path d="M110 306V352" stroke="var(--mark)" stroke-width="6"/><g><path d="M59 306C59 329 59 329 59 352" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M59 306C59 329 59 329 59 352" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M93 306C93 329 93 329 93 352" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M93 306C93 329 93 329 93 352" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M127 306C127 329 161 329 161 352" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M127 306C127 329 161 329 161 352" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M76 329C76 340.5 127 340.5 127 352" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M76 329C76 340.5 127 340.5 127 352" stroke="#2BB673" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g><g class="r r7"><g><path d="M59 352C59 363.5 144 363.5 144 375" stroke="#2F80ED" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><path d="M110 352V398" stroke="#1b1407" stroke-width="9" opacity=".35"/><path d="M110 352V398" stroke="var(--mark)" stroke-width="6"/><g><path d="M93 352C93 375 59 375 59 398" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M93 352C93 375 59 375 59 398" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M127 352C127 375 127 375 127 398" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M127 352C127 375 127 375 127 398" stroke="#2BB673" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M161 352C161 375 161 375 161 398" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M161 352C161 375 161 375 161 398" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M144 375C144 386.5 93 386.5 93 398" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M144 375C144 386.5 93 386.5 93 398" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><text x="178" y="366" text-anchor="start" fill="var(--muted)" font-size="13">fios giram em</text><text x="178" y="382" text-anchor="start" fill="var(--muted)" font-size="13">volta da alma</text></g><g class="r r8"><g><path d="M161 398C161 409.5 76 409.5 76 421" stroke="#8D6E4A" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.55"></path></g><path d="M110 398V444" stroke="#1b1407" stroke-width="9" opacity=".35"/><path d="M110 398V444" stroke="var(--mark)" stroke-width="6"/><g><path d="M59 398C59 421 59 421 59 444" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M59 398C59 421 59 421 59 444" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M93 398C93 421 93 421 93 444" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M93 398C93 421 93 421 93 444" stroke="#2F80ED" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path><path d="M127 398C127 421 161 421 161 444" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M127 398C127 421 161 421 161 444" stroke="#2BB673" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g><g><path d="M76 421C76 432.5 127 432.5 127 444" stroke="var(--panel)" stroke-width="12" fill="none" stroke-linecap="round"></path><path d="M76 421C76 432.5 127 432.5 127 444" stroke="#8D6E4A" stroke-width="7" fill="none" stroke-linecap="round" opacity="1" style=""></path></g></g></svg><figcaption>Animação: a alma (amarela) entra no 3º cruzamento. Fio que passa <b>por trás</b> cobre a alma por trás; fio que passa <b>por cima</b> cobre pela frente. Ela some dentro da corda.</figcaption></figure><figure class="fig"><svg viewBox="0 0 200 200" style="max-width:260px;margin:0 auto" role="img" aria-label="Corte da corda com alma no centro">
+          <circle cx="100" cy="100" r="70" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/>
+          <g class="spin" id="xsec"><circle cx="134" cy="100" r="14" fill="#E4572E" stroke="rgba(0,0,0,.35)"></circle><circle cx="124.04163056034261" cy="124.04163056034261" r="14" fill="#2F80ED" stroke="rgba(0,0,0,.35)"></circle><circle cx="100" cy="134" r="14" fill="#E8E2D0" stroke="rgba(0,0,0,.35)"></circle><circle cx="75.95836943965739" cy="124.04163056034261" r="14" fill="#8D6E4A" stroke="rgba(0,0,0,.35)"></circle><circle cx="66" cy="100" r="14" fill="#2BB673" stroke="rgba(0,0,0,.35)"></circle><circle cx="75.95836943965737" cy="75.95836943965739" r="14" fill="#C04FD8" stroke="rgba(0,0,0,.35)"></circle><circle cx="100" cy="66" r="14" fill="#FF9F1C" stroke="rgba(0,0,0,.35)"></circle><circle cx="124.04163056034261" cy="75.95836943965737" r="14" fill="#7FD6E6" stroke="rgba(0,0,0,.35)"></circle></g>
+          <g class="coreIn"><circle cx="100" cy="100" r="11" fill="var(--mark)"/><circle cx="100" cy="100" r="11" fill="none" stroke="#1b1407" stroke-width="1.5"/></g>
+          <text x="100" y="192" text-anchor="middle" fill="var(--muted)" font-size="11">fios em volta, alma no meio</text>
+        </svg><figcaption>Visto de frente: os fios giram, a alma (amarela) fica parada no centro.</figcaption></figure></div>
+      <h3 style="font-size:22px;margin-top:18px">3 · Mais de uma alma</h3>
+      <figure class="fig"><svg viewBox="0 0 240 140" role="img" aria-label="E · Escalonar. A 2ª alma entra 3 cm depois da 1ª. A corda engrossa em degraus pequenos."><path d="M10 80H80" stroke="var(--rami)" stroke-width="14" stroke-linecap="round" fill="none"/><path d="M10 80H80" stroke="var(--rami-d)" stroke-width="14" stroke-dasharray="4 6" opacity=".6" fill="none"/><path d="M80 80H150" stroke="var(--rami)" stroke-width="19" stroke-linecap="round" fill="none"/><path d="M80 80H150" stroke="var(--rami-d)" stroke-width="19" stroke-dasharray="4 6" opacity=".6" fill="none"/><path d="M150 80H232" stroke="var(--rami)" stroke-width="24" stroke-linecap="round" fill="none"/><path d="M150 80H232" stroke="var(--rami-d)" stroke-width="24" stroke-dasharray="4 6" opacity=".6" fill="none"/><path d="M80 77H232" stroke="var(--mark)" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="7 4"/><path d="M150 84H232" stroke="var(--mark)" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="7 4"/><path d="M80 107V117M80 112H150M150 107V117" stroke="var(--mark)" stroke-width="2" fill="none"/><text x="115.0" y="129" text-anchor="middle" fill="var(--mark)" font-size="13">3 cm</text><text x="45" y="52" text-anchor="middle" fill="var(--muted)" font-size="12">0 almas</text><text x="115" y="52" text-anchor="middle" fill="var(--muted)" font-size="12">1 alma</text><text x="190" y="52" text-anchor="middle" fill="var(--muted)" font-size="12">2 almas</text></svg><figcaption><b>E · Escalonar.</b> A 2ª alma entra 3 cm depois da 1ª. A corda engrossa em degraus pequenos.</figcaption></figure>
+      <div class="tip">Na bolsa a alma não entra: corte todas rente onde a bolsa começa. Depois da bolsa elas voltam (passo 6).</div>
+    </div></li>
+
+    <li><div>
+      <h3>Bolsa fendida</h3>
+      <div class="time">≈ 30 min</div>
+      <p>A bolsa é a trança aberta em <b>2 tiras</b> de <b class="m">12 cm</b>. A pedra fica no vão entre elas. <span id="pouchTxt">Cada tira: <b>4 fios chata</b>.</span></p>
+      <ol class="tight">
+        <li>Corte a alma rente onde a bolsa começa (se usou alma).</li>
+        <li>Divida as pontas em 2 metades iguais: <b class="m"><span data-c="band">4</span> pontas</b> em cada tira.</li>
+        <li>Trance a tira de cima <b class="m">12 cm</b>. Prenda com um prendedor.</li>
+        <li>Trance a tira de baixo <b class="m">12 cm</b>. Mesmo número de cruzamentos da primeira (conte!).</li>
+        <li>Junte as 2 tiras e volte à trança <b data-c="typeName">redonda de 4 fios</b>. Os 3 primeiros cruzamentos bem apertados fecham a bolsa.</li>
+      </ol>
+      <figure class="fig"><svg viewBox="0 0 700 220" role="img" aria-label="Bolsa fendida aberta com uma pedra">
+        <g fill="none" stroke-linecap="round">
+          <path d="M20 110 H170" stroke="var(--rami)" stroke-width="16"/>
+          <path d="M20 110 H170" stroke="var(--rami-d)" stroke-width="16" stroke-dasharray="5 7" opacity=".6"/>
+          <path d="M170 110 C230 30 470 30 530 110" stroke="var(--rami)" stroke-width="11"/>
+          <path d="M170 110 C230 30 470 30 530 110" stroke="var(--rami-d)" stroke-width="11" stroke-dasharray="4 6" opacity=".6"/>
+          <path d="M170 110 C230 190 470 190 530 110" stroke="var(--rami)" stroke-width="11"/>
+          <path d="M170 110 C230 190 470 190 530 110" stroke="var(--rami-d)" stroke-width="11" stroke-dasharray="4 6" opacity=".6"/>
+          <path d="M530 110 H680" stroke="var(--rami)" stroke-width="16"/>
+          <path d="M530 110 H680" stroke="var(--rami-d)" stroke-width="16" stroke-dasharray="5 7" opacity=".6"/>
+        </g>
+        <ellipse cx="350" cy="110" rx="46" ry="34" fill="var(--muted)" opacity=".85"/>
+        <path d="M170 200 V210 H530 V200" fill="none" stroke="var(--mark)" stroke-width="2"/>
+        <text x="350" y="205" text-anchor="middle" fill="var(--mark)" font-size="15" dy="-8">12 cm por tira</text>
+        <text x="350" y="20" text-anchor="middle" fill="var(--muted)" font-size="13">tira de cima</text>
+        <text x="40" y="90" fill="var(--muted)" font-size="13">retenção</text>
+        <text x="580" y="90" fill="var(--muted)" font-size="13">soltura</text>
+      </svg><figcaption>Pedra ideal para começar: 3 a 4 cm, lisa, 40 a 80 g. A bolsa abraça a pedra sem deixar escorregar para o lado.</figcaption></figure>
+    </div></li>
+
+    <li><div>
+      <h3>Corda de soltura (com alma saindo aos poucos)</h3>
+      <div class="time">≈ 45 a 70 min</div>
+      <p>Trance até <b class="m"><span data-c="rel">85</span> cm</b> depois da bolsa. Ela é <b class="m">8 cm</b> mais longa que a retenção, porque o nó e a ponta ficam presos entre o polegar e o indicador.</p>
+      <p data-show="cores">Logo depois da bolsa, coloque de novo <b class="m"><span data-c="cores">2</span></b> alma(s), igual ao passo 4. Tire cada alma aos poucos: corte uma a cada <b class="m">5 cm</b>, a partir de <b class="m">10 cm</b> depois da bolsa. Para tirar: puxe a alma <b>um pouco</b> para fora, corte rente e continue trançando por cima.</p>
+      <figure class="fig"><svg viewBox="0 0 620 172" role="img" aria-label="As duas cordas saem da bolsa. A soltura passa 8 cm da retenção."><ellipse cx="40" cy="80" rx="22" ry="40" fill="none" stroke="var(--rami)" stroke-width="6"/><path d="M62 50H524" stroke="var(--rami)" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M62 50H524" stroke="var(--rami-d)" stroke-width="10" stroke-dasharray="4 6" opacity=".6" fill="none"/><path d="M62 110H572" stroke="var(--rami)" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M62 110H572" stroke="var(--rami-d)" stroke-width="10" stroke-dasharray="4 6" opacity=".6" fill="none"/><text x="70" y="30" text-anchor="start" fill="var(--muted)" font-size="19">retenção (vai até o laço)</text><text x="70" y="146" text-anchor="start" fill="var(--muted)" font-size="19">soltura (vai até o nó)</text><rect x="524" y="96" width="48" height="28" fill="none" stroke="var(--mark)" stroke-width="2" stroke-dasharray="4 3"/><text x="548" y="160" text-anchor="middle" fill="var(--mark)" font-size="21">+8 cm</text><text x="40" y="160" text-anchor="middle" fill="var(--muted)" font-size="19">bolsa</text></svg><figcaption>As duas cordas saem da bolsa. A soltura passa 8 cm da retenção.</figcaption></figure>
+      <div class="two" data-show="cores"><figure class="fig"><svg viewBox="0 0 240 160" role="img" aria-label="A · Marcar. A 1ª alma sai 10 cm depois da bolsa."><path d="M10 80C10 40 50 40 50 80" stroke="var(--rami)" stroke-width="5" fill="none"/><path d="M50 80H230" stroke="var(--rami)" stroke-width="24" stroke-linecap="round" fill="none"/><path d="M50 80H230" stroke="var(--rami-d)" stroke-width="24" stroke-dasharray="4 6" opacity=".6" fill="none"/><path d="M50 80H230" stroke="var(--mark)" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="7 4"/><path d="M110 50V110" stroke="var(--warn)" stroke-width="2"/><path d="M50 120V130M50 125H110M110 120V130" stroke="var(--mark)" stroke-width="2" fill="none"/><text x="80.0" y="142" text-anchor="middle" fill="var(--mark)" font-size="13">10 cm</text><text x="30" y="30" text-anchor="middle" fill="var(--muted)" font-size="12">bolsa</text></svg><figcaption><b>A · Marcar.</b> A 1ª alma sai 10 cm depois da bolsa.</figcaption></figure><figure class="fig"><svg viewBox="0 0 240 160" role="img" aria-label="B · Puxar. Abra os fios com a agulha e puxe a alma 1 cm para fora."><path d="M10 80H230" stroke="var(--rami)" stroke-width="24" stroke-linecap="round" fill="none"/><path d="M10 80H230" stroke="var(--rami-d)" stroke-width="24" stroke-dasharray="4 6" opacity=".6" fill="none"/><path d="M10 80H100" stroke="var(--mark)" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="7 4"/><path d="M100 80C104 40 120 40 122 64" stroke="var(--mark)" stroke-width="4" fill="none"/><text x="132" y="40" text-anchor="start" fill="var(--ok)" font-size="13">↖ puxe 1 cm</text></svg><figcaption><b>B · Puxar.</b> Abra os fios com a agulha e puxe a alma 1 cm para fora.</figcaption></figure><figure class="fig"><svg viewBox="0 0 240 160" role="img" aria-label="C · Cortar. Corte rente e continue trançando: a ponta volta para dentro. Próxima alma: 5 cm depois."><path d="M10 80H110" stroke="var(--rami)" stroke-width="24" stroke-linecap="round" fill="none"/><path d="M10 80H110" stroke="var(--rami-d)" stroke-width="24" stroke-dasharray="4 6" opacity=".6" fill="none"/><path d="M110 80H230" stroke="var(--rami)" stroke-width="18" stroke-linecap="round" fill="none"/><path d="M110 80H230" stroke="var(--rami-d)" stroke-width="18" stroke-dasharray="4 6" opacity=".6" fill="none"/><path d="M10 80H108" stroke="var(--mark)" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="7 4"/><g stroke="var(--warn)" stroke-width="2" fill="none"><circle cx="104" cy="50" r="4"/><circle cx="116" cy="50" r="4"/><path d="M106 46L115 26M114 46L105 26"/></g><text x="126" y="36" text-anchor="start" fill="var(--warn)" font-size="13">corte rente</text></svg><figcaption><b>C · Cortar.</b> Corte rente e continue trançando: a ponta volta para dentro. Próxima alma: 5 cm depois.</figcaption></figure></div>
+    </div></li>
+
+    <li><div>
+      <h3>Afinamento para o chicote</h3>
+      <div class="time">≈ 20 min</div>
+      <p>Nos últimos <b class="m">25 cm</b> da soltura, tire barbantes um a um. A corda afina devagar e a energia corre para a ponta. É o que faz a funda estalar.</p>
+      <p id="taperTxt">Você tem <b class="m">8 pontas</b> e termina com <b class="m">4</b>. São <b class="m">4 retiradas</b>, uma a cada <b class="m">5,0 cm</b>.</p>
+      <figure class="fig"><svg id="taperFig" viewBox="0 0 1000 210" role="img" aria-label="Escada de afinamento"><g><rect x="40" y="66" width="169" height="68" fill="var(--rami)" opacity="0.9"></rect><text x="124" y="152" text-anchor="middle" fill="var(--ink)" font-size="14">8</text><rect x="208" y="69" width="169" height="62" fill="var(--rami)" opacity="0.86"></rect><text x="292" y="149" text-anchor="middle" fill="var(--ink)" font-size="14">7</text><rect x="376" y="72" width="169" height="56" fill="var(--rami)" opacity="0.8200000000000001"></rect><text x="460" y="146" text-anchor="middle" fill="var(--ink)" font-size="14">6</text><rect x="544" y="75" width="169" height="50" fill="var(--rami)" opacity="0.78"></rect><text x="628" y="143" text-anchor="middle" fill="var(--ink)" font-size="14">5</text><rect x="712" y="78" width="169" height="44" fill="var(--rami)" opacity="0.74"></rect><text x="796" y="140" text-anchor="middle" fill="var(--ink)" font-size="14">4</text><circle cx="894" cy="100" r="14" fill="var(--rami-d)"></circle><text x="894" y="140" text-anchor="middle" fill="var(--muted)" font-size="13">nó</text><path d="M908 100L990 92" stroke="var(--rami)" stroke-width="1.5"></path><path d="M908 100L990 97" stroke="var(--rami)" stroke-width="1.5"></path><path d="M908 100L990 102" stroke="var(--rami)" stroke-width="1.5"></path><path d="M908 100L990 107" stroke="var(--rami)" stroke-width="1.5"></path><path d="M40 174V186M40 180H880M880 174V186" stroke="var(--mark)" stroke-width="2" fill="none"></path><text x="460" y="202" text-anchor="middle" fill="var(--mark)" font-size="14">25 cm · número = pontas na trança naquele trecho</text></g></svg>
+        <figcaption>Cada degrau é um barbante a menos. Alterne o lado: um da esquerda, o próximo da direita.</figcaption></figure>
+      <figure class="fig"><svg viewBox="0 0 600 170" role="img" aria-label="Animação: como tirar um barbante"><path d="M20 90H300" stroke="var(--rami)" stroke-width="30" stroke-linecap="round" fill="none"/><path d="M20 90H300" stroke="var(--rami-d)" stroke-width="30" stroke-dasharray="4 6" opacity=".6" fill="none"/><path d="M300 90H580" stroke="var(--rami)" stroke-width="24" stroke-linecap="round" fill="none"/><path d="M300 90H580" stroke="var(--rami-d)" stroke-width="24" stroke-dasharray="4 6" opacity=".6" fill="none"/><path class="draw" pathLength="1" d="M20 78H250" stroke="var(--mark)" stroke-width="7" fill="none"/><path class="draw d2" pathLength="1" d="M250 80C270 80 280 92 320 92" stroke="var(--mark)" stroke-width="7" fill="none" opacity=".55"/><g class="pop"><g stroke="var(--warn)" stroke-width="2" fill="none"><circle cx="316" cy="50" r="4"/><circle cx="328" cy="50" r="4"/><path d="M318 46L327 26M326 46L317 26"/></g><text x="340" y="36" text-anchor="start" fill="var(--warn)" font-size="21">corte rente</text></g><path d="M250 130V140M250 135H320M320 130V140" stroke="var(--mark)" stroke-width="2" fill="none"/><text x="285.0" y="152" text-anchor="middle" fill="var(--mark)" font-size="21">2 cruzamentos</text><text x="130" y="50" text-anchor="middle" fill="var(--mark)" font-size="21">1 barbante sai do fio</text><text x="470" y="50" text-anchor="middle" fill="var(--muted)" font-size="21">1 ponta a menos</text></svg><figcaption>Animação: o barbante amarelo deixa de ser trançado, entra para o centro, anda 2 cruzamentos escondido e é cortado rente.</figcaption></figure>
+      <div class="tip">Para tirar um barbante: na hora de cruzar, separe 1 barbante do fio, deixe ele <b>para dentro</b> da trança, faça mais 2 cruzamentos e corte rente. A ponta fica escondida.</div>
+    </div></li>
+
+    <li><div>
+      <h3>Nó final e ponta de chicote</h3>
+      <div class="time">≈ 15 min</div>
+      <ol class="tight">
+        <li>Na marca de <b class="m"><span data-c="rel">85</span> cm</b>, dê um <b>nó simples duplo</b> (passe a ponta 2 vezes pela volta) com todas as pontas. Aperte com alicate.</li>
+        <li>Com as pontas que sobram, faça uma trança de 3 fios fina de <b class="m">5 cm</b>. Se forem 4 pontas, junte 2 numa só.</li>
+        <li>Dê um nó simples pequeno no fim desses 5 cm.</li>
+        <li>Deixe <b class="m">5 cm</b> soltos depois dele. Desfie o rami com uma agulha ou pente fino até virar um pincel macio.</li>
+        <li>Apare para ficar com <b class="m">4 cm</b> de pincel. Total da ponta: <b class="m">10 cm</b>.</li>
+      </ol>
+      <figure class="fig" id="popper"><svg viewBox="0 0 700 220" role="img" aria-label="Animação da ponta de chicote estalando">
+        <g fill="none" stroke-linecap="round">
+          <path d="M20 110 H260" stroke="var(--rami)" stroke-width="10"/>
+          <path d="M20 110 H260" stroke="var(--rami-d)" stroke-width="10" stroke-dasharray="4 6" opacity=".6"/>
+          <circle cx="270" cy="110" r="13" fill="var(--rami-d)"/>
+          <g class="whipg"><path stroke="var(--rami)" stroke-width="4" d="M283 110 C350 110 400 110 450 110"/>
+          <g stroke="var(--rami)" stroke-width="2" opacity=".9"><path d="M450 110 l40 -10 M450 110 l44 0 M450 110 l40 10 M450 110 l34 -18 M450 110 l34 18"/></g></g>
+          <g class="spark" stroke="var(--mark)" stroke-width="3"><path d="M520 120 l30 -16 M524 140 l34 4 M518 158 l26 22"/></g>
+        </g>
+        <text x="140" y="150" fill="var(--muted)" font-size="13" text-anchor="middle">fim da soltura</text>
+        <text x="270" y="150" fill="var(--muted)" font-size="13" text-anchor="middle">nó duplo</text>
+        <text x="370" y="200" fill="var(--mark)" font-size="14" text-anchor="middle">5 cm trança fina + 5 cm pincel</text>
+        <text x="600" y="110" fill="var(--mark)" font-size="22" font-family="var(--display)">CRAC!</text>
+      </svg><figcaption>Na hora de soltar, a ponta leve chicoteia mais rápido que o som e estala. Ponta grossa ou longa demais não estala.</figcaption></figure>
+    </div></li>
+  </ol>
+</section>
+
+<section id="ajuste">
+  <div class="eyebrow">Antes do primeiro arremesso</div>
+  <h2>Ajuste e teste</h2>
+  <div class="two">
+    <div class="panel">
+      <h3>Comprimento</h3>
+      <p>Segure o laço e o nó juntos no meio do peito e estique o outro braço reto para o lado. A bolsa deve chegar na ponta dos dedos. Passou da mão: desfaça o nó final e refaça mais acima. Não chegou: use assim até pegar o jeito.</p><figure class="fig"><svg viewBox="0 0 360 280" role="img" aria-label="Laço e nó juntos no meio do peito, outro braço esticado para o lado. A bolsa deve chegar na ponta dos dedos."><circle cx="110" cy="40" r="18" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M110 58V170M110 170L80 260M110 170L140 260M110 76H300M110 76L92 100L110 110" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M112 108C170 112 240 100 286 80" stroke="var(--rami)" stroke-width="5" fill="none"/><ellipse cx="300" cy="80" rx="12" ry="9" fill="var(--muted)" stroke="var(--rami)" stroke-width="3"/><text x="122" y="130" text-anchor="start" fill="var(--muted)" font-size="12">laço + nó no peito</text><text x="300" y="60" text-anchor="middle" fill="var(--mark)" font-size="13">dos dedos</text><text x="300" y="44" text-anchor="middle" fill="var(--mark)" font-size="13">bolsa na ponta</text></svg><figcaption>Laço e nó juntos no meio do peito, outro braço esticado para o lado. A bolsa deve chegar na ponta dos dedos.</figcaption></figure>
+    </div>
+    <div class="panel">
+      <h3>Bolsa e cordas</h3>
+      <ul class="tight">
+        <li>As 2 cordas devem ficar do mesmo tamanho até a bolsa, exceto os 8 cm extras da soltura.</li>
+        <li>Estique a funda com peso de 2 kg por 1 noite. A trança assenta e para de girar.</li>
+        <li>Primeiros arremessos: bolinha de meia ou de tênis.</li>
+      </ul>
+<figure class="fig"><svg viewBox="0 0 200 280" style="max-width:200px;margin:0 auto" role="img" aria-label="Pendure pela dobra com 2 kg na bolsa (garrafa de água) por 1 noite."><path d="M60 14h80" stroke="var(--muted)" stroke-width="6" stroke-linecap="round"/><path d="M100 14v14" stroke="var(--muted)" stroke-width="4"/><path d="M96 30C80 90 84 150 92 200M104 30C120 90 116 150 108 200" stroke="var(--rami)" stroke-width="5" fill="none"/><rect x="70" y="200" width="60" height="44" rx="6" fill="var(--rami-d)"/><text x="100" y="228" text-anchor="middle" fill="#fff" font-size="15">2 kg</text><text x="100" y="268" text-anchor="middle" fill="var(--mark)" font-size="14">1 noite</text></svg><figcaption>Pendure pela dobra com 2 kg na bolsa (garrafa de água) por 1 noite.</figcaption></figure>    </div>
+  </div>
+  <div class="danger" style="margin-top:16px"><b>Segurança.</b> Uma funda lança pedra com força para ferir gravemente. Use em área aberta, com nada nem ninguém em um arco de 180° à sua frente e 10 m atrás. Comece com bolinhas macias. Nunca mire em pessoas, animais, janelas ou carros. Confira as regras do lugar onde vai praticar.</div>
+</section>
+
+<section id="checklist">
+  <div class="eyebrow">Para imprimir ou marcar no celular</div>
+  <h2>Checklist</h2>
+  <div class="two">
+    <ul class="check">
+      <li><label><input type="checkbox"> Cortar <span data-c="ends">8</span> pedaços de <span data-c="L">275</span> cm</label></li>
+      <li><label><input type="checkbox"> Treinar a trança com sobras</label></li>
+      <li><label><input type="checkbox"> Laço: 10 cm trançado, dobrado, amarrado 2 cm</label></li>
+      <li><label><input type="checkbox"> Retenção: <span data-c="ret">77</span> cm</label></li>
+      <li><label><input type="checkbox"> Alma antes da bolsa (15 cm)</label></li>
+    </ul>
+    <ul class="check">
+      <li><label><input type="checkbox"> Bolsa: 2 tiras de 12 cm</label></li>
+      <li><label><input type="checkbox"> Soltura: <span data-c="rel">85</span> cm, alma saindo aos poucos</label></li>
+      <li><label><input type="checkbox"> Afinamento nos últimos 25 cm</label></li>
+      <li><label><input type="checkbox"> Nó duplo + 5 cm trança fina + pincel 4 cm</label></li>
+      <li><label><input type="checkbox"> Esticar 1 noite e testar com bolinha</label></li>
+    </ul>
+  </div>
+  <button class="btn noprint" type="button" onclick="print()">Imprimir checklist e medidas</button>
+</section>
+
+<footer>Medidas são ponto de partida. Cada mão trança com tensão diferente: meça o consumo dos primeiros 10 cm e ajuste se precisar.</footer>
+</main>
+
+<script>
+(() => {
+"use strict";
+document.documentElement.classList.replace("nojs", "js");
+const NS = "http://www.w3.org/2000/svg";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const el = (tag, attrs = {}, parent) => {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+};
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- theme ---------- */
+$("#themeBtn").onclick = () => {
+  const r = document.documentElement;
+  const dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("funda-theme", r.dataset.theme); } catch (e) {}
+};
+try { const t = localStorage.getItem("funda-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+
+/* ---------- calculator ---------- */
+const ROLL = 3000; // cm
+const FACTOR = { 3: 1.25, 4: 1.35, 8: 1.45 };
+const TYPE_NAME = { 3: "de 3 fios", 4: "redonda de 4 fios", 8: "redonda de 8 fios" };
+const state = { h: 175, N: 4, p: 2, cores: 2 };
+
+function calc({ h, N, p, cores }) {
+  const ret = Math.round(h * 0.44);
+  const rel = ret + 8;
+  const pouch = 12, tail = 8, loopBraid = 10, popper = 10, margin = 10;
+  const L = Math.ceil((tail + loopBraid * 1.2 + (ret + pouch + rel) * FACTOR[N] + popper + margin) / 5) * 5;
+  const ends = N * p;
+  const corePieces = cores * 2;
+  const total = ends * L + corePieces * 22 + 60;
+  const d = n => (1.1 * Math.sqrt(n / 0.78)).toFixed(1).replace(".", ",");
+  const endN = N === 3 ? 3 : 4;
+  return {
+    ret, rel, L, ends, N, p, cores, corePieces, band: ends / 2,
+    totalM: (total / 100).toFixed(1).replace(".", ","), leftM: ((ROLL - total) / 100).toFixed(1).replace(".", ","),
+    total, diam: d(ends), diamCore: d(ends + cores), typeName: TYPE_NAME[N],
+    markPouch: 5 + ret, drops: Math.max(0, ends - endN), endN,
+  };
+}
+
+function bandBraid(n) {
+  if (n % 3 === 0) return { kind: "3 fios chata", per: n / 3, strands: 3 };
+  if (n % 4 === 0) return { kind: "4 fios chata", per: n / 4, strands: 4 };
+  return null;
+}
+
+function render() {
+  const c = calc(state);
+  $$("[data-c]").forEach(e => { e.textContent = c[e.dataset.c]; });
+  $$("[data-show='cores']").forEach(e => { e.style.display = c.cores ? "" : "none"; });
+  const pct = c.total / ROLL * 100;
+  const m = $("#meter");
+  m.querySelector("i").style.width = Math.min(100, pct) + "%";
+  m.classList.toggle("over", pct > 100);
+
+  const msgs = [];
+  if (pct > 100) msgs.push(`Passa dos 30 m (precisa de ${c.totalM} m). Use menos barbantes por fio ou menos alma.`);
+  const bb = Number.isInteger(c.band) ? bandBraid(c.band) : null;
+  if (!bb) msgs.push(`A bolsa fendida precisa de um número par de pontas que divida em tiras de 3 ou 4 (agora são ${c.ends}). Para 3 fios use 2 barbantes por fio; para 4 fios use 2; para 8 fios use 1.`);
+  if (c.ends > 16) msgs.push("Mais de 16 pontas fica grossa e difícil de trançar com este barbante.");
+  $("#alert").innerHTML = msgs.map(t => `<p>${t}</p>`).join("");
+
+  $("#pouchTxt").innerHTML = bb
+    ? `Cada tira: <b>${bb.kind}</b>${bb.per > 1 ? `, com ${bb.per} pontas juntas em cada fio` : ""}.`
+    : `<span class="warn">Ajuste os barbantes por fio na calculadora para a bolsa dividir certo.</span>`;
+
+  $("#taperTxt").innerHTML = c.drops
+    ? `Você tem <b class="m">${c.ends} pontas</b> e termina com <b class="m">${c.endN}</b>. São <b class="m">${c.drops} retiradas</b>, uma a cada <b class="m">${(25 / (c.drops + 1)).toFixed(1).replace(".", ",")} cm</b>.` +
+      (c.N === 8 ? " Na trança de 8 com 1 barbante: no começo dos 25 cm, junte os fios em pares e siga como trança redonda de 4 (cada fio = 2 barbantes); depois tire 1 barbante de cada par." : "")
+    : `Com 1 barbante por fio não há o que tirar. Nos últimos 25 cm aperte mais a trança: ela fica um pouco mais fina e firme.`;
+
+  drawAnatomy(c);
+  drawCut(c);
+  drawTaper(c);
+  drawXsec(c);
+}
+
+function bindSeg(id, key) {
+  const box = $(id);
+  box.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    state[key] = +b.dataset.v;
+    if (key === "N") { // sensible default plies per braid
+      state.p = { 3: 2, 4: 2, 8: 1 }[state.N];
+      $$("#segPly button").forEach(x => x.setAttribute("aria-pressed", +x.dataset.v === state.p));
+    }
+    render();
+  });
+}
+bindSeg("#segType", "N"); bindSeg("#segPly", "p"); bindSeg("#segCore", "cores");
+$("#h").addEventListener("input", e => {
+  const v = +e.target.value;
+  if (v >= 120 && v <= 215) { state.h = v; render(); }
+});
+
+/* ---------- drawings ---------- */
+function cord(g, d, w, dash) {
+  el("path", { d, stroke: "var(--rami)", "stroke-width": w, fill: "none", "stroke-linecap": "round" }, g);
+  el("path", { d, stroke: "var(--rami-d)", "stroke-width": w, fill: "none", "stroke-dasharray": dash || "4 6", opacity: .6 }, g);
+}
+function dim(g, x1, x2, y, label) {
+  el("path", { d: `M${x1} ${y - 6}V${y + 6}M${x1} ${y}H${x2}M${x2} ${y - 6}V${y + 6}`, stroke: "var(--mark)", "stroke-width": 2, fill: "none" }, g);
+  const t = el("text", { x: (x1 + x2) / 2, y: y + 22, "text-anchor": "middle", fill: "var(--mark)", "font-size": 14 }, g);
+  t.textContent = label;
+}
+function lbl(g, x, y, s, anchor = "middle") {
+  const t = el("text", { x, y, "text-anchor": anchor, fill: "var(--muted)", "font-size": 13 }, g);
+  t.textContent = s;
+}
+
+function drawAnatomy(c) {
+  const s = $("#anat"); s.innerHTML = "";
+  const parts = [5, c.ret, 12, c.rel, 10];
+  const T = parts.reduce((a, b) => a + b);
+  const k = 900 / T, x0 = 40, y = 100;
+  let x = x0;
+  const X = parts.map(p => (x += p * k));
+  const [xl, xr, xp, xs, xe] = X;
+  const g = el("g", {}, s);
+  // loop
+  cord(g, `M${xl} ${y} C${x0 - 30} ${y - 40} ${x0 - 30} ${y + 40} ${xl} ${y}`, 7);
+  // retention (thicker last 15cm if core)
+  const thick = c.cores ? 11 : 8;
+  const xCore = xr - 15 * k;
+  cord(g, `M${xl} ${y}H${c.cores ? xCore : xr}`, 8);
+  if (c.cores) cord(g, `M${xCore} ${y}H${xr}`, thick);
+  // pouch
+  cord(g, `M${xr} ${y}C${xr + 20} ${y - 50} ${xp - 20} ${y - 50} ${xp} ${y}`, 6);
+  cord(g, `M${xr} ${y}C${xr + 20} ${y + 50} ${xp - 20} ${y + 50} ${xp} ${y}`, 6);
+  el("ellipse", { cx: (xr + xp) / 2, cy: y, rx: Math.min(20, (xp - xr) / 3), ry: 16, fill: "var(--muted)" }, g);
+  // release: core zone, normal, taper
+  const xC2 = xp + (c.cores ? 10 + 5 * c.cores : 0) * k;
+  const xT = xs - 25 * k;
+  if (c.cores) cord(g, `M${xp} ${y}H${xC2}`, thick);
+  cord(g, `M${xC2} ${y}H${xT}`, 8);
+  const steps = 5;
+  for (let i = 0; i < steps; i++) {
+    const a = xT + (xs - xT) * i / steps, b = xT + (xs - xT) * (i + 1) / steps;
+    cord(g, `M${a} ${y}H${b}`, 8 - i * 1.1, "3 5");
+  }
+  el("circle", { cx: xs, cy: y, r: 9, fill: "var(--rami-d)" }, g);
+  // popper
+  const xm = xs + (xe - xs) / 2;
+  cord(g, `M${xs + 9} ${y}H${xm}`, 3, "2 3");
+  for (const dy of [-10, -5, 0, 5, 10])
+    el("path", { d: `M${xm} ${y}L${xe} ${y + dy}`, stroke: "var(--rami)", "stroke-width": 1.5, fill: "none" }, g);
+  // labels
+  lbl(g, x0, y - 48, "laço", "start");
+  lbl(g, (xl + xr) / 2, y - 22, "corda de retenção");
+  lbl(g, (xr + xp) / 2, y - 52, "bolsa");
+  lbl(g, (xp + xs) / 2, y - 22, "corda de soltura");
+  lbl(g, xs, y - 44, "nó");
+  lbl(g, xe, y - 22, "chicote", "end");
+  if (c.cores) {
+    el("path", { d: `M${xCore} ${y + 56}V${y + 48}H${xC2}V${y + 56}`, stroke: "var(--ok)", "stroke-width": 2, fill: "none" }, g);
+    const t = el("text", { x: (xCore + xC2) / 2, y: y + 72, "text-anchor": "middle", fill: "var(--ok)", "font-size": 13 }, g);
+    t.textContent = "+ alma (mais grossa)";
+  }
+  el("path", { d: `M${xT} ${y + 56}V${y + 48}H${xs}V${y + 56}`, stroke: "var(--ok)", "stroke-width": 2, fill: "none" }, g);
+  const t2 = el("text", { x: (xT + xs) / 2, y: y + 72, "text-anchor": "middle", fill: "var(--ok)", "font-size": 13 }, g);
+  t2.textContent = "afina 25";
+  dim(g, xl, xr, 190, c.ret + " cm");
+  dim(g, xr, xp, 190, "12");
+  dim(g, xp, xs, 190, c.rel + " cm");
+  dim(g, xs, xe, 190, "10");
+  const tt = el("text", { x: 500, y: 242, "text-anchor": "middle", fill: "var(--muted)", "font-size": 13 }, g);
+  tt.textContent = `total do laço à ponta ≈ ${T} cm · espessura ≈ ${c.diam} mm`;
+}
+
+function drawCut(c) {
+  const s = $("#cutFig"); s.innerHTML = "";
+  const g = el("g", {}, s);
+  const k = 900 / c.L, x0 = 50, y = 60;
+  const at = cm => x0 + cm * k;
+  el("path", { d: `M${x0} ${y}H${at(c.L)}`, stroke: "var(--rami)", "stroke-width": 5, "stroke-linecap": "round" }, g);
+  const marks = [[0, "0"], [8, "8 rabo"], [18, "18 laço"]];
+  marks.forEach(([cm, t]) => {
+    el("path", { d: `M${at(cm)} ${y - 14}V${y + 14}`, stroke: "var(--mark)", "stroke-width": 2 }, g);
+    const tx = el("text", { x: at(cm), y: y - 22, "text-anchor": cm ? "middle" : "start", fill: "var(--mark)", "font-size": 13 }, g);
+    tx.textContent = t;
+  });
+  dim(g, x0, at(8), 100, "");
+  dim(g, at(18), at(c.L), 100, `${c.L - 18} cm vão para trança + ponta`);
+  const te = el("text", { x: at(c.L), y: y - 22, "text-anchor": "end", fill: "var(--mark)", "font-size": 13 }, g);
+  te.textContent = c.L + " cm";
+}
+
+function drawTaper(c) {
+  const s = $("#taperFig"); s.innerHTML = "";
+  const g = el("g", {}, s);
+  const steps = c.drops + 1;
+  const x0 = 40, x1 = 880, w = (x1 - x0) / steps;
+  for (let i = 0; i < steps; i++) {
+    const n = c.ends - i;
+    const h = 20 + n * 6;
+    el("rect", { x: x0 + i * w, y: 100 - h / 2, width: w + 1, height: h, fill: "var(--rami)", opacity: .9 - i * .04 }, g);
+    const t = el("text", { x: x0 + i * w + w / 2, y: 100 + h / 2 + 18, "text-anchor": "middle", fill: "var(--ink)", "font-size": 14 }, g);
+    t.textContent = c.drops ? n : c.ends;
+  }
+  el("circle", { cx: x1 + 14, cy: 100, r: 14, fill: "var(--rami-d)" }, g);
+  lbl(g, x1 + 14, 140, "nó");
+  for (const dy of [-8, -3, 2, 7]) el("path", { d: `M${x1 + 28} 100L${990} ${100 + dy}`, stroke: "var(--rami)", "stroke-width": 1.5 }, g);
+  dim(g, x0, x1, 180, "25 cm · número = pontas na trança naquele trecho");
+}
+
+const COLORS = ["#E4572E", "#2F80ED", "#F2C230", "#8D6E4A", "#2BB673", "#C04FD8", "#FF9F1C", "#7FD6E6"];
+const CNAMES = ["vermelho", "azul", "amarelo", "marrom", "verde", "roxo", "laranja", "ciano"];
+
+function drawXsec(c) {
+  const g = $("#xsec"); g.innerHTML = "";
+  const n = Math.min(c.ends, 16);
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2;
+    el("circle", { cx: 100 + Math.cos(a) * 34, cy: 100 + Math.sin(a) * 34, r: Math.max(7, 22 - n), fill: i % 8 === 2 ? "#E8E2D0" : COLORS[i % 8], stroke: "rgba(0,0,0,.35)" }, g);
+  }
+}
+
+/* ---------- braid engine ---------- */
+// A step moves one outer strand along waypoints. Each waypoint: [x slot, layer 'f'|'b'].
+// The last waypoint's x is where the strand is inserted.
+const BRAIDS = {
+  "3": {
+    n: 3, title: "Trança de 3 fios (chata)",
+    intro: "A trança de cabelo. Rápida, fica chata. Boa para o laço do dedo e para quem está começando.",
+    step: (side) => side === "R"
+      ? { from: 2, wps: [[1, "f"]], say: c => `${c} (ponta direita) passa <b>por cima</b> do fio do meio e vira o novo meio.` }
+      : { from: 0, wps: [[1, "f"]], say: c => `${c} (ponta esquerda) passa <b>por cima</b> do fio do meio e vira o novo meio.` },
+  },
+  "4": {
+    n: 4, title: "Redonda de 4 fios",
+    intro: "Segure 2 fios em cada mão. A corda sai redonda e firme. É a trança padrão de funda.",
+    step: (side) => side === "R"
+      ? { from: 3, wps: [[0.5, "b"], [2, "f"]], say: c => `${c} (ponta direita) passa <b>por trás</b> de 2 fios, aparece no meio do grupo esquerdo e volta <b>por cima</b> de 1. Fica como o fio de dentro da mão direita.` }
+      : { from: 0, wps: [[2.5, "b"], [1, "f"]], say: c => `${c} (ponta esquerda) passa <b>por trás</b> de 2 fios, aparece no meio do grupo direito e volta <b>por cima</b> de 1. Fica como o fio de dentro da mão esquerda.` },
+  },
+  "8": {
+    n: 8, title: "Redonda de 8 fios",
+    intro: "Mesma ideia da de 4, com 4 fios em cada mão. Corda mais grossa e bonita. Exige atenção na contagem.",
+    step: (side) => side === "R"
+      ? { from: 7, wps: [[1.5, "b"], [4, "f"]], say: c => `${c} (ponta direita) passa <b>por trás</b> de 5 fios, aparece entre o 2º e o 3º da mão esquerda e volta <b>por cima</b> de 2. Fica como o fio de dentro da mão direita.` }
+      : { from: 0, wps: [[5.5, "b"], [3, "f"]], say: c => `${c} (ponta esquerda) passa <b>por trás</b> de 5 fios, aparece entre o 2º e o 3º da mão direita e volta <b>por cima</b> de 2. Fica como o fio de dentro da mão esquerda.` },
+  },
+  "f4": {
+    n: 4, title: "Chata de 4 fios (tiras da bolsa)",
+    intro: "Usada nas tiras da bolsa quando cada tira tem 4 pontas. Fica larga e plana, boa para abraçar a pedra.",
+    step: (side) => side === "L"
+      ? { from: 0, wps: [[1, "f"]], say: c => `${c} (ponta esquerda) passa <b>por cima</b> do vizinho.` }
+      : { from: 3, wps: [[1.6, "b"], [1, "f"]], say: c => `${c} (ponta direita) passa <b>por baixo</b> do vizinho e <b>por cima</b> do seguinte.` },
+  },
+};
+
+const B = { key: "4", order: [], rows: 0, side: "R", timer: null };
+const svgB = $("#braid");
+const ROW_H = 46, TOP = 30, MAX_ROWS = 9;
+let gBraid;
+const slotX = (i, n) => 110 + (i - (n - 1) / 2) * (n > 4 ? 22 : 34);
+
+function braidReset() {
+  braidPause();
+  const def = BRAIDS[B.key];
+  B.order = [...Array(def.n).keys()];
+  B.rows = 0; B.side = B.key === "f4" ? "L" : "R";
+  svgB.innerHTML = "";
+  gBraid = el("g", { style: "transition:transform .6s ease" }, svgB);
+  el("rect", { x: 0, y: -500, width: 220, height: 500 + TOP - 4, fill: "var(--panel)" }, svgB);
+  el("rect", { x: 40, y: TOP - 16, width: 140, height: 14, rx: 3, fill: "var(--rami-d)" }, svgB);
+  // starting stubs
+  B.order.forEach((id, i) => {
+    const x = slotX(i, def.n);
+    el("path", { d: `M${x} ${TOP - 4}V${TOP}`, stroke: COLORS[id], "stroke-width": 7, "stroke-linecap": "round" }, gBraid);
+  });
+  $("#braidTitle").textContent = def.title;
+  $("#braidIntro").textContent = def.intro;
+  $("#say").innerHTML = "Aperte <b>Próximo passo</b> para ver um cruzamento de cada vez, ou <b>Tocar</b>.";
+  $("#stepN").textContent = 0;
+}
+
+function seg(g, d, color, layer, animate) {
+  const w = layer === "b" ? 3.5 : 7;
+  const parts = [];
+  if (layer !== "b") parts.push(el("path", { d, stroke: "var(--panel)", "stroke-width": w + 5, fill: "none", "stroke-linecap": "round", pathLength: 1 }, g));
+  parts.push(el("path", { d, stroke: color, "stroke-width": w, fill: "none", "stroke-linecap": "round", opacity: layer === "b" ? .55 : 1, pathLength: 1 }, g));
+  if (animate) parts.forEach(p => {
+    p.style.strokeDasharray = 1; p.style.strokeDashoffset = 1;
+    p.getBoundingClientRect();
+    p.style.transition = "stroke-dashoffset .7s ease";
+    requestAnimationFrame(() => { p.style.strokeDashoffset = 0; });
+  });
+}
+const curve = (x0, y0, x1, y1) => { const ym = (y0 + y1) / 2; return `M${x0} ${y0}C${x0} ${ym} ${x1} ${ym} ${x1} ${y1}`; };
+
+function braidStep() {
+  const def = BRAIDS[B.key], n = def.n;
+  const st = def.step(B.side);
+  const active = B.order[st.from];
+  const newOrder = B.order.filter(id => id !== active);
+  const ins = st.wps[st.wps.length - 1][0];
+  newOrder.splice(ins, 0, active);
+
+  const y0 = TOP + B.rows * ROW_H, y1 = y0 + ROW_H;
+  const row = el("g", {}, gBraid);
+  const back = el("g", {}, row), mid = el("g", {}, row), front = el("g", {}, row);
+  const anim = !reduced;
+  // active strand pieces
+  let px = slotX(st.from, n), py = y0;
+  st.wps.forEach(([x, layer], i) => {
+    const ny = y0 + ROW_H * (i + 1) / st.wps.length;
+    const nx = slotX(x, n);
+    seg(layer === "b" ? back : front, curve(px, py, nx, ny), COLORS[active], layer, anim);
+    px = nx; py = ny;
+  });
+  // passive strands
+  B.order.forEach((id, i) => {
+    if (id === active) return;
+    seg(mid, curve(slotX(i, n), y0, slotX(newOrder.indexOf(id), n), y1), COLORS[id], "m", anim);
+  });
+  B.order = newOrder;
+  B.rows++;
+  const off = Math.max(0, B.rows - MAX_ROWS) * ROW_H;
+  gBraid.style.transform = `translateY(${-off}px)`;
+  $("#say").innerHTML = `<span class="dot" style="background:${COLORS[active]}"></span>` + st.say(`Fio <b>${CNAMES[active]}</b>`);
+  $("#stepN").textContent = B.rows;
+  B.side = B.side === "R" ? "L" : "R";
+  if (B.rows > 60) braidReset();
+}
+
+function braidPlay() {
+  if (B.timer) return braidPause();
+  $("#bPlay").textContent = "⏸ Pausar";
+  braidStep();
+  B.timer = setInterval(braidStep, 1600);
+}
+function braidPause() {
+  clearInterval(B.timer); B.timer = null;
+  $("#bPlay").textContent = "▶ Tocar";
+}
+$("#bPlay").onclick = braidPlay;
+$("#bStep").onclick = () => { braidPause(); braidStep(); };
+$("#bReset").onclick = braidReset;
+$("#segBraid").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  $$("#segBraid button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  B.key = b.dataset.v; braidReset();
+});
+
+if (reduced) document.querySelectorAll("svg").forEach(s => s.pauseAnimations && s.pauseAnimations());
+
+render();
+braidReset();
+// show a few crossings already drawn so the figure isn't empty
+for (let i = 0; i < 4; i++) braidStep();
+$("#say").innerHTML = "Já tem 4 cruzamentos prontos. Aperte <b>Próximo passo</b> ou <b>Tocar</b>.";
+})();
+</script>
+</body>
+</html>
