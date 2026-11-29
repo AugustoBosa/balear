@@ -16,7 +16,7 @@ export function Inicio({ e, set, feitos, totalItens }: { e: Estado; set: (e: Est
   const comSugestao = (n: Estado) => set({ ...n, camadas: sugerirCamadas(n) })
   const tranca = { 3: tr('3 fios, chata', '3-strand, flat'), 4: tr('4 fios, redonda', '4-strand, round'), 8: tr('8 fios, redonda', '8-strand, round') }
 
-  const comparar = ['pedra', 'arco-longo', '22lr', '9mm', '556'].map((id) => PRESETS.find((p) => p.id === id)!)
+  const comparar = ['pedra', 'glande', 'arco-longo', 'beisebol', '22lr'].map((id) => PRESETS.find((p) => p.id === id)!)
   const max = Math.log10(Math.max(...comparar.map(energia)))
 
   const marcos = [

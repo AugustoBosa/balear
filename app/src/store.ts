@@ -77,10 +77,10 @@ export const salvarTema = (t: 'claro' | 'escuro') => gravar(TEMA, t)
 // ---------- física: tabela editável de projéteis ----------
 
 export type EstadoFisica = { projeteis: Projetil[]; trajetoria: string[]; angulo: number; altura: number; comAr: boolean }
-const FISICA = 'sling.fisica'
+const FISICA = 'sling.fisica.v2' // v2: lista padrão reduzida
 export const FISICA_PADRAO: EstadoFisica = {
   projeteis: PRESETS,
-  trajetoria: ['pedra', 'glande', 'arco-longo', 'composto', 'beisebol'],
+  trajetoria: ['pedra', 'glande', 'arco-longo', 'beisebol'],
   angulo: 35,
   altura: 1.7,
   comAr: true,

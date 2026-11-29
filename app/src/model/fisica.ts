@@ -24,18 +24,13 @@ export const energiaPorArea = (p: Pick<Projetil, 'massaG' | 'velocidade' | 'diam
 export const velocidadeFunda = (raioM: number, voltasPorSegundo: number) => 2 * Math.PI * raioM * voltasPorSegundo
 
 // ponytail: valores típicos publicados, arredondados; a página diz que são aproximados e editáveis.
+// Só referências da mesma ordem de grandeza da funda; o usuário adiciona outras na tabela.
 export const PRESETS: Projetil[] = [
   { id: 'pedra', nome: tr('Pedra de funda', 'Sling stone'), grupo: 'funda', massaG: 60, velocidade: 35, diametroMm: 35, cd: 0.47 },
   { id: 'glande', nome: tr('Glande de chumbo', 'Lead sling bullet'), grupo: 'funda', massaG: 30, velocidade: 50, diametroMm: 15, cd: 0.4 },
   { id: 'arco-longo', nome: tr('Flecha de arco longo', 'Longbow arrow'), grupo: 'arco', massaG: 60, velocidade: 50, diametroMm: 11, cd: 1.5 },
-  { id: 'composto', nome: tr('Flecha de arco composto', 'Compound bow arrow'), grupo: 'arco', massaG: 25, velocidade: 90, diametroMm: 8, cd: 1.5 },
-  { id: 'besta', nome: tr('Virote de besta medieval', 'Medieval crossbow bolt'), grupo: 'arco', massaG: 80, velocidade: 45, diametroMm: 12, cd: 1.2 },
   { id: 'beisebol', nome: tr('Bola de beisebol arremessada', 'Pitched baseball'), grupo: 'referencia', massaG: 145, velocidade: 40, diametroMm: 74, cd: 0.35 },
   { id: '22lr', nome: '.22 LR', grupo: 'arma', massaG: 2.6, velocidade: 330, diametroMm: 5.7, cd: 0.3 },
-  { id: '9mm', nome: '9 mm Luger', grupo: 'arma', massaG: 8, velocidade: 360, diametroMm: 9, cd: 0.3 },
-  { id: '556', nome: '5,56 × 45 mm', grupo: 'arma', massaG: 4, velocidade: 940, diametroMm: 5.7, cd: 0.25 },
-  { id: '762', nome: '7,62 × 39 mm', grupo: 'arma', massaG: 8, velocidade: 715, diametroMm: 7.9, cd: 0.28 },
-  { id: '308', nome: '.308 Winchester', grupo: 'arma', massaG: 9.7, velocidade: 850, diametroMm: 7.8, cd: 0.25 },
 ]
 
 export type Ponto = { x: number; y: number; t: number }
