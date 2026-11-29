@@ -1,2 +1,6 @@
 graphify-out/
 .claude/settings.local.json
+.impeccable/questions/
+.impeccable/decision/
+.impeccable/review/
+.impeccable/checkpoint-*.png
