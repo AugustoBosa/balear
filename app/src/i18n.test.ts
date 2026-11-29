@@ -11,19 +11,18 @@ test('detecta idioma: salvo > navegador (só prefixo) > inglês com destaque', a
 test('toda frase tr() tem pt e en; catálogos (quando existirem) cobrem tudo e mantêm os marcadores', async () => {
   const { CATALOGOS, IDIOMAS } = await import('./i18n')
   // @ts-expect-error script .mjs sem tipos
-  const { arquivos, varrer } = await import('../scripts/tr-scan.mjs')
-  const { readFileSync } = await import('node:fs')
+  const { pares } = await import('../scripts/tr-scan.mjs')
   const dir = new URL('.', import.meta.url).pathname.replace(/^\/(\w:)/, '$1')
-  const achados = (arquivos(dir) as string[]).flatMap((f) => varrer(readFileSync(f, 'utf8')) as { pt: { bruto: string }; en: { bruto: string } }[])
-  expect(achados.length).toBeGreaterThan(50)
+  const achados = pares(dir) as { pt: string; en: string }[]
+  expect(achados.length).toBeGreaterThan(200)
   const marcadores = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join()
   for (const a of achados) {
-    expect(a.pt.bruto.trim(), a.en.bruto).not.toBe('')
-    expect(marcadores(a.pt.bruto), a.en.bruto).toBe(marcadores(a.en.bruto))
+    expect(a.pt.trim(), a.en).not.toBe('')
+    expect(marcadores(a.pt), a.en).toBe(marcadores(a.en))
   }
-  const todas = achados.map((a) => a.en.bruto)
+  const todas = achados.map((a) => a.en)
   for (const { codigo } of IDIOMAS.filter((i) => i.codigo !== 'pt' && i.codigo !== 'en')) {
-    const cat = CATALOGOS[codigo]!
+    const cat = (CATALOGOS as Record<string, Record<string, string>>)[codigo]
     expect(todas.filter((k) => !(k in cat)), `${codigo}: faltam`).toEqual([])
     for (const [k, v] of Object.entries(cat)) expect(marcadores(v), `${codigo}: ${k}`).toBe(marcadores(k))
   }

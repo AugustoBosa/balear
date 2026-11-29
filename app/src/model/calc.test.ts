@@ -41,4 +41,5 @@ test('bolsa: tiras de 2, 3 ou 4; sugestão cabe no rolo, divide a bolsa e mira ~
   expect(sugerirCamadas({ ...PADRAO, materialId: 'paracord', roloM: 30 })).toBe(1)
   expect(sugerirCamadas({ ...PADRAO, tranca: 8 })).toBe(1)
   expect(sugerirCamadas({ ...PADRAO, tranca: 3 })).toBe(2) // 3×1 e 3×3 não dividem a bolsa
+  expect(sugerirCamadas({ ...PADRAO, materialId: 'nylon', roloM: 100 })).toBe(2) // 4×1 daria 3,4 mm (fina)
 })

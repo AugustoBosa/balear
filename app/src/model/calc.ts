@@ -93,11 +93,11 @@ export function calc(e: Estado) {
 
 export type Calculo = ReturnType<typeof calc>
 
-/** barbantes por fio sugeridos: sem alerta grave (cabe no rolo, divide a bolsa) e espessura mais perto de 4 mm */
+/** barbantes por fio sugeridos: sem alerta grave (cabe no rolo, divide a bolsa), com menos avisos e espessura mais perto de 4 mm */
 export function sugerirCamadas(e: Estado): 1 | 2 | 3 {
   const opcoes = ([1, 2, 3] as const).map((camadas) => {
     const c = calc({ ...e, camadas })
-    return { camadas, grave: c.alertas.some((a) => a.grave), erro: Math.abs(c.mm - 4) }
+    return { camadas, grave: c.alertas.some((a) => a.grave), avisos: c.alertas.length, erro: Math.abs(c.mm - 4) }
   })
-  return opcoes.sort((a, b) => Number(a.grave) - Number(b.grave) || a.erro - b.erro)[0].camadas
+  return opcoes.sort((a, b) => Number(a.grave) - Number(b.grave) || a.avisos - b.avisos || a.erro - b.erro)[0].camadas
 }

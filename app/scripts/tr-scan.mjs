@@ -86,3 +86,9 @@ export function chaves(dir) {
   }
   return mapa
 }
+
+// todos os pares { pt, en } (já sem escapes) de todo o src
+export function pares(dir) {
+  const lit = (l) => (l.aspa === '`' ? l.bruto : desescapar(l.bruto))
+  return arquivos(dir).flatMap((f) => varrer(readFileSync(f, 'utf8')).map((c) => ({ pt: lit(c.pt), en: lit(c.en) })))
+}
