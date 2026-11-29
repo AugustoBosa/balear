@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { tr } from './i18n'
 import { calc } from './model/calc'
+import { Arremesso } from './paginas/Arremesso'
 import { Guia } from './paginas/Guia'
 import { Fisica } from './paginas/Fisica'
 import { Historia } from './paginas/Historia'
@@ -10,7 +11,7 @@ import { carregarChecklist, carregarEstado, carregarTema, salvarChecklist, salva
 import { NOMES, Nav } from './ui/Nav'
 
 export default function App() {
-  const { rota } = useRota()
+  const { rota, ancora } = useRota()
   const [e, setE] = useState<Estado>(carregarEstado)
   const [feitos, setFeitos] = useState<string[]>(carregarChecklist)
   const [tema, setTema] = useState(carregarTema)
@@ -40,6 +41,7 @@ export default function App() {
         {rota === 'guia' && <Guia e={e} set={setE} c={c} feitos={feitos} setFeitos={setFeitos} />}
         {rota === 'historia' && <Historia />}
         {rota === 'fisica' && <Fisica e={e} />}
+        {rota === 'arremesso' && <Arremesso ancora={ancora} />}
       </main>
       <footer className="rodape">
         <div>

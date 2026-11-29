@@ -25,7 +25,8 @@ A free, sourced, interactive reference that joins three things usually found apa
 - No account, no server; all state in the browser (localStorage). Shared by link.
 
 ## Capabilities and Constraints
-- 4 pages: Home, History & peoples, Physics, Build guide. Hash routes (`#/`, `#/historia`, `#/fisica`, `#/guia`) on GitHub Pages.
+- 5 pages: Home, History & peoples, Physics, Build guide, Throwing techniques. Hash routes (`#/`, `#/historia`, `#/fisica`, `#/guia`, `#/arremesso`) on GitHub Pages.
+- Throwing: 6 techniques (underhand, overhand, figure 8, sidearm, overhead, single turn) animated from one pose model (`app/src/model/mecanicas.ts`), 4 study frames each, practice plan.
 - Stack: Vite + React + TypeScript in `app/`, same structure and i18n scheme as the sibling project rodante (`tr('pt','en')` inline; other languages in `src/locales/` later).
 - Languages now: pt-BR and English. Spanish, French, German, Italian after validation.
 - Build guide: cutting calculator (height, cord type from 8 presets or custom, roll length, short/medium/long size, 3/4/8-strand braid, strings per strand, core), animated braids, illustrated steps, saved checklist.

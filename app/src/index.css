@@ -203,7 +203,7 @@ ul.tight li, ol.tight li { margin: 6px 0; }
 @media (max-width: 900px) { .home { grid-template-columns: 1fr; gap: 28px; padding: 24px 16px 0; } }
 
 .colecao { max-width: 1240px; margin: 80px auto 0; padding: 0 24px; }
-.colecao-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--tinta); }
+.colecao-grade { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--tinta); }
 .colecao-item { padding: 22px 32px 8px 0; margin: 0; }
 .colecao-item + .colecao-item { padding-left: 32px; border-left: 1px solid var(--fio); }
 .colecao-item h2 { font-size: 1.6rem; margin: 8px 0 10px; }
@@ -297,3 +297,25 @@ ul.tight li, ol.tight li { margin: 6px 0; }
 @keyframes corre { to { left: calc(100% - 12px); } }
 @media (max-width: 600px) { .raia { grid-template-columns: 1fr auto; } .raia-pista { grid-column: 1 / -1; grid-row: 2; } }
 @media (prefers-reduced-motion: reduce) { .raia-pista i { left: calc(100% - 12px); } }
+
+/* Arremesso */
+.mecanica { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; align-items: start; }
+.mecanica h2 { margin-top: 4px; }
+.mecanica .ficha > div { grid-template-columns: 9rem 1fr; }
+.palco > svg { display: block; width: 100%; max-height: 62vh; }
+.palco .controls { align-items: center; }
+.palco .seg button { padding: 8px 12px; }
+.quadros { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.quadros > li { border-top: 1px solid var(--tinta); padding-top: 10px; }
+.quadros .mono { color: var(--bronze); margin: 8px 0 4px; }
+.quadros p:last-child { font-size: 15.5px; margin: 0; }
+.quadro { display: block; width: 100%; padding: 6px; background: var(--placa); border: 1px solid transparent; border-radius: 2px; cursor: pointer; }
+.quadro:hover { border-color: var(--fio); }
+.quadro svg { display: block; width: 100%; }
+@media (max-width: 960px) { .mecanica { grid-template-columns: 1fr; } .quadros { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .quadros { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) and (min-width: 601px) {
+  .colecao-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .colecao-item:nth-child(3) { padding-left: 0; border-left: 0; }
+}
+.quadros + h3 { margin-top: 36px; }

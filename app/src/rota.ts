@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 // Rotas por hash (#/fisica): funcionam no GitHub Pages sem servidor, como no rodante.
-export const ROTAS = ['', 'historia', 'fisica', 'guia'] as const
+export const ROTAS = ['', 'historia', 'fisica', 'guia', 'arremesso'] as const
 export type Rota = (typeof ROTAS)[number]
 
 /** "#/fisica#calc" → { rota: 'fisica', ancora: 'calc' }; rota desconhecida → início */

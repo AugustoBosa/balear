@@ -8,6 +8,7 @@ export const NOMES: Record<Rota, string> = {
   historia: tr('História', 'History'),
   fisica: tr('Física', 'Physics'),
   guia: tr('Guia', 'Guide'),
+  arremesso: tr('Arremesso', 'Throwing'),
 }
 
 export function Nav({ rota, alternarTema }: { rota: Rota; alternarTema: () => void }) {
@@ -18,7 +19,7 @@ export function Nav({ rota, alternarTema }: { rota: Rota; alternarTema: () => vo
           Balear
         </a>
         <ul className="nav-links">
-          {(['historia', 'fisica', 'guia'] as const).map((r) => (
+          {(['historia', 'fisica', 'guia', 'arremesso'] as const).map((r) => (
             <li key={r}>
               <a href={link(r)} aria-current={rota === r ? 'page' : undefined}>
                 {NOMES[r]}

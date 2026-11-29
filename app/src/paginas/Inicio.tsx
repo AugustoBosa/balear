@@ -3,8 +3,10 @@ import { calc, sugerirCamadas } from '../model/calc'
 import { PRESETS, energia, momento } from '../model/fisica'
 import { MATERIAIS, PERSONALIZADO, materialPorId } from '../model/materiais'
 import { TAMANHOS } from '../model/tamanhos'
+import { MECANICAS, mecanica } from '../model/mecanicas'
 import { link } from '../rota'
 import type { Estado, Tranca } from '../store'
+import { Arremessador } from '../ui/Arremessador'
 import { NOMES } from '../ui/Nav'
 import { PranchaFunda } from '../ui/Prancha'
 
@@ -187,6 +189,16 @@ export function Inicio({ e, set, feitos, totalItens }: { e: Estado; set: (e: Est
                 <dd className="m">{tr('{f} de {t} feitos', '{f} of {t} done', { f: feitos, t: totalItens })}</dd>
               </div>
             </dl>
+          </article>
+          <article className="colecao-item">
+            <span className="mono">{tr('IV · {n} mecânicas', 'IV · {n} techniques', { n: MECANICAS.length })}</span>
+            <h2>
+              <a href={link('arremesso')}>{tr('Mecânicas de arremesso', 'Throwing techniques')}</a>
+            </h2>
+            <p>{tr('Por baixo, por cima, figura 8 e a volta única dos antigos, em câmera lenta e quadro a quadro.', 'Underhand, overhand, figure 8 and the single turn of the ancients, in slow motion and frame by frame.')}</p>
+            <a href={link('arremesso', 'overhand')} className="quadro" aria-label={tr('Ver a mecânica por cima', 'See the overhand technique')}>
+              <Arremessador m={mecanica('overhand')} t={0.67} rastro={0.2} orbita={false} rotulo={tr('Arremesso por cima, logo após a soltura', 'Overhand throw, just after release')} />
+            </a>
           </article>
         </div>
       </section>
