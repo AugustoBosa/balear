@@ -87,8 +87,8 @@ footer.rodape div { max-width: none; margin: 0 auto; padding: 24px var(--gut) 48
 @media (max-width: 600px) { .cabeca { padding: 28px 16px 22px; } }
 
 /* prancha */
-.prancha { position: relative; background: var(--placa); border-radius: 2px; padding: 24px 24px 16px; margin: 0; }
-.prancha svg { max-width: 620px; margin: 0 auto; }
+.prancha { position: relative; background: var(--placa); border-radius: 2px; padding: 24px 24px 16px; margin: 0; max-width: 680px; }
+.prancha svg { margin: 0 auto; }
 .prancha-num { position: absolute; top: 14px; right: 18px; color: var(--tinta-2); }
 .prancha figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; color: var(--tinta-2); margin-top: 10px; }
 .desenha path, .desenha ellipse, .desenha circle { stroke-dasharray: 1; stroke-dashoffset: 1; animation: desenha 1.6s var(--ease) 0.1s forwards; }
