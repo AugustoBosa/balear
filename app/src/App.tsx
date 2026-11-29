@@ -49,7 +49,7 @@ export default function App() {
             'Balear é gratuito e de código aberto (MIT). Uma funda lança pedras com força para ferir gravemente: treine em área aberta e nunca mire em pessoas ou animais.',
             'Balear is free and open source (MIT). A sling throws stones hard enough to cause serious injury: practice in open ground and never aim at people or animals.',
           )}{' '}
-          <a href="https://github.com/AugustoBosa/sling">GitHub</a>
+          <a href="https://github.com/AugustoBosa/balear">GitHub</a>
         </div>
       </footer>
     </>

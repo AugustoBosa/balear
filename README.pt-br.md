@@ -1,13 +1,14 @@
 # Balear: a funda — história, física e guia de montagem
 [![en](https://img.shields.io/badge/lang-en-red.svg)](README.md) [![pt-br](https://img.shields.io/badge/lang-pt--br-green.svg)](README.pt-br.md)
 
-**Use online:** https://augustobosa.github.io/sling/
+**Use online:** https://augustobosa.github.io/balear/
 
-Site gratuito e de código aberto sobre a **funda**, em português e inglês, com quatro páginas:
+Site gratuito e de código aberto sobre a **funda**, em português e inglês, com cinco páginas:
 
 - **Início**: a funda como verbete 001 do acervo, com ficha editável (altura, corda, tamanho, trança) e o desenho técnico da *sua* funda em escala.
 - **História e povos**: verbetes com fonte do Neolítico até hoje (Egito, Assíria, Rodes, Baleares, Roma, Andes, Pacífico, Tibete), com filtro por região; leituras prováveis vêm marcadas.
 - **Física**: velocidade de soltura da sua funda (v = 2πrf), tabela editável de projéteis (pedra, flechas, armas de fogo) com energia, momento e energia por área, gráficos de barras (log/linear), trajetórias com e sem ar e uma corrida de 50 m em câmera lenta. Tudo fica salvo no navegador.
+- **Arremesso**: seis mecânicas (por baixo, por cima, figura 8, lateral, sobre a cabeça e a volta única descrita por Vegécio), cada uma em câmera lenta e em quatro quadros, com passos, erros comuns e roteiro de treino.
 - **Guia de montagem**: você escolhe a corda e o tamanho da funda, digita sua altura e recebe:
 
 - lista de corte: quantos barbantes, de que tamanho e quanto do rolo vai usar;
