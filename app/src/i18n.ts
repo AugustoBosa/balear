@@ -4,13 +4,22 @@
 // Para somar um idioma: um arquivo em locales/, um import, uma linha em IDIOMAS e outra em CATALOGOS.
 // ponytail: idioma fixo por carregamento (trocar recarrega a página).
 
+import es from './locales/es'
+import fr from './locales/fr'
+import de from './locales/de'
+import it from './locales/it'
+
 export const IDIOMAS = [
   { codigo: 'pt', nome: 'Português', bcp47: 'pt-BR', pais: 'BR' },
   { codigo: 'en', nome: 'English', bcp47: 'en-US', pais: 'US' },
+  { codigo: 'es', nome: 'Español', bcp47: 'es-ES', pais: 'ES' },
+  { codigo: 'fr', nome: 'Français', bcp47: 'fr-FR', pais: 'FR' },
+  { codigo: 'de', nome: 'Deutsch', bcp47: 'de-DE', pais: 'DE' },
+  { codigo: 'it', nome: 'Italiano', bcp47: 'it-IT', pais: 'IT' },
 ] as const
 
 export type Idioma = (typeof IDIOMAS)[number]['codigo']
-export const CATALOGOS: Partial<Record<Idioma, Record<string, string>>> = {}
+export const CATALOGOS: Partial<Record<Idioma, Record<string, string>>> = { es, fr, de, it }
 
 const CHAVE = 'balear.idioma'
 const ehIdioma = (s: unknown): s is Idioma => IDIOMAS.some((i) => i.codigo === s)

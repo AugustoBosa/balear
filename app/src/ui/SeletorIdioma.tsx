@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { BR, US } from 'country-flag-icons/string/3x2'
+import { BR, US, ES, FR, DE, IT } from 'country-flag-icons/string/3x2'
 import { IDIOMAS, idioma, idiomaNaoSuportado, tr, trocarIdioma } from '../i18n'
 import { IconeAbrir } from './Icones'
 
 // ponytail: bandeira = país do IDIOMAS[].pais; idioma novo → um import acima e uma entrada aqui.
-const BANDEIRA: Record<string, string> = Object.fromEntries(Object.entries({ BR, US }).map(([k, svg]) => [k, `data:image/svg+xml,${encodeURIComponent(svg)}`]))
+const BANDEIRA: Record<string, string> = Object.fromEntries(Object.entries({ BR, US, ES, FR, DE, IT }).map(([k, svg]) => [k, `data:image/svg+xml,${encodeURIComponent(svg)}`]))
 
 export function SeletorIdioma() {
   const [aberto, setAberto] = useState(false)
