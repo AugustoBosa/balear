@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { tr } from '../i18n'
 import { ALTURA_LINHA, CORES, TOPO, explicar, gerar, intro, nomeCor, regra, titulo, type Linha, type TipoTranca } from '../braid/engine'
 import { T } from './fig'
+import { IconePausar, IconeProximo, IconeRecomecar, IconeTocar } from './Icones'
 
 const MAX_LINHAS = 9
 const reduzido = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -77,12 +78,15 @@ export function Trancas() {
           <p>{intro(tipo)}</p>
           <div className="controls">
             <button className="btn primary" type="button" onClick={() => setTocando(!tocando)}>
-              {tocando ? tr('⏸ Pausar', '⏸ Pause') : tr('▶ Tocar', '▶ Play')}
+              {tocando ? <IconePausar size={18} /> : <IconeTocar size={18} />}
+              {tocando ? tr('Pausar', 'Pause') : tr('Tocar', 'Play')}
             </button>
             <button className="btn" type="button" onClick={() => (setTocando(false), setQtd((q) => q + 1))}>
+              <IconeProximo size={18} />
               {tr('Próximo passo', 'Next step')}
             </button>
             <button className="btn" type="button" onClick={() => (setTocando(false), setQtd(1))}>
+              <IconeRecomecar size={18} />
               {tr('Recomeçar', 'Restart')}
             </button>
           </div>

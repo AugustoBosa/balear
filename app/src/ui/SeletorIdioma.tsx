@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { BR, US } from 'country-flag-icons/string/3x2'
 import { IDIOMAS, idioma, idiomaNaoSuportado, tr, trocarIdioma } from '../i18n'
+import { IconeAbrir } from './Icones'
 
 // ponytail: bandeira = país do IDIOMAS[].pais; idioma novo → um import acima e uma entrada aqui.
 const BANDEIRA: Record<string, string> = Object.fromEntries(Object.entries({ BR, US }).map(([k, svg]) => [k, `data:image/svg+xml,${encodeURIComponent(svg)}`]))
@@ -40,7 +41,7 @@ export function SeletorIdioma() {
       <button
         ref={botao}
         type="button"
-        className={`idioma-botao${destaque ? ' idioma-destaque' : ''}`}
+        className={`btn-icone${destaque ? ' idioma-destaque' : ''}`}
         aria-haspopup="true"
         aria-expanded={aberto}
         aria-label={`${tr('Idioma', 'Language')}: ${atual.nome}`}
@@ -50,7 +51,8 @@ export function SeletorIdioma() {
         }}
       >
         <img src={BANDEIRA[atual.pais]} alt="" width="20" height="14" />
-        <span aria-hidden="true">{atual.codigo.toUpperCase()} ▾</span>
+        <span aria-hidden="true">{atual.codigo.toUpperCase()}</span>
+        <IconeAbrir size={16} />
       </button>
       {aberto && (
         <ul className="idioma-lista">
