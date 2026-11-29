@@ -2,12 +2,19 @@ import { useEffect, useState } from 'react'
 import { tr } from '../i18n'
 import { EPOCAS, FASES, NIVEIS, TEXTOS, TREINO } from '../dados/mecanicas'
 import { MECANICAS, mecanica, type IdMecanica } from '../model/mecanicas'
-import { Arremessador } from '../ui/Arremessador'
+import { Arremessador, NOME_CAMERA, type Camera } from '../ui/Arremessador'
 import { IconePausar, IconeProximo, IconeTocar } from '../ui/Icones'
 
 const reduzido = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 const CICLO_S = 2.4 // um ciclo em velocidade real, segundos
 const LENTOS = [1, 3, 8]
+const VISTAS: Camera[] = ['lado', 'frente', 'cima', '3d']
+const LEGENDA_CAMERA: Record<Camera, string> = {
+  lado: tr('de lado: alvo à direita', 'side: target to the right'),
+  frente: tr('de frente: o alvo é você', 'front: you are the target'),
+  cima: tr('de cima: alvo à direita', 'top: target to the right'),
+  '3d': tr('3D: arraste para girar, dois cliques volta', '3D: drag to rotate, double-click resets'),
+}
 
 /** t do ciclo avançando com requestAnimationFrame enquanto `tocando` */
 function useFase(tocando: boolean, lento: number) {
@@ -29,6 +36,7 @@ export function Arremesso({ ancora }: { ancora?: string }) {
   const [id, setId] = useState<IdMecanica>(() => (MECANICAS.some((m) => m.id === ancora) ? (ancora as IdMecanica) : 'underhand'))
   const [tocando, setTocando] = useState(!reduzido)
   const [lento, setLento] = useState(3)
+  const [vista, setVista] = useState<Camera | 'todas'>('todas')
   const [t, setT] = useFase(tocando, lento)
   const m = mecanica(id)
   const x = TEXTOS[id]
@@ -59,7 +67,21 @@ export function Arremesso({ ancora }: { ancora?: string }) {
         <div className="mecanica">
           <figure className="prancha palco">
             <span className="prancha-num mono">{tr('Prancha {n}', 'Plate {n}', { n: MECANICAS.indexOf(m) + 3 })}</span>
-            <Arremessador m={m} t={t} rotulo={tr('Animação: {n}', 'Animation: {n}', { n: x.nome })} />
+            <div className="seg vistas" role="group" aria-label={tr('Vista', 'View')}>
+              {(['todas', ...VISTAS] as const).map((v) => (
+                <button key={v} type="button" aria-pressed={vista === v} onClick={() => setVista(v)}>
+                  {v === 'todas' ? tr('todas', 'all') : NOME_CAMERA[v]}
+                </button>
+              ))}
+            </div>
+            <div className={vista === 'todas' ? 'vistas-grade' : undefined}>
+              {(vista === 'todas' ? VISTAS : [vista]).map((v) => (
+                <figure key={v} className="vista">
+                  <Arremessador m={m} t={t} camera={v} rotulo={tr('{n}, vista: {v}', '{n}, view: {v}', { n: x.nome, v: NOME_CAMERA[v] })} />
+                  <figcaption className="mono">{LEGENDA_CAMERA[v]}</figcaption>
+                </figure>
+              ))}
+            </div>
             <figcaption>
               <span className="mono">{FASES[fase]}</span>
               <span>{tr('pontilhado: caminho da bolsa · círculo: ponto de soltura', 'dashed: pouch path · circle: release point')}</span>
@@ -117,7 +139,7 @@ export function Arremesso({ ancora }: { ancora?: string }) {
             {m.fases.map((ft, i) => (
               <li key={i}>
                 <button type="button" className="quadro" aria-label={tr('Ver quadro: {f}', 'Show frame: {f}', { f: FASES[i] })} onClick={() => (setTocando(false), setT(ft))}>
-                  <Arremessador m={m} t={ft} rastro={0.18} orbita={false} rotulo={`${x.nome}: ${FASES[i]}`} />
+                  <Arremessador m={m} t={ft} camera={m.vista} rastro={0.18} orbita={false} rotulo={`${x.nome}: ${FASES[i]}`} />
                 </button>
                 <p className="mono">
                   {'abcd'[i]} · {FASES[i]}

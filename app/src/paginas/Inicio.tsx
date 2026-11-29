@@ -197,7 +197,7 @@ export function Inicio({ e, set, feitos, totalItens }: { e: Estado; set: (e: Est
             </h2>
             <p>{tr('Por baixo, por cima, figura 8 e a volta única dos antigos, em câmera lenta e quadro a quadro.', 'Underhand, overhand, figure 8 and the single turn of the ancients, in slow motion and frame by frame.')}</p>
             <a href={link('arremesso', 'overhand')} className="quadro" aria-label={tr('Ver a mecânica por cima', 'See the overhand technique')}>
-              <Arremessador m={mecanica('overhand')} t={0.67} rastro={0.2} orbita={false} rotulo={tr('Arremesso por cima, logo após a soltura', 'Overhand throw, just after release')} />
+              <Arremessador m={mecanica('overhand')} camera="3d" t={0.67} rastro={0.2} orbita={false} rotulo={tr('Arremesso por cima, logo após a soltura', 'Overhand throw, just after release')} />
             </a>
           </article>
         </div>

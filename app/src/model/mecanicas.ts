@@ -1,9 +1,11 @@
 // Mecânicas de arremesso como funções de fase t ∈ [0,1) → pose. A animação e as pranchas saem do mesmo modelo.
 // ponytail: cinemática 2D esquemática (braço reto, chaves com interpolação linear), não biomecânica.
-// Coordenadas em cm, y para cima. Vista 'lado': x = para o alvo. Vista 'cima': x = para o alvo, y = esquerda do arremessador.
+// Cada mecânica gira num plano: vertical (vista natural 'lado') ou horizontal (vista natural 'cima').
+// As chaves são 2D no plano; pose() ergue para 3D: x = para o alvo, y = para cima, z = direita do arremessador.
 
 export type Vista = 'lado' | 'cima'
 export type P = [number, number]
+export type V3 = [number, number, number]
 export type IdMecanica = 'underhand' | 'overhand' | 'oito' | 'lateral' | 'helicoptero' | 'balear'
 
 /** [t, ângulo do braço (graus), ângulo da funda (graus, sem módulo: conta as voltas), alcance projetado 0–1 (vista de cima)] */
@@ -24,9 +26,13 @@ export type Mecanica = {
   chaves: Chave[]
   /** figura 8: a bolsa troca de lado do corpo a cada volta */
   oito?: boolean
+  /** plano horizontal: altura da mão, cm */
+  altura?: number
 }
 
-export const OMBRO: Record<Vista, P> = { lado: [0, 145], cima: [0, -20] }
+// ombro direito; no plano: vista de lado (x, y) e vista de cima (x, −z)
+const OMBRO: Record<Vista, P> = { lado: [0, 145], cima: [0, -20] }
+export const OMBRO3: V3 = [0, 145, 20]
 
 // giro anti-horário (ângulo crescente) = na vista de lado, a bolsa passa por baixo indo para a frente
 const RASTEIRO: Chave[] = [
@@ -64,10 +70,13 @@ export const MECANICAS: Mecanica[] = [
       [1, -80, -810],
     ],
   },
-  { id: 'oito', vista: 'lado', braco: 50, funda: 65, giro: 8, soltura: 0.62, fases: [0.06, 0.4, 0.62, 0.8], chaves: RASTEIRO.map(([t, b, f]) => [t, b + 25, f]), oito: true },
+  { id: 'oito', vista: 'lado', braco: 50, funda: 65, giro: 8, soltura: 0.62, fases: [0.06, 0.4, 0.62, 0.8], // 4 voltas (não 3) para a bolsa voltar ao lado de cá e o ciclo fechar
+    chaves: [...RASTEIRO.slice(0, 5).map(([t, b, f]): Chave => [t, b + 25, f]), [0.76, -5, 960], [0.9, -45, 1260], [1, -55, 1345]],
+    oito: true },
   {
     id: 'lateral',
     vista: 'cima',
+    altura: 125,
     braco: 52,
     funda: 65,
     giro: 6,
@@ -89,6 +98,7 @@ export const MECANICAS: Mecanica[] = [
   {
     id: 'helicoptero',
     vista: 'cima',
+    altura: 205,
     braco: 18,
     funda: 70,
     giro: 8,
@@ -145,30 +155,37 @@ function interpolar(chaves: Chave[], t: number) {
   return { braco: b0 + (b1 - b0) * u, funda: f0 + (f1 - f0) * u, alcance: a0 + (a1 - a0) * u }
 }
 
-export type Pose = { ombro: P; mao: P; bolsa: P; /** lado da bolsa no figura 8: 1 = lado de cá, −1 = atrás do corpo */ z: number }
+export type Pose = { ombro: V3; mao: V3; bolsa: V3 }
 
 export function pose(m: Mecanica, tBruto: number): Pose {
   const { braco, funda, alcance } = interpolar(m.chaves, ciclo(tBruto))
-  const ombro = OMBRO[m.vista]
-  const mao = soma(soma(ombro, dir(braco, m.braco)), dir(funda, m.giro))
-  const bolsa = soma(mao, dir(funda, m.funda * alcance))
-  return { ombro, mao, bolsa, z: m.oito ? Math.cos(rad((funda + 95) / 2)) : 1 }
+  const mao = soma(soma(OMBRO[m.vista], dir(braco, m.braco)), dir(funda, m.giro))
+  const b = soma(mao, dir(funda, m.funda * alcance))
+  if (m.vista === 'cima') {
+    const h = m.altura ?? 145
+    // alcance < 1: a funda gira inclinada, a bolsa pende abaixo da mão
+    const queda = m.funda * Math.sqrt(Math.max(0, 1 - alcance * alcance))
+    return { ombro: OMBRO3, mao: [mao[0], h, -mao[1]], bolsa: [b[0], h - queda, -b[1]] }
+  }
+  // figura 8: a cada volta a bolsa passa para o outro lado do corpo
+  const lado = m.oito ? Math.cos(rad((funda + 95) / 2)) : 1
+  return { ombro: OMBRO3, mao: [mao[0], mao[1], m.oito ? 6 + 8 * lado : 22], bolsa: [b[0], b[1], m.oito ? 32 * lado : 24] }
 }
 
 /** velocidade da bolsa em cm por unidade de t (derivada numérica) */
-export function velocidade(m: Mecanica, t: number): P {
+export function velocidade(m: Mecanica, t: number): V3 {
   const h = 0.002
   const a = pose(m, t - h).bolsa
   const b = pose(m, t + h).bolsa
-  return [(b[0] - a[0]) / (2 * h), (b[1] - a[1]) / (2 * h)]
+  return [0, 1, 2].map((i) => (b[i] - a[i]) / (2 * h)) as V3
 }
 
 const G = 4000 // gravidade de mentira, só para a pedra fazer arco na tela
-/** pedra depois da soltura: reta tangente (mais queda na vista de lado); null antes da soltura ou já fora da tela */
-export function pedra(m: Mecanica, tBruto: number): P | null {
+/** pedra depois da soltura: tangente mais queda; null antes da soltura ou já longe */
+export function pedra(m: Mecanica, tBruto: number): V3 | null {
   const dt = ciclo(tBruto) - m.soltura
   if (dt < 0 || dt > 0.3) return null
-  const [x, y] = pose(m, m.soltura).bolsa
-  const [vx, vy] = velocidade(m, m.soltura)
-  return [x + vx * dt, y + vy * dt - (m.vista === 'lado' ? (G * dt * dt) / 2 : 0)]
+  const [x, y, z] = pose(m, m.soltura).bolsa
+  const [vx, vy, vz] = velocidade(m, m.soltura)
+  return [x + vx * dt, y + vy * dt - (G * dt * dt) / 2, z + vz * dt]
 }
