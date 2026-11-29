@@ -1,51 +1,52 @@
 # Design — Balear
 
-World: **Warak'a**. The Andean braided sling: long cords braided in stepped geometric patterns, dyed with cochineal, q'olle gold and chilca green over undyed and black alpaca, a woven pouch in the middle, tassels at the ends. The site is built the way a warak'a is: patterned bands organize everything, each page is a segment of the cord, and the pouch holds what matters.
+World: **Catálogo de museu**. The sling treated as a documented object in an archaeological collection: technical drawings in several views, inventory numbers, a data sheet (ficha), scale bars, sources. Sober, precise, professional. History reads like a catalogue entry, physics like a lab plate, the guide like a conservator's assembly sheet.
+
+Chosen over Warak'a (rejected: Andean theme did not fit, colors too strong, felt amateur) from prototypes in `.impeccable/prototipos/`.
 
 ## Color
 
-Strategy: **Full palette**. Each dye owns a role and a page; color fills whole regions (hero fields, band strips), never a sprinkle on neutral.
+Strategy: **Restrained**. White ground, grey plates, near-black ink, one bronze-green accent for links, selection and the thing being measured or edited.
 
-| Token | Hex | Role |
-|---|---|---|
-| `--lana` | `#F2EEE6` | undyed wool: reading ground (light theme) |
-| `--alpaca` | `#14110F` | black alpaca: ink; reading ground (dark theme) |
-| `--cochinilla` | `#B0124A` | cochineal crimson: Home, primary action |
-| `--qolle` | `#E8A317` | q'olle gold: History; **the thing that moves** (stone, live value) |
-| `--chilca` | `#1D6B5A` | chilca green: Physics |
-| `--anil` | `#283A8C` | indigo: Guide |
-| `--pardo` | `#7A5634` | natural brown alpaca: secondary ink, rules |
+| Token | Light | Dark | Role |
+|---|---|---|---|
+| `--fundo` | `#FFFFFF` | `#151514` | page ground |
+| `--placa` | `#F3F2EE` | `#1F1F1D` | plates (figures, panels) |
+| `--tinta` | `#1E1E1E` | `#ECEAE4` | text, line work |
+| `--tinta-2` | `#62615C` | `#A9A69E` | secondary text, captions |
+| `--fio` | `#D9D7D0` | `#34332F` | rules, borders |
+| `--bronze` | `#4F6B52` | `#9DBB9F` | accent: links, active, measured values |
+| `--bronze-claro` | `#E3EAE1` | `#243126` | accent fills (stone in drawings, tints) |
+| `--alerta` | `#9B2C1F` | `#F08A7A` | errors, danger |
 
-Rules: gold appears on anything in motion or being edited (the stone, the sling tip, the focused field). Text on dyed fields is wool white or alpaca black, whichever passes 4.5:1 (cochineal, chilca, anil take white; qolle takes black). Dark theme swaps ground and ink; dyes stay.
+No second accent. Physics groups in charts use ink weights and the bronze, not new hues.
 
 ## Type
 
-- Display: **Unbounded** 700/900. Wide geometric, built from the same stepped geometry as the braid. Max 6rem, tracking -0.02em, uppercase only for the wordmark.
-- Body: **Atkinson Hyperlegible** 400/700. Chosen for readers with ADHD and low vision; 17–18px, measure 65–72ch.
-- Measurements and data: **Spline Sans Mono** 500, tabular figures. Only for numbers, units and code, never as decoration.
-
-## Pattern (signature material)
-
-`Faixa` (band): a stepped-diamond braid pattern generated from a cell grid, `|x-cx| + |y-cy|` rings cycling through dyes. Used as: the nav strip, section seams, the sling's cords. Variants: `losango` (diamond), `zigue` (chevron), `olho` (eye). Bands are structure (dividers, cords, progress), never wallpaper behind text.
+- **Libre Franklin** 800 for titles (tracking -0.025em, max 4.5rem), 400/500 for body (17–18px, measure 65–72ch), 700 for labels.
+- **Spline Sans Mono** 400/500 for inventory numbers, measurements, units and data, tabular figures. Never decorative.
+- Wordmark: BALEAR, Libre Franklin 800, uppercase, letter-spacing 0.18em.
 
 ## Composition
 
-- Home: one giant warak'a crosses the first viewport diagonally; its segments are the links to History, Physics, Guide; the pouch holds the stone. The working action (height + cord → measurements) sits in the crimson field.
-- Each page opens on its dye field with a band seam below; reading content on wool/alpaca ground.
-- Cards are not the structure. Callouts use a tinted field and a band edge on top, not a colored left border.
-- Radius: 6px on controls, 12px on panels. Elevation: borders only, no soft shadows.
+- Every page opens with a catalogue header: inventory line in mono (e.g. `Inv. 001 · funda de tranças`), title, one-paragraph dek, a 1px ink rule.
+- Figures live on **plates** (`--placa`, 2px radius) labelled `Prancha N` top-right and lettered views (`a · vista geral`). Dimension lines in bronze. Scale bar where the drawing is to scale.
+- Data sheets (`ficha`): two-column definition rows, label in `--tinta-2`, value in body or mono, hairline separators. Fichas can hold inputs (editable fields look like the rows they sit in).
+- Sections of the site are numbered with roman numerals (I História, II Física, III Guia) because the collection is ordered; nothing else gets numbers except real step sequences.
+- No cards as structure, no shadows, no colored side borders. Elevation = plate color only.
 
 ## Components
 
-- Nav: band strip (8px) on top; wordmark left; literal nouns (História, Física, Guia); language and theme as drawn icon buttons. Active page underlined by a short band in its dye.
-- Buttons: primary = cochineal fill, white text; secondary = 1.5px ink outline. Focus ring 3px gold, 2px offset.
-- Inputs: wool fill, ink outline; focused outline gold.
-- Icons: authored SVG, 1.75px stroke, round caps. No emoji or unicode glyphs as icons.
+- Nav: wordmark left, literal nouns (História, Física, Guia), theme and language as drawn icon buttons; active link underlined 2px in ink.
+- Buttons: primary = ink fill, white text, 3px radius; secondary = text link in bronze with underline.
+- Inputs: white field, 1px `--fio` border, focus 2px bronze outline.
+- Callouts: plate tint with a 1px rule on top; danger uses `--alerta` text.
+- Icons: authored SVG, 1.75px stroke, round caps.
 
 ## Motion
 
-One authored moment per page. Home: the sling sways and, on "Soltar", releases the stone along a trajectory that prints its speed and energy. Elsewhere: band seams draw in once. Easing: `cubic-bezier(.16,1,.3,1)`. `prefers-reduced-motion`: everything static, final states shown.
+One moment per page, quiet: plate line drawings draw in once (stroke dash) on first view; data updates ease numbers. Physics page owns the larger animations (flight, sling rotation). Easing `cubic-bezier(.16,1,.3,1)`. `prefers-reduced-motion`: drawings fully drawn, no movement.
 
 ## Browser surfaces
 
-Selection: gold on alpaca. Caret: cochineal. Scrollbar: pardo thumb on ground. Links underline with 3px offset in the page dye.
+Selection: bronze-claro with ink text. Caret: bronze. Scrollbar: `--fio` thumb. Links underline 1px, offset 3px, bronze.

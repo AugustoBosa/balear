@@ -4,14 +4,14 @@ Mode: Persuade.
 
 ## Direction contract
 
-THESIS: The home is a warak'a laid across the screen. It refuses the category default of a hero photo over three equal cards; the sling itself is the navigation and the pouch holds the action.
+THESIS: The home is catalogue entry 001: the sling as a documented object. It refuses the hobby-site default of a photo over three cards; the object's drawing and data sheet are the pitch.
 
-OWN-WORLD: Cochineal field, undyed wool and black alpaca, gold reserved for what moves. Stepped-diamond braid bands as cords and seams. Unbounded display, Atkinson body, Spline Sans Mono numbers.
+OWN-WORLD: White ground, grey plate, near-black hairline drawings, one bronze-green accent for what is measured or edited. Libre Franklin titles, Spline Sans Mono inventory and measurements.
 
-STORY: The visitor sees an object made by many peoples, learns that it is a serious weapon with history and physics behind it, and can start their own in one move.
+STORY: The visitor sees a precise, sourced reference, understands the sling is a real weapon with history and physics, and starts their own by editing the data sheet.
 
-FIRST VIEWPORT: Crimson field. BALEAR wordmark top-left at ~6rem, one-line hook beneath. A braided sling crosses from upper-left (finger loop) to lower-right (tassel), its cord segments labeled História, Física, Guia as links. The pouch sits in the middle holding a gold stone; a "Soltar" control swings it and the stone flies out printing speed and energy. Working form (height + cord → see my measurements) lower-left.
+FIRST VIEWPORT: Left: inventory line, title, dek, primary action, and an editable ficha (height, cord, size) whose rows recompute the drawing. Right: Prancha 1 with the user's sling drawn to scale (general view with bronze dimensions, split pouch detail, cord cross-section, scale bar).
 
-FORM: Warak'a (impeccable's pick, my list #1), seed key cc9d67cb.
+FORM: Catálogo de museu (impeccable's pick, my list #1 on re-roll 1), seed key cc9d67cb.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

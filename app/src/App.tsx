@@ -5,7 +5,7 @@ import { Guia } from './paginas/Guia'
 import { Inicio } from './paginas/Inicio'
 import { useRota } from './rota'
 import { carregarChecklist, carregarEstado, carregarTema, salvarChecklist, salvarEstado, salvarTema, type Estado } from './store'
-import { COR_PAGINA, NOMES, Nav } from './ui/Nav'
+import { NOMES, Nav } from './ui/Nav'
 
 export default function App() {
   const { rota } = useRota()
@@ -31,18 +31,16 @@ export default function App() {
   }
 
   return (
-    <div style={{ ['--tinta-pagina' as string]: COR_PAGINA[rota] }}>
+    <>
       <Nav rota={rota} alternarTema={alternarTema} />
       <main>
-        {rota === '' && <Inicio e={e} set={setE} feitos={feitos.length} />}
+        {rota === '' && <Inicio e={e} set={setE} feitos={feitos.length} totalItens={e.almas ? 10 : 9} />}
         {rota === 'guia' && <Guia e={e} set={setE} c={c} feitos={feitos} setFeitos={setFeitos} />}
         {(rota === 'historia' || rota === 'fisica') && (
-          <section className={`campo${rota === 'historia' ? ' campo-qolle' : ''}`} style={{ marginTop: 0 }}>
-            <div className="campo-dentro">
-              <h1>{NOMES[rota]}</h1>
-              <p className="lead">{tr('Esta página está sendo construída.', 'This page is being built.')}</p>
-            </div>
-          </section>
+          <header className="cabeca">
+            <h1>{NOMES[rota]}</h1>
+            <p className="olho">{tr('Esta página está sendo construída.', 'This page is being built.')}</p>
+          </header>
         )}
       </main>
       <footer className="rodape">
@@ -54,6 +52,6 @@ export default function App() {
           <a href="https://github.com/AugustoBosa/sling">GitHub</a>
         </div>
       </footer>
-    </div>
+    </>
   )
 }
