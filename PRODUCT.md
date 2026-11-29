@@ -26,10 +26,10 @@ A free, sourced, interactive reference that joins three things usually found apa
 
 ## Capabilities and Constraints
 - 5 pages: Home, History & peoples, Physics, Build guide, Throwing techniques. Hash routes (`#/`, `#/historia`, `#/fisica`, `#/guia`, `#/arremesso`) on GitHub Pages.
-- Throwing: 6 techniques (underhand, overhand, figure 8, sidearm, overhead, single turn) animated from one pose model (`app/src/model/mecanicas.ts`), 4 study frames each, practice plan.
+- Throwing: 6 techniques (underhand, overhand, figure 8, sidearm, overhead, single turn) animated from one 3D pose model (`app/src/model/mecanicas.ts`) projected to side, front, top and a draggable 3D view; 4 study frames each, practice plan.
 - Stack: Vite + React + TypeScript in `app/`, same structure and i18n scheme as the sibling project rodante (`tr('pt','en')` inline; other languages in `src/locales/` later).
 - Languages now: pt-BR and English. Spanish, French, German, Italian after validation.
-- Build guide: cutting calculator (height, cord type from 8 presets or custom, roll length, short/medium/long size, 3/4/8-strand braid, strings per strand, core), animated braids, illustrated steps, saved checklist.
+- Build guide: a step wizard (basic info → cutting → making → fit and test), one step per screen with its own done tick; cutting calculator (height, cord type from 8 presets or custom, roll length, short/medium/long size, 3/4/8-strand braid, strings per strand, core), animated braids, illustrated steps, saved checklist.
 - Physics: editable projectile table (mass, speed, diameter, drag), energy, momentum, energy per area, trajectory with/without drag, sling release speed from length and rotation rate.
 - Offline-friendly static site, no external runtime services.
 

@@ -33,8 +33,8 @@ function Camadas({ l, entre }: { l: Linha; entre?: React.ReactNode }) {
 }
 
 /** Player com controles: um cruzamento por vez ou tocando sozinho. */
-export function Trancas() {
-  const [tipo, setTipo] = useState<TipoTranca>('4')
+export function Trancas({ inicial = '4' }: { inicial?: TipoTranca }) {
+  const [tipo, setTipo] = useState<TipoTranca>(inicial)
   const [qtd, setQtd] = useState(4)
   const [tocando, setTocando] = useState(!reduzido)
 

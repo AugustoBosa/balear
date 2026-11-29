@@ -4,7 +4,7 @@ import { MATERIAIS, PERSONALIZADO, materialPorId } from '../model/materiais'
 import { TAMANHOS } from '../model/tamanhos'
 import type { Estado } from '../store'
 
-type Props = { e: Estado; set: (e: Estado) => void; c: Calculo }
+type Props = { e: Estado; set: (e: Estado) => void }
 
 function Seg<V extends string | number>({ rotulo, valor, opcoes, onChange }: { rotulo: string; valor: V; opcoes: { v: V; txt: React.ReactNode }[]; onChange: (v: V) => void }) {
   return (
@@ -18,7 +18,7 @@ function Seg<V extends string | number>({ rotulo, valor, opcoes, onChange }: { r
   )
 }
 
-export function Calculadora({ e, set, c }: Props) {
+export function Calculadora({ e, set }: Props) {
   const mat = materialPorId(e.materialId)
   const sugerida = sugerirCamadas(e)
   // trocar corda ou trança reaplica a sugestão de barbantes por fio; o usuário pode mudar depois
@@ -146,7 +146,14 @@ export function Calculadora({ e, set, c }: Props) {
           <span className="muted" style={{ fontSize: 14 }}>{tr('Fios escondidos no centro, só perto da bolsa.', 'Strings hidden in the center, only near the pouch.')}</span>
         </div>
       </div>
+    </div>
+  )
+}
 
+/** O que cortar, quanto do rolo vai e os alertas. */
+export function ListaCorte({ e, c }: { e: Estado; c: Calculo }) {
+  return (
+    <>
       <div className="tablewrap">
         <table>
           <thead>
@@ -205,7 +212,14 @@ export function Calculadora({ e, set, c }: Props) {
           ))}
         </div>
       )}
+    </>
+  )
+}
 
+/** Medidas de cada trecho da funda pronta. */
+export function Medidas({ c }: { c: Calculo }) {
+  return (
+    <>
       <h3 style={{ marginTop: 22 }}>{tr('Medidas finais da funda', 'Final sling measurements')}</h3>
       <div className="tablewrap">
         <table>
@@ -225,6 +239,6 @@ export function Calculadora({ e, set, c }: Props) {
           'Three sizes: Diodorus Siculus says Balearic slingers carried 3 slings (on the head, the waist and in the hand) for different ranges. The source gives no measurements: short = arm × 0.75, medium = arm, long = arm × 1.3 are estimates.',
         )}
       </p>
-    </div>
+    </>
   )
 }

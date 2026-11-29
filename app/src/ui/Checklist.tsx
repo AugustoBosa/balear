@@ -2,8 +2,9 @@ import { tr } from '../i18n'
 import type { Calculo } from '../model/calc'
 import type { Estado } from '../store'
 
-export function Checklist({ e, c, feitos, setFeitos }: { e: Estado; c: Calculo; feitos: string[]; setFeitos: (f: string[]) => void }) {
-  const itens = [
+/** Itens da checklist; o id de cada um é o mesmo da etapa do guia em que ele é feito. */
+export function itensChecklist(e: Estado, c: Calculo) {
+  return [
     { id: 'cortar', txt: tr('Cortar {n} pedaços de {L} cm', 'Cut {n} pieces of {L} cm', { n: c.pontas, L: c.L }) },
     { id: 'treinar', txt: tr('Treinar a trança com sobras', 'Practice the braid with scraps') },
     { id: 'laco', txt: tr('Laço: 10 cm trançado, dobrado, amarrado 2 cm', 'Loop: 10 cm braided, folded, whipped 2 cm') },
@@ -15,6 +16,10 @@ export function Checklist({ e, c, feitos, setFeitos }: { e: Estado; c: Calculo; 
     { id: 'ponta', txt: tr('Nó duplo + 5 cm trança fina + pincel 4 cm', 'Double knot + 5 cm thin braid + 4 cm tuft') },
     { id: 'esticar', txt: tr('Esticar 1 noite e testar com bolinha', 'Stretch overnight and test with a soft ball') },
   ]
+}
+
+export function Checklist({ e, c, feitos, setFeitos }: { e: Estado; c: Calculo; feitos: string[]; setFeitos: (f: string[]) => void }) {
+  const itens = itensChecklist(e, c)
   const feitosVisiveis = itens.filter((i) => feitos.includes(i.id)).length
   const metade = Math.ceil(itens.length / 2)
   const lista = (parte: typeof itens) => (

@@ -38,7 +38,7 @@ export function Inicio({ e, set, feitos, totalItens }: { e: Estado; set: (e: Est
             {tr('Sua história entre os povos, sua física comparada a flechas e balas, e um guia para trançar a sua com medidas calculadas para você.', 'Its history across peoples, its physics compared with arrows and bullets, and a guide to braiding your own with measurements calculated for you.')}
           </p>
           <div className="acoes">
-            <a className="btn primary" href={link('guia', 'calc')}>
+            <a className="btn primary" href={link('guia', 'funda')}>
               {tr('Fazer a minha', 'Make mine')}
             </a>
             <a className="link" href={link('historia')}>

@@ -38,7 +38,7 @@ export default function App() {
       <Nav rota={rota} alternarTema={alternarTema} />
       <main>
         {rota === '' && <Inicio e={e} set={setE} feitos={feitos.length} totalItens={e.almas ? 10 : 9} />}
-        {rota === 'guia' && <Guia e={e} set={setE} c={c} feitos={feitos} setFeitos={setFeitos} />}
+        {rota === 'guia' && <Guia e={e} set={setE} c={c} feitos={feitos} setFeitos={setFeitos} ancora={ancora} />}
         {rota === 'historia' && <Historia />}
         {rota === 'fisica' && <Fisica e={e} />}
         {rota === 'arremesso' && <Arremesso ancora={ancora} />}

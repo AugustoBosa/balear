@@ -9,27 +9,18 @@ import { TrancaComAlma } from './Trancas'
 
 const M = ({ children }: { children: ReactNode }) => <b className="m">{children}</b>
 
-function Passo({ titulo, tempo, children }: { titulo: string; tempo: string; children: ReactNode }) {
-  return (
-    <li>
-      <div>
-        <h3>{titulo}</h3>
-        <div className="time">{tempo}</div>
-        {children}
-      </div>
-    </li>
-  )
-}
+export type Etapa = { id: string; titulo: string; tempo?: string; conteudo: ReactNode }
 const Sub = ({ children }: { children: ReactNode }) => <h3 style={{ fontSize: 22, marginTop: 18 }}>{children}</h3>
 
 const nomeTranca = (n: number) => (n === 3 ? tr('de 3 fios', '3-strand') : n === 4 ? tr('redonda de 4 fios', '4-strand round') : tr('redonda de 8 fios', '8-strand round'))
 
-export function Passos({ e, c }: { e: Estado; c: Calculo }) {
+/** Etapas de fabricação, uma por tela do guia. A ordem é a da montagem. */
+export function passos(e: Estado, c: Calculo): Etapa[] {
   const tipo = nomeTranca(e.tranca)
   const mat = materialPorId(e.materialId)
-  return (
-    <ol className="steps">
-      <Passo titulo={tr('Cortar e marcar os fios', 'Cut and mark the strings')} tempo={tr('≈ 15 min', '≈ 15 min')}>
+  return [
+      { id: 'cortar', titulo: tr('Cortar e marcar os fios', 'Cut and mark the strings'), tempo: tr('≈ 15 min', '≈ 15 min'), conteudo: (
+          <>
         <p>
           {tr('Corte', 'Cut')} <M>{tr('{n} pedaços de {L} cm', '{n} pieces of {L} cm', { n: c.pontas, L: c.L })}</M>.{' '}
           {tr('Alinhe todos por uma ponta e amarre um nó simples provisório a 8 cm dessa ponta. Esses 8 cm são o "rabo" que vai virar alma do laço.', 'Line them all up at one end and tie a temporary overhand knot 8 cm from that end. Those 8 cm are the "tail" that becomes the loop core.')}
@@ -51,9 +42,11 @@ export function Passos({ e, c }: { e: Estado; c: Calculo }) {
           <FioMarcado c={c} />
           <figcaption>{tr('Um fio esticado, com as marcações. O resto do comprimento é consumido pela trança.', 'One strand laid out, with the marks. The rest of the length is used up by the braid.')}</figcaption>
         </figure>
-      </Passo>
+        </>
+        ) },
 
-      <Passo titulo={tr('Laço do dedo', 'Finger loop')} tempo={tr('≈ 20 min', '≈ 20 min')}>
+      { id: 'laco', titulo: tr('Laço do dedo', 'Finger loop'), tempo: tr('≈ 20 min', '≈ 20 min'), conteudo: (
+          <>
         <p>{tr('Logo depois do nó provisório, separe as pontas em 3 grupos e faça 10 cm de trança de 3 fios chata. Depois:', 'Right after the temporary knot, split the ends into 3 groups and make 10 cm of flat 3-strand braid. Then:')}</p>
         <ol className="tight">
           <li>{tr('Desfaça o nó provisório.', 'Undo the temporary knot.')}</li>
@@ -79,9 +72,11 @@ export function Passos({ e, c }: { e: Estado; c: Calculo }) {
           <Corda d="M764 110 H880" w={12} />
           <Cota x1={720} x2={764} y={152} s={20}>2 cm</Cota>
         </Painel>
-      </Passo>
+        </>
+        ) },
 
-      <Passo titulo={tr('Corda de retenção', 'Retention cord')} tempo={tr('≈ 45 a 70 min', '≈ 45 to 70 min')}>
+      { id: 'retencao', titulo: tr('Corda de retenção', 'Retention cord'), tempo: tr('≈ 45 a 70 min', '≈ 45 to 70 min'), conteudo: (
+          <>
         <p>
           {tr('Comece a trança {t} logo abaixo da amarração. Os rabos do laço ficam no centro da trança. Depois de 6 cm, corte os rabos rente onde saem. Continue até', 'Start the {t} braid just below the whipping. The loop tails stay in the center of the braid. After 6 cm, cut the tails flush where they come out. Continue until', { t: tipo })}{' '}
           <M>{c.ret} cm</M> {tr('medidos a partir da dobra do laço.', 'measured from the loop fold.')}
@@ -116,10 +111,11 @@ export function Passos({ e, c }: { e: Estado; c: Calculo }) {
           <T x={150} y={138} s={13}>{tr('meça e aperte', 'measure, squeeze')}</T>
           <path d="M210 128H285" stroke="var(--muted)" strokeWidth={1.5} strokeDasharray="3 3" />
         </Painel>
-      </Passo>
+        </>
+        ) },
 
-      {e.almas > 0 && (
-        <Passo titulo={tr('Engrossar com alma (antes da bolsa)', 'Thicken with a core (before the pouch)')} tempo={tr('≈ 15 min', '≈ 15 min')}>
+      ...(e.almas > 0 ? [{ id: 'alma', titulo: tr('Engrossar com alma (antes da bolsa)', 'Thicken with a core (before the pouch)'), tempo: tr('≈ 15 min', '≈ 15 min'), conteudo: (
+          <>
           <p>
             {tr('A alma é um pedaço de barbante escondido no centro da trança. Os fios giram em volta dela e a corda fica mais grossa e pesada perto da bolsa. Use {n} alma(s) de {cm} cm: a espessura sobe de {a} para {b} mm.', 'The core is a piece of string hidden in the center of the braid. The strands wrap around it and the cord gets thicker and heavier near the pouch. Use {n} core(s) of {cm} cm: thickness goes from {a} to {b} mm.', { n: e.almas, cm: ALMA_CM, a: num(c.mm, 1), b: num(c.mmAlma, 1) })}
           </p>
@@ -183,10 +179,12 @@ export function Passos({ e, c }: { e: Estado; c: Calculo }) {
             <T x={190} y={52}>{tr('2 almas', '2 cores')}</T>
           </Painel>
           <div className="tip">{tr('Na bolsa a alma não entra: corte todas rente onde a bolsa começa. Depois da bolsa elas voltam (passo da soltura).', 'The core does not go into the pouch: cut them all flush where the pouch starts. They come back after the pouch (release cord step).')}</div>
-        </Passo>
-      )}
+          </>
+        ) }] : []),
+      
 
-      <Passo titulo={tr('Bolsa fendida', 'Split pouch')} tempo={tr('≈ 30 min', '≈ 30 min')}>
+      { id: 'bolsa', titulo: tr('Bolsa fendida', 'Split pouch'), tempo: tr('≈ 30 min', '≈ 30 min'), conteudo: (
+          <>
         <p>
           {tr('A bolsa é a trança aberta em 2 tiras de 12 cm. A pedra fica no vão entre elas.', 'The pouch is the braid opened into 2 bands of 12 cm. The stone sits in the gap between them.')}{' '}
           {c.tira ? (
@@ -220,9 +218,11 @@ export function Passos({ e, c }: { e: Estado; c: Calculo }) {
           <T x={40} y={90} a="start" s={13}>{tr('retenção', 'retention')}</T>
           <T x={580} y={90} a="start" s={13}>{tr('soltura', 'release')}</T>
         </Painel>
-      </Passo>
+        </>
+        ) },
 
-      <Passo titulo={tr('Corda de soltura', 'Release cord')} tempo={tr('≈ 45 a 70 min', '≈ 45 to 70 min')}>
+      { id: 'soltura', titulo: tr('Corda de soltura', 'Release cord'), tempo: tr('≈ 45 a 70 min', '≈ 45 to 70 min'), conteudo: (
+          <>
         <p>
           {tr('Trance até', 'Braid until')} <M>{c.rel} cm</M>{' '}
           {tr('depois da bolsa. Ela é 8 cm mais longa que a retenção, porque o nó fica preso entre o polegar e o indicador, mais à frente que o laço.', 'after the pouch. It is 8 cm longer than the retention cord, because the knot is held between thumb and index finger, further out than the loop.')}
@@ -264,9 +264,11 @@ export function Passos({ e, c }: { e: Estado; c: Calculo }) {
             </Painel>
           </div>
         )}
-      </Passo>
+        </>
+        ) },
 
-      <Passo titulo={tr('Afinamento para o chicote', 'Taper for the cracker')} tempo={tr('≈ 20 min', '≈ 20 min')}>
+      { id: 'afinar', titulo: tr('Afinamento para o chicote', 'Taper for the cracker'), tempo: tr('≈ 20 min', '≈ 20 min'), conteudo: (
+          <>
         <p>{tr('Nos últimos 25 cm da soltura, tire barbantes um a um. A corda afina devagar e a energia corre para a ponta. É o que faz a funda estalar.', 'Over the last 25 cm of the release cord, remove strings one by one. The cord thins gradually and the energy runs to the tip. That is what makes the sling crack.')}</p>
         <p>
           {c.retiradas
@@ -292,9 +294,11 @@ export function Passos({ e, c }: { e: Estado; c: Calculo }) {
           <T x={470} y={50} s={21}>{tr('1 ponta a menos', '1 end fewer')}</T>
         </Painel>
         <div className="tip">{tr('Para tirar um barbante: na hora de cruzar, separe 1 barbante do fio, deixe ele para dentro da trança, faça mais 2 cruzamentos e corte rente. A ponta fica escondida.', 'To remove a string: as you cross, separate 1 string from the strand, leave it inside the braid, make 2 more crossings and cut flush. The end stays hidden.')}</div>
-      </Passo>
+        </>
+        ) },
 
-      <Passo titulo={tr('Nó final e ponta de chicote', 'Final knot and cracker')} tempo={tr('≈ 15 min', '≈ 15 min')}>
+      { id: 'ponta', titulo: tr('Nó final e ponta de chicote', 'Final knot and cracker'), tempo: tr('≈ 15 min', '≈ 15 min'), conteudo: (
+          <>
         <ol className="tight">
           <li>{tr('Na marca de {n} cm, dê um nó simples duplo (passe a ponta 2 vezes pela volta) com todas as pontas. Aperte com alicate.', 'At the {n} cm mark, tie a double overhand knot (pass the end through the turn twice) with all ends. Tighten with pliers.', { n: c.rel })}</li>
           <li>{tr('Com as pontas que sobram, faça uma trança de 3 fios fina de 5 cm. Se forem 4 pontas, junte 2 numa só.', 'With the remaining ends, make a thin 3-strand braid of 5 cm. If there are 4 ends, join 2 into one.')}</li>
@@ -316,7 +320,7 @@ export function Passos({ e, c }: { e: Estado; c: Calculo }) {
           <T x={370} y={200} cor="var(--mark)" s={14}>{tr('5 cm trança fina + 5 cm pincel', '5 cm thin braid + 5 cm tuft')}</T>
           <text x={600} y={110} fill="var(--mark)" fontSize={22} fontFamily="var(--display)">{tr('CRAC!', 'CRACK!')}</text>
         </Painel>
-      </Passo>
-    </ol>
-  )
+        </>
+        ) },
+  ]
 }

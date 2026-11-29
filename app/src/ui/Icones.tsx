@@ -52,3 +52,8 @@ export const IconeRemover = (p: P) => (
     <path d="M6 6l12 12M18 6 6 18" />
   </Base>
 )
+export const IconeOk = (p: P) => (
+  <Base {...p}>
+    <path d="m5 12 5 5 9-10" />
+  </Base>
+)

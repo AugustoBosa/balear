@@ -8,8 +8,8 @@ Site gratuito e de código aberto sobre a **funda**, em português e inglês, co
 - **Início**: a funda como verbete 001 do acervo, com ficha editável (altura, corda, tamanho, trança) e o desenho técnico da *sua* funda em escala.
 - **História e povos**: verbetes com fonte do Neolítico até hoje (Egito, Assíria, Rodes, Baleares, Roma, Andes, Pacífico, Tibete), com filtro por região; leituras prováveis vêm marcadas.
 - **Física**: velocidade de soltura da sua funda (v = 2πrf), tabela editável de projéteis (pedra, flechas, armas de fogo) com energia, momento e energia por área, gráficos de barras (log/linear), trajetórias com e sem ar e uma corrida de 50 m em câmera lenta. Tudo fica salvo no navegador.
-- **Arremesso**: seis mecânicas (por baixo, por cima, figura 8, lateral, sobre a cabeça e a volta única descrita por Vegécio), cada uma em câmera lenta e em quatro quadros, com passos, erros comuns e roteiro de treino.
-- **Guia de montagem**: você escolhe a corda e o tamanho da funda, digita sua altura e recebe:
+- **Arremesso**: seis mecânicas (por baixo, por cima, figura 8, lateral, sobre a cabeça e a volta única descrita por Vegécio), cada uma em câmera lenta nas vistas de lado, frente, cima e 3D giratório, e em quatro quadros, com passos, erros comuns e roteiro de treino.
+- **Guia de montagem**: um passo a passo em 12 etapas (informações básicas, cortes, fabricação, ajuste e teste), cada uma só com o que importa naquela hora e com o "concluído" que alimenta a checklist. Você escolhe a corda e o tamanho da funda, digita sua altura e recebe:
 
 - lista de corte: quantos barbantes, de que tamanho e quanto do rolo vai usar;
 - a funda desenhada em escala, com todas as medidas;

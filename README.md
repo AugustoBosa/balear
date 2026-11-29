@@ -8,8 +8,8 @@ Free, open-source website about the **sling**, in Portuguese and English, with f
 - **Home**: the sling as catalogue entry 001, with an editable data sheet (height, cord, size, braid) and a technical drawing of *your* sling to scale.
 - **History and peoples**: sourced entries from the Neolithic to today (Egypt, Assyria, Rhodes, the Balearics, Rome, the Andes, the Pacific, Tibet), filterable by region; probable readings are marked as such.
 - **Physics**: your sling's release speed (v = 2πrf), an editable table of projectiles (sling stones, arrows, firearms) with energy, momentum and energy per area, bar charts (log/linear), trajectories with and without air drag, and a slow-motion 50 m race. Everything is saved in the browser.
-- **Throwing**: six techniques (underhand, overhand, figure 8, sidearm, overhead and the single turn described by Vegetius), each in slow motion and in four frames, with steps, common mistakes and a practice plan.
-- **Build guide**: you choose the cord, the sling size and enter your height, and get:
+- **Throwing**: six techniques (underhand, overhand, figure 8, sidearm, overhead and the single turn described by Vegetius), each in slow motion from the side, front, top and a rotatable 3D view, and in four frames, with steps, common mistakes and a practice plan.
+- **Build guide**: a 12-step wizard (basic info, cutting, making, fit and test), each step showing only what matters right then, with a "done" tick that feeds the checklist. You choose the cord, the sling size and enter your height, and get:
 
 - cutting list: how many strings, how long, and how much of the roll it uses;
 - the sling drawn to scale, with every length;
