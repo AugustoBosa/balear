@@ -1,9 +1,14 @@
-# Sling: braided Balearic sling guide and calculator
+# Balear: the sling — history, physics and build guide
 [![en](https://img.shields.io/badge/lang-en-red.svg)](README.md) [![pt-br](https://img.shields.io/badge/lang-pt--br-green.svg)](README.pt-br.md)
 
 **Use it online:** https://augustobosa.github.io/sling/
 
-Free, open-source website that teaches how to braid a **sling** (Balearic style, split pouch) step by step. Available in Portuguese and English. You choose the cord, the sling size and enter your height, and get:
+Free, open-source website about the **sling**, in Portuguese and English, with four pages:
+
+- **Home**: the sling as catalogue entry 001, with an editable data sheet (height, cord, size, braid) and a technical drawing of *your* sling to scale.
+- **History and peoples**: sourced entries from the Neolithic to today (Egypt, Assyria, Rhodes, the Balearics, Rome, the Andes, the Pacific, Tibet), filterable by region; probable readings are marked as such.
+- **Physics**: your sling's release speed (v = 2πrf), an editable table of projectiles (sling stones, arrows, firearms) with energy, momentum and energy per area, bar charts (log/linear), trajectories with and without air drag, and a slow-motion 50 m race. Everything is saved in the browser.
+- **Build guide**: you choose the cord, the sling size and enter your height, and get:
 
 - cutting list: how many strings, how long, and how much of the roll it uses;
 - the sling drawn to scale, with every length;
@@ -43,6 +48,10 @@ To add a language: a file in `src/locales/`, an import and a line in `IDIOMAS`/`
 ## Deploy
 
 GitHub Pages serves the `gh-pages` branch, built by `.github/workflows/deploy.yml` on every push to `main`.
+
+## Design
+
+Visual direction "museum catalogue" (white ground, grey plates, near-black ink, one bronze-green accent; Libre Franklin + Spline Sans Mono). Product facts in `PRODUCT.md`, visual system in `DESIGN.md`.
 
 ## License
 

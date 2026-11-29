@@ -1,9 +1,14 @@
-# Sling: guia e calculadora de funda balear trançada
+# Balear: a funda — história, física e guia de montagem
 [![en](https://img.shields.io/badge/lang-en-red.svg)](README.md) [![pt-br](https://img.shields.io/badge/lang-pt--br-green.svg)](README.pt-br.md)
 
 **Use online:** https://augustobosa.github.io/sling/
 
-Site gratuito e de código aberto que ensina a trançar uma **funda** (estilo balear, bolsa fendida) passo a passo. Em português e inglês. Você escolhe a corda e o tamanho da funda, digita sua altura e recebe:
+Site gratuito e de código aberto sobre a **funda**, em português e inglês, com quatro páginas:
+
+- **Início**: a funda como verbete 001 do acervo, com ficha editável (altura, corda, tamanho, trança) e o desenho técnico da *sua* funda em escala.
+- **História e povos**: verbetes com fonte do Neolítico até hoje (Egito, Assíria, Rodes, Baleares, Roma, Andes, Pacífico, Tibete), com filtro por região; leituras prováveis vêm marcadas.
+- **Física**: velocidade de soltura da sua funda (v = 2πrf), tabela editável de projéteis (pedra, flechas, armas de fogo) com energia, momento e energia por área, gráficos de barras (log/linear), trajetórias com e sem ar e uma corrida de 50 m em câmera lenta. Tudo fica salvo no navegador.
+- **Guia de montagem**: você escolhe a corda e o tamanho da funda, digita sua altura e recebe:
 
 - lista de corte: quantos barbantes, de que tamanho e quanto do rolo vai usar;
 - a funda desenhada em escala, com todas as medidas;
@@ -43,6 +48,10 @@ Para somar um idioma: um arquivo em `src/locales/`, um import e uma linha em `ID
 ## Publicação
 
 O GitHub Pages serve a branch `gh-pages`, gerada por `.github/workflows/deploy.yml` a cada push na `main`.
+
+## Design
+
+Direção visual "catálogo de museu" (fundo branco, pranchas cinza, tinta preta, um verde-bronze; Libre Franklin + Spline Sans Mono). Fatos do produto em `PRODUCT.md`, sistema visual em `DESIGN.md`.
 
 ## Licença
 

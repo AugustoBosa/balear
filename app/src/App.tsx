@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { tr } from './i18n'
 import { calc } from './model/calc'
 import { Guia } from './paginas/Guia'
+import { Fisica } from './paginas/Fisica'
+import { Historia } from './paginas/Historia'
 import { Inicio } from './paginas/Inicio'
 import { useRota } from './rota'
 import { carregarChecklist, carregarEstado, carregarTema, salvarChecklist, salvarEstado, salvarTema, type Estado } from './store'
@@ -36,12 +38,8 @@ export default function App() {
       <main>
         {rota === '' && <Inicio e={e} set={setE} feitos={feitos.length} totalItens={e.almas ? 10 : 9} />}
         {rota === 'guia' && <Guia e={e} set={setE} c={c} feitos={feitos} setFeitos={setFeitos} />}
-        {(rota === 'historia' || rota === 'fisica') && (
-          <header className="cabeca">
-            <h1>{NOMES[rota]}</h1>
-            <p className="olho">{tr('Esta página está sendo construída.', 'This page is being built.')}</p>
-          </header>
-        )}
+        {rota === 'historia' && <Historia />}
+        {rota === 'fisica' && <Fisica e={e} />}
       </main>
       <footer className="rodape">
         <div>

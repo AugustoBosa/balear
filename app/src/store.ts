@@ -1,6 +1,7 @@
 // Persistência sem backend: tudo no localStorage do navegador.
 import { MATERIAIS, PERSONALIZADO } from './model/materiais'
 import type { TamanhoId } from './model/tamanhos'
+import { PRESETS, type Projetil } from './model/fisica'
 
 export type Tranca = 3 | 4 | 8
 export type Estado = {
@@ -72,3 +73,41 @@ export function carregarTema(): 'claro' | 'escuro' | undefined {
   return v === 'claro' || v === 'escuro' ? v : undefined
 }
 export const salvarTema = (t: 'claro' | 'escuro') => gravar(TEMA, t)
+
+// ---------- física: tabela editável de projéteis ----------
+
+export type EstadoFisica = { projeteis: Projetil[]; trajetoria: string[]; angulo: number; altura: number; comAr: boolean }
+const FISICA = 'sling.fisica'
+export const FISICA_PADRAO: EstadoFisica = {
+  projeteis: PRESETS,
+  trajetoria: ['pedra', 'glande', 'arco-longo', 'composto', 'beisebol'],
+  angulo: 35,
+  altura: 1.7,
+  comAr: true,
+}
+
+function validarProjetil(x: unknown): Projetil | null {
+  const o = (x && typeof x === 'object' ? x : {}) as Record<string, unknown>
+  if (typeof o.id !== 'string' || typeof o.nome !== 'string') return null
+  // nome vazio = projétil padrão não renomeado: usa o nome no idioma atual
+  const preset = PRESETS.find((p) => p.id === o.id)
+  if (!o.nome && !preset) return null
+  if (!entre(o.massaG, 0.1, 100000) || !entre(o.velocidade, 0.1, 5000) || !entre(o.diametroMm, 0.5, 1000) || !entre(o.cd, 0.01, 5)) return null
+  const grupo = um(o.grupo, ['funda', 'arco', 'arma', 'referencia'] as const) ? (o.grupo as Projetil['grupo']) : 'referencia'
+  return { id: o.id, nome: o.nome ? o.nome.slice(0, 60) : preset!.nome, grupo, massaG: o.massaG as number, velocidade: o.velocidade as number, diametroMm: o.diametroMm as number, cd: o.cd as number }
+}
+
+export function validarFisica(x: unknown): EstadoFisica {
+  const o = (x && typeof x === 'object' ? x : {}) as Record<string, unknown>
+  const projeteis = Array.isArray(o.projeteis) ? o.projeteis.map(validarProjetil).filter((p): p is Projetil => !!p) : []
+  return {
+    projeteis: projeteis.length ? projeteis : FISICA_PADRAO.projeteis,
+    trajetoria: Array.isArray(o.trajetoria) ? o.trajetoria.filter((s): s is string => typeof s === 'string') : FISICA_PADRAO.trajetoria,
+    angulo: entre(o.angulo, 0, 89) ? (o.angulo as number) : FISICA_PADRAO.angulo,
+    altura: entre(o.altura, 0, 10) ? (o.altura as number) : FISICA_PADRAO.altura,
+    comAr: typeof o.comAr === 'boolean' ? o.comAr : true,
+  }
+}
+export const carregarFisica = () => validarFisica(ler(FISICA))
+export const salvarFisica = (f: EstadoFisica) =>
+  gravar(FISICA, { ...f, projeteis: f.projeteis.map((p) => (PRESETS.some((q) => q.id === p.id && q.nome === p.nome) ? { ...p, nome: '' } : p)) })

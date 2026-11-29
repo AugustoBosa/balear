@@ -47,3 +47,8 @@ export const IconeImprimir = (p: P) => (
     <path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7Z" />
   </Base>
 )
+export const IconeRemover = (p: P) => (
+  <Base {...p}>
+    <path d="M6 6l12 12M18 6 6 18" />
+  </Base>
+)
