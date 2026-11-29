@@ -12,6 +12,13 @@ import { bcp47 } from './i18n'
 
 document.documentElement.lang = bcp47
 
+// chaves antigas de quando o projeto se chamava sling
+try {
+  Object.keys(localStorage).filter((k) => k.startsWith('sling.')).forEach((k) => localStorage.removeItem(k))
+} catch {
+  /* sem storage */
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />

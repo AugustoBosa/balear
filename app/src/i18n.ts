@@ -12,7 +12,7 @@ export const IDIOMAS = [
 export type Idioma = (typeof IDIOMAS)[number]['codigo']
 export const CATALOGOS: Partial<Record<Idioma, Record<string, string>>> = {}
 
-const CHAVE = 'sling.idioma'
+const CHAVE = 'balear.idioma'
 const ehIdioma = (s: unknown): s is Idioma => IDIOMAS.some((i) => i.codigo === s)
 
 // salvo > idioma do navegador (em ordem de preferência, só o prefixo: pt-PT→pt) > inglês.

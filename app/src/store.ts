@@ -18,9 +18,9 @@ export type Estado = {
 
 export const PADRAO: Estado = { altura: 175, materialId: 'rami', diametroMm: 1.1, roloM: 30, tamanho: 'media', tranca: 4, camadas: 2, almas: 2 }
 
-const ESTADO = 'sling.estado'
-const CHECK = 'sling.checklist'
-const TEMA = 'sling.tema'
+const ESTADO = 'balear.estado'
+const CHECK = 'balear.checklist'
+const TEMA = 'balear.tema'
 
 // localStorage pode falhar (aba anônima, cota cheia): o app segue funcionando sem salvar.
 function ler(k: string): unknown {
@@ -77,7 +77,7 @@ export const salvarTema = (t: 'claro' | 'escuro') => gravar(TEMA, t)
 // ---------- física: tabela editável de projéteis ----------
 
 export type EstadoFisica = { projeteis: Projetil[]; trajetoria: string[]; angulo: number; altura: number; comAr: boolean }
-const FISICA = 'sling.fisica.v2' // v2: lista padrão reduzida
+const FISICA = 'balear.fisica.v2' // v2: lista padrão reduzida
 export const FISICA_PADRAO: EstadoFisica = {
   projeteis: PRESETS,
   trajetoria: ['pedra', 'glande', 'arco-longo', 'beisebol'],
