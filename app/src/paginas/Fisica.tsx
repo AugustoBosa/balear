@@ -4,6 +4,7 @@ import { calc } from '../model/calc'
 import { alcance, alturaMax, energia, energiaPorArea, momento, tempoAte, trajetoria, velocidadeFunda, type Projetil } from '../model/fisica'
 import { FISICA_PADRAO, carregarFisica, salvarFisica, type Estado, type EstadoFisica } from '../store'
 import { IconeRecomecar, IconeRemover } from '../ui/Icones'
+import { ESCALA_MAX } from '../ui/fig'
 
 type Metrica = 'energia' | 'momento' | 'area'
 const cor = (i: number) => `var(--s${(i % 8) + 1})`
@@ -167,7 +168,7 @@ function Trajetorias({ f, set }: { f: EstadoFisica; set: (f: EstadoFisica) => vo
       </div>
       <figure className="prancha">
         <span className="prancha-num mono">{tr('Prancha 3', 'Plate 3')}</span>
-        <svg key={rodada} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={tr('Trajetórias dos projéteis escolhidos', 'Trajectories of the chosen projectiles')}>
+        <svg key={rodada} viewBox={`0 0 ${W} ${H}`} style={{ maxWidth: W * ESCALA_MAX }} role="img" aria-label={tr('Trajetórias dos projéteis escolhidos', 'Trajectories of the chosen projectiles')}>
           <path d={`M50 ${Y(0)}H${W - 10}`} stroke="var(--tinta)" strokeWidth={1} />
           {ticks.map((t) => (
             <g key={t}>

@@ -1,5 +1,6 @@
 import { num, tr } from '../i18n'
 import { BOLSA, PONTA, type Calculo } from '../model/calc'
+import { larguraMax } from './fig'
 
 /**
  * Prancha 1: a funda do usuário como peça de acervo.
@@ -21,7 +22,7 @@ export function PranchaFunda({ c, almas, numero = 1 }: { c: Calculo; almas: numb
   return (
     <figure className="prancha">
       <span className="prancha-num mono">{tr('Prancha {n}', 'Plate {n}', { n: numero })}</span>
-      <svg className="desenha" viewBox="0 0 760 440" role="img" aria-label={tr('Desenho técnico da sua funda: vista geral com medidas, bolsa e corte da corda', 'Technical drawing of your sling: general view with measurements, pouch and cord cross-section')}>
+      <svg className="desenha" viewBox="0 0 760 440" style={{ maxWidth: larguraMax('0 0 760 440') }} role="img" aria-label={tr('Desenho técnico da sua funda: vista geral com medidas, bolsa e corte da corda', 'Technical drawing of your sling: general view with measurements, pouch and cord cross-section')}>
         <text x={40} y={40} fontSize={17} fill="var(--tinta-2)">{tr('a · vista geral', 'a · general view')}</text>
         <g fill="none" stroke="var(--tinta)" strokeWidth={1.4}>
           <ellipse {...P} cx={x0 + (xl - x0) / 2} cy={y} rx={Math.max(10, (xl - x0) / 2)} ry={9} />

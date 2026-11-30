@@ -1,6 +1,9 @@
 /* Balear — mundo Catálogo de museu. Tokens em DESIGN.md. */
 :root {
   --gut: clamp(16px, 3vw, 64px);
+  /* coluna central: o conteúdo fica centrado em telas largas; fundos e fios continuam de ponta a ponta */
+  --largura: 1600px;
+  --pad: max(var(--gut), calc((100% - var(--largura)) / 2 + var(--gut)));
   --fundo: #ffffff;
   --placa: #f3f2ee;
   --tinta: #1e1e1e;
@@ -61,7 +64,7 @@ svg text { font-family: var(--mono); }
 
 /* ---------- casca ---------- */
 .nav { position: sticky; top: 0; z-index: 20; background: var(--fundo); border-bottom: 1px solid var(--fio); }
-.nav-linha { max-width: none; margin: 0 auto; padding: 12px var(--gut); display: flex; align-items: center; gap: 8px; }
+.nav-linha { padding: 12px var(--pad); display: flex; align-items: center; gap: 8px; }
 .marca { font: 800 17px var(--sans); letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; margin-right: auto; }
 .nav-links { display: flex; gap: 2px; list-style: none; margin: 0 8px 0 0; padding: 0; }
 .nav-links a { display: block; padding: 10px 12px; text-decoration: none; font-weight: 500; color: var(--tinta-2); border-bottom: 2px solid transparent; }
@@ -74,21 +77,21 @@ svg text { font-family: var(--mono); }
   .nav-links { order: 3; width: 100%; margin: 0; justify-content: space-between; }
 }
 
-.conteudo { max-width: none; margin: 0 auto; padding: 0 var(--gut) 96px; }
+.conteudo { padding: 0 var(--pad) 96px; }
 @media (max-width: 600px) { .conteudo { padding: 0 16px 72px; } }
 section { margin-top: 80px; scroll-margin-top: 90px; }
 footer.rodape { border-top: 1px solid var(--fio); margin-top: 96px; }
-footer.rodape div { max-width: none; margin: 0 auto; padding: 24px var(--gut) 48px; color: var(--tinta-2); font-size: 15px; }
+footer.rodape div { padding: 24px var(--pad) 48px; color: var(--tinta-2); font-size: 15px; }
 
 /* cabeçalho de verbete: inventário, título, olho, fio */
-.cabeca { max-width: none; margin: 0 auto; padding: 40px var(--gut) 28px; border-bottom: 1px solid var(--tinta); }
+.cabeca { padding: 40px var(--pad) 28px; border-bottom: 1px solid var(--tinta); }
 .inv { color: var(--bronze); margin: 0 0 12px; }
 .cabeca .olho { font-size: 1.2rem; color: var(--tinta-2); max-width: 60ch; margin: 18px 0 0; }
 @media (max-width: 600px) { .cabeca { padding: 28px 16px 22px; } }
 
 /* prancha */
-.prancha { position: relative; background: var(--placa); border-radius: 2px; padding: 24px 24px 16px; margin: 0; max-width: 680px; }
-.prancha svg { margin: 0 auto; }
+.prancha { position: relative; background: var(--placa); border-radius: 2px; padding: 24px 24px 16px; margin: 0; }
+.prancha svg { margin-inline: auto; }
 .prancha-num { position: absolute; top: 14px; right: 18px; color: var(--tinta-2); }
 .prancha figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; color: var(--tinta-2); margin-top: 10px; }
 .desenha path, .desenha ellipse, .desenha circle { stroke-dasharray: 1; stroke-dashoffset: 1; animation: desenha 1.6s var(--ease) 0.1s forwards; }
@@ -149,6 +152,7 @@ td.n { font-family: var(--mono); font-weight: 500; color: var(--bronze); white-s
 /* passos */
 .time { font: 400 13.5px var(--mono); color: var(--tinta-2); margin-bottom: 8px; }
 .fig { margin: 16px 0; background: var(--placa); border-radius: 2px; padding: 14px; }
+.fig svg { margin-inline: auto; }
 .fig figcaption { font-size: 15px; color: var(--tinta-2); margin-top: 8px; }
 ul.tight, ol.tight { margin: 8px 0 14px; padding-left: 22px; }
 ul.tight li, ol.tight li { margin: 6px 0; }
@@ -193,14 +197,14 @@ ul.tight li, ol.tight li { margin: 6px 0; }
 .idioma-destaque { border-color: var(--bronze); box-shadow: 0 0 0 3px var(--bronze-claro); }
 
 /* ---------- início ---------- */
-.home { max-width: none; margin: 0 auto; padding: 32px var(--gut) 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
+.home { padding: 32px var(--pad) 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
 .home h1 { font-size: clamp(2.2rem, 3.9vw, 3.4rem); }
 .home .olho { font-size: 1.15rem; color: var(--tinta-2); margin: 18px 0 24px; max-width: 34ch; }
 .home .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 32px; }
 .home .resultado { color: var(--tinta-2); margin: 12px 0 0; }
 @media (max-width: 900px) { .home { grid-template-columns: 1fr; gap: 28px; padding: 24px 16px 0; } }
 
-.colecao { max-width: none; margin: 80px auto 0; padding: 0 var(--gut); }
+.colecao { margin-top: 80px; padding: 0 var(--pad); }
 .colecao-grade { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--tinta); }
 .colecao-item { padding: 22px 32px 8px 0; margin: 0; }
 .colecao-item + .colecao-item { padding-left: 32px; border-left: 1px solid var(--fio); }
@@ -252,6 +256,12 @@ ul.tight li, ol.tight li { margin: 6px 0; }
 .verbete-ficha dd { margin: 0; }
 .incerto { display: inline-block; color: var(--tinta-2); border: 1px dashed var(--tinta-2); padding: 2px 8px; margin: 0 0 12px; font-size: 12.5px; }
 .fonte { color: var(--tinta-2); font-size: 13px; }
+@media (min-width: 1200px) {
+  .verbete > div { display: grid; grid-template-columns: minmax(0, 68ch) minmax(14rem, 22rem); column-gap: 48px; align-items: start; }
+  .verbete > div > * { grid-column: 1; }
+  .verbete > div > .incerto { justify-self: start; }
+  .verbete > div > .fonte { grid-column: 2; grid-row: 1 / span 3; margin: 6px 0 0; padding-top: 10px; border-top: 1px solid var(--fio); }
+}
 @media (max-width: 720px) {
   .verbete { grid-template-columns: 1fr; gap: 14px; }
   .regua { grid-auto-columns: 62%; }
@@ -297,7 +307,7 @@ ul.tight li, ol.tight li { margin: 6px 0; }
 @media (prefers-reduced-motion: reduce) { .raia-pista i { left: calc(100% - 12px); } }
 
 /* Arremesso */
-.mecanica { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.mecanica { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 32px; align-items: start; }
 .mecanica h2 { margin-top: 4px; }
 .mecanica .ficha > div { grid-template-columns: 9rem 1fr; }
 
@@ -318,9 +328,9 @@ ul.tight li, ol.tight li { margin: 6px 0; }
 }
 .quadros + h3 { margin-top: 36px; }
 .palco .vistas { margin-bottom: 10px; }
-.vistas-grade { max-width: 680px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.vistas-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .vista { margin: 0; }
-.vista svg { display: block; width: 100%; }
+.vista svg { display: block; width: 100%; max-height: 68vh; }
 .vista figcaption { font-size: 12px; color: var(--tinta-2); margin-top: 2px; }
 .vistas-grade .vista { border: 1px solid var(--fio); padding: 4px; }
 .giravel { cursor: grab; touch-action: none; }
@@ -338,7 +348,8 @@ ul.tight li, ol.tight li { margin: 6px 0; }
 .wiz-fase { color: var(--bronze); font-size: 12.5px; margin: 10px 0 4px; }
 .wiz-progresso { font-size: 13px; color: var(--tinta-2); margin: 0 0 8px; }
 .wiz-progresso .meter { display: block; margin-top: 6px; }
-.wiz-etapa { margin-top: 0; min-width: 0; }
+.wiz-etapa { margin-top: 0; min-width: 0; max-width: 68rem; }
+.wiz-etapa p { max-width: 72ch; }
 .wiz-etapa > h2 { margin-bottom: 0.5em; }
 .concluido { display: flex; gap: 12px; align-items: center; margin: 32px 0 0; padding: 14px 16px; border: 1px solid var(--fio); border-radius: 3px; cursor: pointer; }
 .concluido.sim { border-color: var(--bronze); background: var(--bronze-claro); }

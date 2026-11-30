@@ -48,10 +48,14 @@ export const Tesoura = ({ x, y }: { x: number; y: number }) => (
   </g>
 )
 
+/** desenhos crescem no máximo 1,4× o tamanho do viewBox: acima disso o texto e os traços ficam gigantes em tela larga */
+export const ESCALA_MAX = 1.4
+export const larguraMax = (vb: string) => Math.round(Number(vb.split(/[\s,]+/)[2]) * ESCALA_MAX)
+
 export function Painel({ vb, rotulo, legenda, children, max, className }: { vb: string; rotulo: string; legenda?: ReactNode; children: ReactNode; max?: number; className?: string }) {
   return (
     <figure className={`fig${className ? ' ' + className : ''}`}>
-      <svg viewBox={vb} role="img" aria-label={rotulo} style={max ? { maxWidth: max, margin: '0 auto' } : undefined}>
+      <svg viewBox={vb} role="img" aria-label={rotulo} style={{ maxWidth: max ?? larguraMax(vb) }}>
         {children}
       </svg>
       {legenda && <figcaption>{legenda}</figcaption>}
