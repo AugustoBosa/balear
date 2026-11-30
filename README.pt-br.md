@@ -52,7 +52,7 @@ O GitHub Pages serve a branch `gh-pages`, gerada por `.github/workflows/deploy.y
 
 ## Design
 
-Direção visual "catálogo de museu" (fundo branco, pranchas cinza, tinta preta, um verde-bronze; Libre Franklin + Spline Sans Mono). Fatos do produto em `PRODUCT.md`, sistema visual em `DESIGN.md`.
+Direção visual "catálogo de museu" (fundo branco, pranchas cinza, tinta preta, um verde-bronze; Libre Franklin + Spline Sans Mono).
 
 ## Licença
 

@@ -52,7 +52,7 @@ GitHub Pages serves the `gh-pages` branch, built by `.github/workflows/deploy.ym
 
 ## Design
 
-Visual direction "museum catalogue" (white ground, grey plates, near-black ink, one bronze-green accent; Libre Franklin + Spline Sans Mono). Product facts in `PRODUCT.md`, visual system in `DESIGN.md`.
+Visual direction "museum catalogue" (white ground, grey plates, near-black ink, one bronze-green accent; Libre Franklin + Spline Sans Mono).
 
 ## License
 
