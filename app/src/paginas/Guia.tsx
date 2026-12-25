@@ -7,7 +7,7 @@ import { link } from '../rota'
 import type { Estado } from '../store'
 import { Ajuste } from '../ui/Ajuste'
 import { Calculadora, ListaCorte, Medidas } from '../ui/Calculadora'
-import { Checklist, itensChecklist } from '../ui/Checklist'
+import { Checklist, itensChecklist, marcar } from '../ui/Checklist'
 import { IconeOk, IconeSeta } from '../ui/Icones'
 import { PranchaFunda } from '../ui/Prancha'
 import { passos } from '../ui/Passos'
@@ -94,7 +94,6 @@ export function Guia({ e, set, c, feitos, setFeitos, ancora }: Props) {
   const itens = itensChecklist(e, c)
   const item = itens.find((x) => x.id === atual.id)
   const feito = (id: string) => feitos.includes(id)
-  const marcar = (id: string, sim: boolean) => setFeitos(sim ? [...feitos, id] : feitos.filter((f) => f !== id))
   const concluidos = itens.filter((x) => feito(x.id)).length
   const nav = useRef<HTMLElement>(null)
   useEffect(() => {
@@ -102,6 +101,12 @@ export function Guia({ e, set, c, feitos, setFeitos, ancora }: Props) {
     const n = nav.current
     const a = n?.querySelector<HTMLElement>('[aria-current="step"]')
     if (n && a && n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - n.offsetLeft - n.clientWidth / 2 + a.clientWidth / 2
+  }, [i])
+  // troca de etapa: o teclado e o leitor de tela seguem para o título novo
+  const etapaAntes = useRef(i)
+  useEffect(() => {
+    if (etapaAntes.current !== i) document.getElementById('wiz-titulo')!.focus({ preventScroll: true })
+    etapaAntes.current = i
   }, [i])
   const ant = etapas[i - 1]
   const prox = etapas[i + 1]
@@ -149,12 +154,12 @@ export function Guia({ e, set, c, feitos, setFeitos, ancora }: Props) {
             {FASES[atual.fase]} · {tr('etapa {n} de {t}', 'step {n} of {t}', { n: i + 1, t: etapas.length })}
             {atual.tempo && ` · ${atual.tempo}`}
           </p>
-          <h2 id="wiz-titulo">{atual.titulo}</h2>
+          <h2 id="wiz-titulo" tabIndex={-1}>{atual.titulo}</h2>
           {atual.conteudo}
 
           {item && (
             <label className={`concluido${feito(item.id) ? ' sim' : ''}`}>
-              <input type="checkbox" checked={feito(item.id)} onChange={(ev) => marcar(item.id, ev.target.checked)} />
+              <input type="checkbox" checked={feito(item.id)} onChange={(ev) => setFeitos(marcar(feitos, item.id, ev.target.checked))} />
               <span>
                 <b>{tr('Etapa concluída', 'Step done')}</b> · {item.txt}
               </span>
@@ -171,7 +176,7 @@ export function Guia({ e, set, c, feitos, setFeitos, ancora }: Props) {
               <span />
             )}
             {prox && (
-              <a className="btn primary" href={link('guia', prox.id)} onClick={() => item && !feito(item.id) && marcar(item.id, true)}>
+              <a className="btn primary" href={link('guia', prox.id)} onClick={() => item && !feito(item.id) && setFeitos(marcar(feitos, item.id, true))}>
                 {item && !feito(item.id) ? tr('Concluir e seguir', 'Done, next') : tr('Próximo', 'Next')}: {prox.titulo}
                 <IconeSeta size={18} />
               </a>

@@ -1,25 +1,23 @@
 import { num, tr } from '../i18n'
-import { calc, sugerirCamadas } from '../model/calc'
+import { comMaterial, comSugestao, type Calculo } from '../model/calc'
 import { PRESETS, energia, momento } from '../model/fisica'
-import { MATERIAIS, PERSONALIZADO, materialPorId } from '../model/materiais'
+import { MATERIAIS, PERSONALIZADO } from '../model/materiais'
 import { TAMANHOS } from '../model/tamanhos'
 import { MECANICAS, mecanica } from '../model/mecanicas'
 import { link } from '../rota'
 import type { Estado, Tranca } from '../store'
 import { Arremessador } from '../ui/Arremessador'
+import { CampoNumero } from '../ui/CampoNumero'
 import { NOMES } from '../ui/Nav'
 import { PranchaFunda } from '../ui/Prancha'
 
 const PEDRA = PRESETS.find((p) => p.id === 'pedra')!
 const P22 = PRESETS.find((p) => p.id === '22lr')!
 
-export function Inicio({ e, set, feitos, totalItens }: { e: Estado; set: (e: Estado) => void; feitos: number; totalItens: number }) {
-  const c = calc(e)
-  const comSugestao = (n: Estado) => set({ ...n, camadas: sugerirCamadas(n) })
+export function Inicio({ e, c, set, feitos, totalItens }: { e: Estado; c: Calculo; set: (e: Estado) => void; feitos: number; totalItens: number }) {
   const tranca = { 3: tr('3 fios, chata', '3-strand, flat'), 4: tr('4 fios, redonda', '4-strand, round'), 8: tr('8 fios, redonda', '8-strand, round') }
 
-  const comparar = ['pedra', 'glande', 'arco-longo', 'beisebol', '22lr'].map((id) => PRESETS.find((p) => p.id === id)!)
-  const max = Math.log10(Math.max(...comparar.map(energia)))
+  const max = Math.log10(Math.max(...PRESETS.map(energia)))
 
   const marcos = [
     { data: tr('c. 1325 a.C.', 'c. 1325 BC'), txt: tr('Fundas no túmulo de Tutancâmon', "Slings in Tutankhamun's tomb") },
@@ -51,19 +49,7 @@ export function Inicio({ e, set, feitos, totalItens }: { e: Estado; set: (e: Est
                 <label htmlFor="ficha-altura">{tr('Sua altura (cm)', 'Your height (cm)')}</label>
               </dt>
               <dd>
-                <input
-                  id="ficha-altura"
-                  type="number"
-                  min={120}
-                  max={215}
-                  inputMode="numeric"
-                  defaultValue={e.altura}
-                  onBlur={(ev) => (ev.target.value = String(e.altura))}
-                  onChange={(ev) => {
-                    const v = +ev.target.value
-                    if (v >= 120 && v <= 215) set({ ...e, altura: v })
-                  }}
-                />
+                <CampoNumero id="ficha-altura" valor={e.altura} min={120} max={215} onChange={(altura) => set({ ...e, altura })} />
               </dd>
             </div>
             <div>
@@ -74,10 +60,7 @@ export function Inicio({ e, set, feitos, totalItens }: { e: Estado; set: (e: Est
                 <select
                   id="ficha-corda"
                   value={e.materialId}
-                  onChange={(ev) => {
-                    const m = materialPorId(ev.target.value)
-                    comSugestao({ ...e, materialId: ev.target.value, roloM: m?.roloM ?? e.roloM })
-                  }}
+                  onChange={(ev) => set(comMaterial(e, ev.target.value))}
                 >
                   {MATERIAIS.map((m) => (
                     <option key={m.id} value={m.id}>
@@ -107,7 +90,7 @@ export function Inicio({ e, set, feitos, totalItens }: { e: Estado; set: (e: Est
                 <label htmlFor="ficha-tranca">{tr('Trança', 'Braid')}</label>
               </dt>
               <dd>
-                <select id="ficha-tranca" value={e.tranca} onChange={(ev) => comSugestao({ ...e, tranca: +ev.target.value as Tranca })}>
+                <select id="ficha-tranca" value={e.tranca} onChange={(ev) => set(comSugestao({ ...e, tranca: +ev.target.value as Tranca }))}>
                   {([3, 4, 8] as const).map((n) => (
                     <option key={n} value={n}>
                       {tranca[n]}
@@ -159,7 +142,7 @@ export function Inicio({ e, set, feitos, totalItens }: { e: Estado; set: (e: Est
               })}
             </p>
             <div className="barras" role="img" aria-label={tr('Energia de cada projétil, escala logarítmica', 'Energy of each projectile, log scale')}>
-              {comparar.map((p) => (
+              {PRESETS.map((p) => (
                 <div key={p.id} className={`barra g-${p.grupo}`}>
                   <span>{p.nome}</span>
                   <span className="barra-trilho">

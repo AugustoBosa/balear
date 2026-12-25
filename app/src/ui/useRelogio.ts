@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { acesso } from '../acesso'
+import { acesso, ouvirAcesso } from '../acesso'
 
 /**
  * Segundos de uma animação que só começa quando a figura entra na tela e para em `fim`.
@@ -31,4 +31,11 @@ export function useRelogio<E extends Element>(fim: number) {
   }, [visivel, rodada, fim, parado])
 
   return { ref, t: parado ? fim : t, denovo: () => setRodada((r) => r + 1) }
+}
+
+/** tocando ou pausado: começa pausado com menos movimento e pausa se a opção for ligada no meio */
+export function useTocando() {
+  const [tocando, setTocando] = useState(!acesso.movimento)
+  useEffect(() => ouvirAcesso(() => acesso.movimento && setTocando(false)), [])
+  return [tocando, setTocando] as const
 }

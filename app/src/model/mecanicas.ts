@@ -34,7 +34,7 @@ export type Mecanica = {
 
 // ombro direito; no plano: vista de lado (x, y) e vista de cima (x, −z)
 const OMBRO: Record<Vista, P> = { lado: [0, 145], cima: [0, -20] }
-export const OMBRO3: V3 = [0, 145, 20]
+const OMBRO3: V3 = [0, 145, 20]
 
 // giro anti-horário (ângulo crescente) = na vista de lado, a bolsa passa por baixo indo para a frente
 const RASTEIRO: Chave[] = [
@@ -183,7 +183,7 @@ function dobra(a: V3, b: V3, l: number, para: V3): V3 {
   return a.map((v, i) => v + d[i] / 2 + (perp[i] / n) * alt) as V3
 }
 
-export type Corpo = Record<'cabeca' | 'nariz' | 'pescoco' | 'quadril' | 'ombroE' | 'cotoveloE' | 'maoE' | 'cotoveloD' | 'quadrilE' | 'quadrilD' | 'joelhoE' | 'joelhoD' | 'peE' | 'peD' | 'pontaE' | 'pontaD', V3>
+type Corpo = Record<'cabeca' | 'nariz' | 'pescoco' | 'quadril' | 'ombroE' | 'cotoveloE' | 'maoE' | 'cotoveloD' | 'quadrilE' | 'quadrilD' | 'joelhoE' | 'joelhoD' | 'peE' | 'peD' | 'pontaE' | 'pontaD', V3>
 export type Pose = { ombro: V3; mao: V3; bolsa: V3; corpo: Corpo }
 
 export function pose(m: Mecanica, tBruto: number): Pose {

@@ -87,7 +87,7 @@ export function passos(e: Estado, c: Calculo): Etapa[] {
           <>
         <p>
           {tr('Comece a trança {t} logo abaixo da amarração. Os rabos do laço ficam no centro da trança. Depois de 6 cm, corte os rabos rente onde saem. Continue até', 'Start the {t} braid just below the whipping. The loop tails stay in the center of the braid. After 6 cm, cut the tails flush where they come out. Continue until', { t: tipo })}{' '}
-          <M>{c.ret} cm</M> {tr('medidos a partir da dobra do laço.', 'measured from the loop fold.')}
+          <M>{c.ret} cm</M> {tr('medidos a partir da base do laço, sem contar o laço.', 'measured from the base of the loop, not counting the loop.')}
         </p>
         <ul className="tight">
           <li>{tr('Tensão constante: puxe cada fio com a mesma força. Ponto frouxo vira ponto fraco.', 'Even tension: pull each strand with the same force. A loose spot becomes a weak spot.')}</li>
@@ -210,7 +210,7 @@ export function passos(e: Estado, c: Calculo): Etapa[] {
         </p>
         <ol className="tight">
           {e.almas > 0 && <li>{tr('Corte a alma rente onde a bolsa começa.', 'Cut the core flush where the pouch starts.')}</li>}
-          <li>{tr('Divida as pontas em 2 metades iguais: {n} pontas em cada tira.', 'Split the ends into 2 equal halves: {n} ends per band.', { n: c.pontas / 2 })}</li>
+          {c.tira && <li>{tr('Divida as pontas em 2 metades iguais: {n} pontas em cada tira.', 'Split the ends into 2 equal halves: {n} ends per band.', { n: c.pontas / 2 })}</li>}
           <li>{tr('Trance a tira de cima 12 cm. Prenda com um prendedor.', 'Braid the top band 12 cm. Hold it with a clip.')}</li>
           <li>{tr('Trance a tira de baixo 12 cm, com o mesmo número de cruzamentos da primeira (conte!).', 'Braid the bottom band 12 cm, with the same number of crossings as the first (count!).')}</li>
           <li>{tr('Junte as 2 tiras e volte à trança {t}. Os 3 primeiros cruzamentos bem apertados fecham a bolsa.', 'Join the 2 bands and go back to the {t} braid. The first 3 tight crossings close the pouch.', { t: tipo })}</li>

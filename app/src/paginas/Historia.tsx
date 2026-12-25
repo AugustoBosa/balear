@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { tr } from '../i18n'
 import { REGIOES, USOS, VERBETES, type Regiao } from '../dados/historia'
+import { link } from '../rota'
 
 export function Historia() {
   const [regiao, setRegiao] = useState<Regiao | 'todas'>('todas')
@@ -35,7 +36,7 @@ export function Historia() {
         <ol className="regua" aria-label={tr('Linha do tempo', 'Timeline')}>
           {lista.map((v, i) => (
             <li key={v.id}>
-              <a href={`#/historia#${v.id}`} className="regua-ponto">
+              <a href={link('historia', v.id)} className="regua-ponto" onClick={() => document.getElementById(v.id)?.scrollIntoView()}>
                 <span className="mono">{v.data}</span>
                 <span className="regua-titulo">{v.titulo}</span>
               </a>

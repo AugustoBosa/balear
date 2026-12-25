@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
-import { acesso, ouvirAcesso } from '../acesso'
+import { acesso } from '../acesso'
 import { tr } from '../i18n'
 import { ALTURA_LINHA, CORES, TOPO, explicar, gerar, intro, nomeCor, regra, titulo, type Linha, type TipoTranca } from '../braid/engine'
 import { T } from './fig'
 import { IconePausar, IconeProximo, IconeRecomecar, IconeTocar } from './Icones'
+import { useTocando } from './useRelogio'
 
 const MAX_LINHAS = 9
 
@@ -36,10 +37,7 @@ function Camadas({ l, entre }: { l: Linha; entre?: React.ReactNode }) {
 export function Trancas({ inicial = '4' }: { inicial?: TipoTranca }) {
   const [tipo, setTipo] = useState<TipoTranca>(inicial)
   const [qtd, setQtd] = useState(4)
-  const [tocando, setTocando] = useState(!acesso.movimento)
-
-  // ligou "menos movimento" com a animação rodando: pausa
-  useEffect(() => ouvirAcesso(() => acesso.movimento && setTocando(false)), [])
+  const [tocando, setTocando] = useTocando()
 
   useEffect(() => {
     if (!tocando) return
@@ -93,7 +91,7 @@ export function Trancas({ inicial = '4' }: { inicial?: TipoTranca }) {
               {tr('Recomeçar', 'Restart')}
             </button>
           </div>
-          <div className="say" aria-live="polite">
+          <div className="say" aria-live={tocando ? 'off' : 'polite'}>
             <span className="dot" style={{ background: CORES[ultima.ativo] }} />
             {explicar(tipo, ultima.lado, nomeCor(ultima.ativo))}
           </div>

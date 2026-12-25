@@ -1,11 +1,14 @@
 // Varre o código por chamadas tr('pt', 'en'[, vars]) e devolve os literais.
-// Usado pelo teste de completude (src/i18n.test.ts) e por `npm run i18n:chaves`.
+// Usado pelo teste de completude (src/i18n.test.ts) e por `npm run i18n:faltando`.
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const ESC = { n: '\n', t: '\t', r: '\r' }
-export const desescapar = (s) =>
+const desescapar = (s) =>
   s.replace(/\\(u[0-9a-fA-F]{4}|.)/gs, (_, c) => (c[0] === 'u' && c.length === 5 ? String.fromCharCode(parseInt(c.slice(1), 16)) : (ESC[c] ?? c)))
+
+// texto do literal, já sem escapes
+export const lit = (l) => (l.aspa === '`' ? l.bruto : desescapar(l.bruto))
 
 // lê um literal a partir de i (aspa/crase); devolve { fim (índice após a aspa final), bruto, aspa }
 function literal(src, i) {
@@ -54,13 +57,7 @@ export function varrer(src) {
     ws()
     const b = literal(src, i)
     if (!b) continue
-    i = b.fim
-    ws()
-    if (src[i] === ',') {
-      i++
-      ws()
-    }
-    achados.push({ pt: a, en: b, temVars: src[i] !== ')' })
+    achados.push({ pt: a, en: b })
   }
   return achados
 }
@@ -80,7 +77,7 @@ export function chaves(dir) {
   const mapa = new Map()
   for (const f of arquivos(dir)) {
     for (const c of varrer(readFileSync(f, 'utf8'))) {
-      const k = c.en.aspa === '`' ? c.en.bruto : desescapar(c.en.bruto)
+      const k = lit(c.en)
       if (!mapa.has(k)) mapa.set(k, f)
     }
   }
@@ -89,6 +86,5 @@ export function chaves(dir) {
 
 // todos os pares { pt, en } (já sem escapes) de todo o src
 export function pares(dir) {
-  const lit = (l) => (l.aspa === '`' ? l.bruto : desescapar(l.bruto))
   return arquivos(dir).flatMap((f) => varrer(readFileSync(f, 'utf8')).map((c) => ({ pt: lit(c.pt), en: lit(c.en) })))
 }

@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
 import { OPCOES, acesso, definirAcesso, type Opcao } from '../acesso'
 import { tr } from '../i18n'
 import { IconeAcesso } from './Icones'
+import { useMenu } from './useMenu'
 
 const TEXTO: Record<Opcao, [string, string]> = {
   cores: [tr('Modo daltônico', 'Color blind mode'), tr('Cores que se diferenciam também pelo claro e escuro', 'Colors that also differ in light and dark')],
@@ -11,27 +11,10 @@ const TEXTO: Record<Opcao, [string, string]> = {
 
 /** Acessibilidade ao lado do idioma: vale em todas as páginas e fica salvo. */
 export function MenuAcesso() {
-  const [aberto, setAberto] = useState(false)
-  const raiz = useRef<HTMLDivElement>(null)
-  const botao = useRef<HTMLButtonElement>(null)
-  useEffect(() => {
-    if (!aberto) return
-    const fora = (e: PointerEvent) => !raiz.current?.contains(e.target as Node) && setAberto(false)
-    addEventListener('pointerdown', fora)
-    return () => removeEventListener('pointerdown', fora)
-  }, [aberto])
+  const { aberto, setAberto, raiz, botao, onKeyDown } = useMenu()
   const nome = tr('Acessibilidade', 'Accessibility')
   return (
-    <div
-      className="acesso"
-      ref={raiz}
-      onKeyDown={(e) => {
-        if (e.key === 'Escape' && aberto) {
-          setAberto(false)
-          botao.current?.focus()
-        }
-      }}
-    >
+    <div className="acesso" ref={raiz} onKeyDown={onKeyDown}>
       <button ref={botao} type="button" className="btn-icone" aria-expanded={aberto} aria-label={nome} title={nome} onClick={() => setAberto(!aberto)}>
         <IconeAcesso />
       </button>

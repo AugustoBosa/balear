@@ -48,10 +48,10 @@ export default function App() {
     <>
       <Nav rota={rota} alternarTema={alternarTema} />
       <main id="conteudo" tabIndex={-1}>
-        {rota === '' && <Inicio e={e} set={setE} feitos={itens.filter((i) => feitos.includes(i.id)).length} totalItens={itens.length} />}
+        {rota === '' && <Inicio e={e} c={c} set={setE} feitos={itens.filter((i) => feitos.includes(i.id)).length} totalItens={itens.length} />}
         {rota === 'guia' && <Guia e={e} set={setE} c={c} feitos={feitos} setFeitos={setFeitos} ancora={ancora} />}
         {rota === 'historia' && <Historia />}
-        {rota === 'fisica' && <Fisica e={e} />}
+        {rota === 'fisica' && <Fisica e={e} c={c} />}
         {rota === 'arremesso' && <Arremesso key={ancora} ancora={ancora} />}
       </main>
       <footer className="rodape">

@@ -1,8 +1,9 @@
 import { num, tr } from '../i18n'
-import { ALMA_CM, AMARRACAO, BOLSA, PONTA, sugerirCamadas, type Calculo } from '../model/calc'
+import { ALMA_CM, AMARRACAO, BOLSA, PONTA, comMaterial, comSugestao, sugerirCamadas, type Calculo } from '../model/calc'
 import { MATERIAIS, PERSONALIZADO, materialPorId } from '../model/materiais'
 import { TAMANHOS } from '../model/tamanhos'
 import type { Estado } from '../store'
+import { CampoNumero } from './CampoNumero'
 
 type Props = { e: Estado; set: (e: Estado) => void }
 
@@ -21,26 +22,13 @@ function Seg<V extends string | number>({ rotulo, valor, opcoes, onChange }: { r
 export function Calculadora({ e, set }: Props) {
   const mat = materialPorId(e.materialId)
   const sugerida = sugerirCamadas(e)
-  // trocar corda ou trança reaplica a sugestão de barbantes por fio; o usuário pode mudar depois
-  const comSugestao = (n: Estado) => set({ ...n, camadas: sugerirCamadas(n) })
 
   return (
     <div className="panel">
       <div className="calc-grid">
         <label className="f">
           {tr('Sua altura (cm)', 'Your height (cm)')}
-          <input
-            type="number"
-            min={120}
-            max={215}
-            inputMode="numeric"
-            defaultValue={e.altura}
-            onBlur={(ev) => (ev.target.value = String(e.altura))}
-            onChange={(ev) => {
-              const v = +ev.target.value
-              if (v >= 120 && v <= 215) set({ ...e, altura: v })
-            }}
-          />
+          <CampoNumero valor={e.altura} min={120} max={215} onChange={(altura) => set({ ...e, altura })} />
           <span>{tr('Braço = altura × 0,44 (ombro até a ponta dos dedos)', 'Arm = height × 0.44 (shoulder to fingertips)')}</span>
         </label>
 
@@ -48,10 +36,7 @@ export function Calculadora({ e, set }: Props) {
           {tr('Tipo de corda', 'Cord type')}
           <select
             value={e.materialId}
-            onChange={(ev) => {
-              const m = materialPorId(ev.target.value)
-              comSugestao({ ...e, materialId: ev.target.value, roloM: m?.roloM ?? e.roloM })
-            }}
+            onChange={(ev) => set(comMaterial(e, ev.target.value))}
           >
             {MATERIAIS.map((m) => (
               <option key={m.id} value={m.id}>
@@ -66,37 +51,13 @@ export function Calculadora({ e, set }: Props) {
         {!mat && (
           <label className="f">
             {tr('Diâmetro do barbante (mm)', 'String diameter (mm)')}
-            <input
-              type="number"
-              min={0.3}
-              max={8}
-              step={0.1}
-              inputMode="decimal"
-              defaultValue={e.diametroMm}
-              onBlur={(ev) => (ev.target.value = String(e.diametroMm))}
-              onChange={(ev) => {
-                const v = +ev.target.value
-                if (v >= 0.3 && v <= 8) comSugestao({ ...e, diametroMm: v })
-              }}
-            />
+            <CampoNumero valor={e.diametroMm} min={0.3} max={8} passo={0.1} onChange={(diametroMm) => set(comSugestao({ ...e, diametroMm }))} />
           </label>
         )}
 
         <label className="f">
           {tr('Metros no rolo', 'Meters on the roll')}
-          <input
-            key={e.materialId}
-            type="number"
-            min={1}
-            max={1000}
-            inputMode="numeric"
-            defaultValue={e.roloM}
-            onBlur={(ev) => (ev.target.value = String(e.roloM))}
-            onChange={(ev) => {
-              const v = +ev.target.value
-              if (v >= 1 && v <= 1000) set({ ...e, roloM: v })
-            }}
-          />
+          <CampoNumero key={e.materialId} valor={e.roloM} min={1} max={1000} onChange={(roloM) => set({ ...e, roloM })} />
         </label>
 
         <div className="f">
@@ -114,7 +75,7 @@ export function Calculadora({ e, set }: Props) {
           <Seg
             rotulo={tr('Tipo de trança', 'Braid type')}
             valor={e.tranca}
-            onChange={(tranca) => comSugestao({ ...e, tranca })}
+            onChange={(tranca) => set(comSugestao({ ...e, tranca }))}
             opcoes={[
               { v: 3, txt: tr('3 fios', '3 strands') },
               { v: 4, txt: tr('4 redonda', '4 round') },

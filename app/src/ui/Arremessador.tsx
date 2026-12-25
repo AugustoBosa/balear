@@ -5,7 +5,7 @@ import { cordaSolta, pedra, pose, velocidade, type Mecanica, type Pose, type V3 
 // Boneco 3D projetado por uma câmera ortográfica. Lado, frente e cima são câmeras fixas; 3D gira arrastando.
 export type Camera = 'lado' | 'frente' | 'cima' | '3d'
 type Giro = { yaw: number; pitch: number }
-export const CAMERAS: Record<Exclude<Camera, '3d'>, Giro> = { lado: { yaw: 0, pitch: 0 }, frente: { yaw: -90, pitch: 0 }, cima: { yaw: 0, pitch: 90 } }
+const CAMERAS: Record<Exclude<Camera, '3d'>, Giro> = { lado: { yaw: 0, pitch: 0 }, frente: { yaw: -90, pitch: 0 }, cima: { yaw: 0, pitch: 90 } }
 const GIRO_3D: Giro = { yaw: -38, pitch: 22 }
 
 export const NOME_CAMERA: Record<Camera, string> = {
@@ -86,8 +86,7 @@ export const Arremessador = memo(function Arremessador({ m, t, camera, rastro = 
   const largou = desde >= 0
   const voo = pedra(m, t)
   // rastro da pedra: o trecho mais recente do voo
-  const cauda = voo ? amostras(Math.max(0, desde - 0.05), desde, 8).flatMap((d) => pedra(m, m.soltura + d) ?? []) : []
-  const caudaPts = Array.from({ length: cauda.length / 3 }, (_, i) => cauda.slice(i * 3, i * 3 + 3) as V3)
+  const cauda = voo ? amostras(Math.max(0, desde - 0.05), desde, 8).map((d) => pedra(m, m.soltura + d)).filter((q) => q !== null) : []
   const solta = cordaSolta(m, t)
   const traco = { stroke: 'var(--tinta)', strokeWidth: 3, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, vectorEffect: 'non-scaling-stroke' as const }
   const fio = { fill: 'none', stroke: 'var(--rami-d)', strokeWidth: 2, strokeLinecap: 'round' as const, vectorEffect: 'non-scaling-stroke' as const }
@@ -171,7 +170,7 @@ export const Arremessador = memo(function Arremessador({ m, t, camera, rastro = 
       <path d={linha(CHAO) + 'Z'} fill="var(--chao, var(--fio))" opacity={0.35} stroke="var(--fio)" vectorEffect="non-scaling-stroke" />
       <path d={linha([[60, 0, 0], [180, 0, 0]])} stroke="var(--tinta-2)" strokeWidth={1.5} strokeDasharray="6 5" {...fino} />
       {orbita && <path d={linha(caminho)} stroke="var(--fio)" strokeWidth={1.2} {...fino} />}
-      {caudaPts.length > 1 && <path d={linha(caudaPts)} stroke="var(--tinta)" strokeWidth={2} opacity={0.35} {...fino} />}
+      {cauda.length > 1 && <path d={linha(cauda)} stroke="var(--tinta)" strokeWidth={2} opacity={0.35} {...fino} />}
       {largou && desde < 0.1 && <circle cx={pr(rel)[0]} cy={-pr(rel)[1]} r={5 + desde * 260} stroke="var(--bronze)" strokeWidth={2} opacity={1 - desde * 10} {...fino} />}
       {pecas.map((x) => x.el)}
       <circle cx={pr(rel)[0]} cy={-pr(rel)[1]} r={5} stroke="var(--bronze)" strokeWidth={2} {...fino} />

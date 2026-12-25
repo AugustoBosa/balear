@@ -5,10 +5,8 @@ import { tr } from '../i18n'
 export type Regiao = 'oriente' | 'mediterraneo' | 'americas' | 'asia-pacifico' | 'europa'
 export type Uso = 'guerra' | 'caca' | 'pastoreio' | 'esporte' | 'protesto'
 
-export type Verbete = {
+type Verbete = {
   id: string
-  /** ano para ordenar; negativo = antes de Cristo */
-  ano: number
   data: string
   regiao: Regiao
   usos: Uso[]
@@ -37,7 +35,6 @@ export const USOS: Record<Uso, string> = {
 export const VERBETES: Verbete[] = [
   {
     id: 'neolitico',
-    ano: -7000,
     data: tr('c. 7000 a.C.', 'c. 7000 BC'),
     regiao: 'oriente',
     usos: ['caca', 'guerra'],
@@ -51,7 +48,6 @@ export const VERBETES: Verbete[] = [
   },
   {
     id: 'tutancamon',
-    ano: -1325,
     data: tr('c. 1325 a.C.', 'c. 1325 BC'),
     regiao: 'oriente',
     usos: ['guerra', 'caca'],
@@ -64,7 +60,6 @@ export const VERBETES: Verbete[] = [
   },
   {
     id: 'biblia',
-    ano: -1000,
     data: tr('c. séc. X a.C. (tradição)', 'c. 10th c. BC (tradition)'),
     regiao: 'oriente',
     usos: ['guerra', 'pastoreio'],
@@ -78,7 +73,6 @@ export const VERBETES: Verbete[] = [
   },
   {
     id: 'laquis',
-    ano: -701,
     data: tr('701 a.C.', '701 BC'),
     regiao: 'oriente',
     usos: ['guerra'],
@@ -91,7 +85,6 @@ export const VERBETES: Verbete[] = [
   },
   {
     id: 'rodes',
-    ano: -401,
     data: tr('401 a.C.', '401 BC'),
     regiao: 'mediterraneo',
     usos: ['guerra'],
@@ -104,7 +97,6 @@ export const VERBETES: Verbete[] = [
   },
   {
     id: 'baleares',
-    ano: -216,
     data: tr('séc. III a.C.', '3rd c. BC'),
     regiao: 'mediterraneo',
     usos: ['guerra'],
@@ -117,7 +109,6 @@ export const VERBETES: Verbete[] = [
   },
   {
     id: 'roma',
-    ano: -41,
     data: tr('séc. I a.C. a séc. IV d.C.', '1st c. BC to 4th c. AD'),
     regiao: 'mediterraneo',
     usos: ['guerra'],
@@ -130,7 +121,6 @@ export const VERBETES: Verbete[] = [
   },
   {
     id: 'bastao',
-    ano: 1300,
     data: tr('séc. XII a XV', '12th to 15th c.'),
     regiao: 'europa',
     usos: ['guerra'],
@@ -144,7 +134,6 @@ export const VERBETES: Verbete[] = [
   },
   {
     id: 'cusco',
-    ano: 1536,
     data: '1536',
     regiao: 'americas',
     usos: ['guerra', 'pastoreio'],
@@ -157,7 +146,6 @@ export const VERBETES: Verbete[] = [
   },
   {
     id: 'pacifico',
-    ano: 1700,
     data: tr('séc. XVIII e antes', '18th c. and earlier'),
     regiao: 'asia-pacifico',
     usos: ['guerra', 'caca'],
@@ -170,7 +158,6 @@ export const VERBETES: Verbete[] = [
   },
   {
     id: 'tibete',
-    ano: 1950,
     data: tr('séc. XX até hoje', '20th c. to today'),
     regiao: 'asia-pacifico',
     usos: ['pastoreio'],
@@ -184,7 +171,6 @@ export const VERBETES: Verbete[] = [
   },
   {
     id: 'hoje',
-    ano: 2000,
     data: tr('hoje', 'today'),
     regiao: 'mediterraneo',
     usos: ['esporte', 'protesto'],

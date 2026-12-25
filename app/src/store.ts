@@ -40,22 +40,21 @@ function gravar(k: string, v: unknown): boolean {
   }
 }
 
-const entre = (v: unknown, min: number, max: number) => typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max
-const um = <T,>(v: unknown, ok: readonly T[]) => ok.includes(v as T)
+const entre = (v: unknown, min: number, max: number): v is number => typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max
+const um = <T,>(v: unknown, ok: readonly T[]): v is T => ok.includes(v as T)
 
 /** Aceita dado salvo por versão antiga ou corrompido: campo inválido volta ao padrão. */
 export function validarEstado(x: unknown): Estado {
   const o = (x && typeof x === 'object' ? x : {}) as Record<string, unknown>
-  const materialOk = um(o.materialId, [...MATERIAIS.map((m) => m.id), PERSONALIZADO])
   return {
-    altura: entre(o.altura, 120, 215) ? (o.altura as number) : PADRAO.altura,
-    materialId: materialOk ? (o.materialId as string) : PADRAO.materialId,
-    diametroMm: entre(o.diametroMm, 0.3, 8) ? (o.diametroMm as number) : PADRAO.diametroMm,
-    roloM: entre(o.roloM, 1, 1000) ? (o.roloM as number) : PADRAO.roloM,
-    tamanho: um(o.tamanho, ['curta', 'media', 'longa'] as const) ? (o.tamanho as TamanhoId) : PADRAO.tamanho,
-    tranca: um(o.tranca, [3, 4, 8] as const) ? (o.tranca as Tranca) : PADRAO.tranca,
-    camadas: um(o.camadas, [1, 2, 3] as const) ? (o.camadas as Estado['camadas']) : PADRAO.camadas,
-    almas: um(o.almas, [0, 2, 4] as const) ? (o.almas as Estado['almas']) : PADRAO.almas,
+    altura: entre(o.altura, 120, 215) ? o.altura : PADRAO.altura,
+    materialId: um(o.materialId, [...MATERIAIS.map((m) => m.id), PERSONALIZADO]) ? o.materialId : PADRAO.materialId,
+    diametroMm: entre(o.diametroMm, 0.3, 8) ? o.diametroMm : PADRAO.diametroMm,
+    roloM: entre(o.roloM, 1, 1000) ? o.roloM : PADRAO.roloM,
+    tamanho: um(o.tamanho, ['curta', 'media', 'longa'] as const) ? o.tamanho : PADRAO.tamanho,
+    tranca: um(o.tranca, [3, 4, 8] as const) ? o.tranca : PADRAO.tranca,
+    camadas: um(o.camadas, [1, 2, 3] as const) ? o.camadas : PADRAO.camadas,
+    almas: um(o.almas, [0, 2, 4] as const) ? o.almas : PADRAO.almas,
   }
 }
 
@@ -93,8 +92,8 @@ function validarProjetil(x: unknown): Projetil | null {
   const preset = PRESETS.find((p) => p.id === o.id)
   if (!o.nome && !preset) return null
   if (!entre(o.massaG, 0.1, 100000) || !entre(o.velocidade, 0.1, 5000) || !entre(o.diametroMm, 0.5, 1000) || !entre(o.cd, 0.01, 5)) return null
-  const grupo = um(o.grupo, ['funda', 'arco', 'arma', 'referencia'] as const) ? (o.grupo as Projetil['grupo']) : 'referencia'
-  return { id: o.id, nome: o.nome ? o.nome.slice(0, 60) : preset!.nome, grupo, massaG: o.massaG as number, velocidade: o.velocidade as number, diametroMm: o.diametroMm as number, cd: o.cd as number }
+  const grupo = um(o.grupo, ['funda', 'arco', 'arma', 'referencia'] as const) ? o.grupo : 'referencia'
+  return { id: o.id, nome: o.nome ? o.nome.slice(0, 60) : preset!.nome, grupo, massaG: o.massaG, velocidade: o.velocidade, diametroMm: o.diametroMm, cd: o.cd }
 }
 
 export function validarFisica(x: unknown): EstadoFisica {
@@ -103,8 +102,8 @@ export function validarFisica(x: unknown): EstadoFisica {
   return {
     projeteis: projeteis.length ? projeteis : FISICA_PADRAO.projeteis,
     trajetoria: Array.isArray(o.trajetoria) ? o.trajetoria.filter((s): s is string => typeof s === 'string') : FISICA_PADRAO.trajetoria,
-    angulo: entre(o.angulo, 0, 89) ? (o.angulo as number) : FISICA_PADRAO.angulo,
-    altura: entre(o.altura, 0, 10) ? (o.altura as number) : FISICA_PADRAO.altura,
+    angulo: entre(o.angulo, 0, 89) ? o.angulo : FISICA_PADRAO.angulo,
+    altura: entre(o.altura, 0, 10) ? o.altura : FISICA_PADRAO.altura,
     comAr: typeof o.comAr === 'boolean' ? o.comAr : true,
   }
 }

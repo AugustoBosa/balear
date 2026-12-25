@@ -42,12 +42,12 @@ export const nomeCor = (i: number) =>
     tr('ciano', 'cyan'),
   ][i]
 
-export type Segmento = { d: string; cor: string; camada: 'b' | 'm' | 'f' }
+type Segmento = { d: string; cor: string; camada: 'b' | 'm' | 'f' }
 export type Linha = { ativo: number; lado: Lado; y0: number; y1: number; segs: Segmento[] }
 
 export const TOPO = 30
 export const ALTURA_LINHA = 46
-export const casaX = (i: number, n: number) => 110 + (i - (n - 1) / 2) * (n > 4 ? 22 : 34)
+const casaX = (i: number, n: number) => 110 + (i - (n - 1) / 2) * (n > 4 ? 22 : 34)
 const curva = (x0: number, y0: number, x1: number, y1: number) => {
   const ym = (y0 + y1) / 2
   return `M${x0} ${y0}C${x0} ${ym} ${x1} ${ym} ${x1} ${y1}`

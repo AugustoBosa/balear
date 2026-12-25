@@ -2,10 +2,9 @@
 // Com --json imprime [{ en, pt }] de todas as frases (insumo para traduzir um idioma novo).
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { arquivos, chaves, desescapar, varrer } from './tr-scan.mjs'
+import { arquivos, chaves, lit, varrer } from './tr-scan.mjs'
 
 const src = join(import.meta.dirname, '..', 'src')
-const lit = (l) => (l.aspa === '`' ? l.bruto : desescapar(l.bruto))
 
 if (process.argv.includes('--json')) {
   const mapa = new Map()

@@ -4,17 +4,17 @@ import { materialPorId } from './materiais'
 import { tamanhoPorId } from './tamanhos'
 
 /** quanto barbante a trança consome por cm de corda pronta */
-export const CONSUMO: Record<Tranca, number> = { 3: 1.25, 4: 1.35, 8: 1.45 }
+const CONSUMO: Record<Tranca, number> = { 3: 1.25, 4: 1.35, 8: 1.45 }
 export const BOLSA = 12
-export const RABO = 8
-export const LACO_TRANCA = 10
+const RABO = 8
+const LACO_TRANCA = 10
 export const PONTA = 10
-export const AFINA = 25
+const AFINA = 25
 export const ALMA_CM = 22
 export const AMARRACAO = 60
-export const EXTRA_SOLTURA = 8
+const EXTRA_SOLTURA = 8
 /** espessura de corda boa para funda, em mm */
-export const ALVO_MM: [number, number] = [3.5, 5]
+const ALVO_MM: [number, number] = [3.5, 5]
 
 /** espessura de uma corda com n barbantes de diâmetro d (empacotamento ~78%) */
 export const espessura = (d: number, n: number) => d * Math.sqrt(n / 0.78)
@@ -29,9 +29,9 @@ export function tiraBolsa(pontas: number): { fios: 2 | 3 | 4; porFio: number } |
   return null
 }
 
-export const diametroDe = (e: Estado) => materialPorId(e.materialId)?.diametroMm ?? e.diametroMm
+const diametroDe = (e: Estado) => materialPorId(e.materialId)?.diametroMm ?? e.diametroMm
 
-export type Alerta = { grave: boolean; texto: string }
+type Alerta = { grave: boolean; texto: string }
 
 export function calc(e: Estado) {
   const d = diametroDe(e)
@@ -70,14 +70,12 @@ export function calc(e: Estado) {
 
   return {
     d,
-    braco,
     ret,
     rel,
     L,
     pontas,
     pedacosAlma,
     totalCm,
-    roloCm,
     sobraCm: roloCm - totalCm,
     uso: totalCm / roloCm,
     mm,
@@ -101,3 +99,7 @@ export function sugerirCamadas(e: Estado): 1 | 2 | 3 {
   })
   return opcoes.sort((a, b) => Number(a.grave) - Number(b.grave) || a.avisos - b.avisos || a.erro - b.erro)[0].camadas
 }
+
+/** trocar corda ou trança reaplica a sugestão de barbantes por fio; o usuário pode mudar depois */
+export const comSugestao = (e: Estado): Estado => ({ ...e, camadas: sugerirCamadas(e) })
+export const comMaterial = (e: Estado, materialId: string) => comSugestao({ ...e, materialId, roloM: materialPorId(materialId)?.roloM ?? e.roloM })

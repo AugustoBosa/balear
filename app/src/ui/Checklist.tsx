@@ -2,6 +2,9 @@ import { tr } from '../i18n'
 import type { Calculo } from '../model/calc'
 import type { Estado } from '../store'
 
+/** lista de feitos com a etapa `id` marcada ou desmarcada */
+export const marcar = (feitos: string[], id: string, sim: boolean) => (sim ? [...feitos, id] : feitos.filter((f) => f !== id))
+
 /** Itens da checklist; o id de cada um é o mesmo da etapa do guia em que ele é feito. */
 export function itensChecklist(e: Estado, c: Calculo) {
   return [
@@ -27,7 +30,7 @@ export function Checklist({ e, c, feitos, setFeitos }: { e: Estado; c: Calculo; 
       {parte.map((i) => (
         <li key={i.id}>
           <label>
-            <input type="checkbox" checked={feitos.includes(i.id)} onChange={(ev) => setFeitos(ev.target.checked ? [...feitos, i.id] : feitos.filter((f) => f !== i.id))} />
+            <input type="checkbox" checked={feitos.includes(i.id)} onChange={(ev) => setFeitos(marcar(feitos, i.id, ev.target.checked))} />
             {i.txt}
           </label>
         </li>

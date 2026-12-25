@@ -13,7 +13,7 @@ export type Projetil = {
 }
 
 export const G = 9.81
-export const RHO_AR = 1.2
+const RHO_AR = 1.2
 
 export const energia = (p: Pick<Projetil, 'massaG' | 'velocidade'>) => 0.5 * (p.massaG / 1000) * p.velocidade ** 2
 export const momento = (p: Pick<Projetil, 'massaG' | 'velocidade'>) => (p.massaG / 1000) * p.velocidade
@@ -36,38 +36,47 @@ export const PRESETS: Projetil[] = [
 export type Ponto = { x: number; y: number; t: number }
 
 /**
- * Trajetória de (0, altura) com ângulo em graus. Sem arrasto: fórmula fechada amostrada.
- * Com arrasto: arrasto quadrático F = ½ρCdAv², Euler semi-implícito com passo dt.
- * Termina quando toca o chão (y = 0).
+ * Trajetória de (0, altura) com ângulo em graus. Sem arrasto: fórmula fechada, amostrada até a queda.
+ * Com arrasto: arrasto quadrático F = ½ρCdAv², em passos de 1 ms com o arrasto implícito (estável até para projétil muito leve).
+ * Termina quando toca o chão (y = 0) ou em `limite` segundos.
  */
-export function trajetoria(p: Projetil, anguloGraus: number, alturaM = 1.5, comAr = true, dt = 0.001): Ponto[] {
-  const m = p.massaG / 1000
+export function trajetoria(p: Projetil, anguloGraus: number, alturaM = 1.5, comAr = true, limite = 1200): Ponto[] {
   const a = (anguloGraus * Math.PI) / 180
-  const k = comAr ? (0.5 * RHO_AR * p.cd * Math.PI * (p.diametroMm / 2000) ** 2) / m : 0
   let vx = p.velocidade * Math.cos(a)
   let vy = p.velocidade * Math.sin(a)
+  if (!comAr) {
+    const queda = (vy + Math.sqrt(vy * vy + 2 * G * alturaM)) / G
+    return Array.from({ length: 401 }, (_, i) => {
+      const t = (queda * i) / 400
+      return { x: vx * t, y: i === 400 ? 0 : alturaM + vy * t - (G * t * t) / 2, t }
+    })
+  }
+  const k = (0.5 * RHO_AR * p.cd * Math.PI * (p.diametroMm / 2000) ** 2) / (p.massaG / 1000)
+  const dt = 0.001
   let x = 0
   let y = alturaM
   let t = 0
   const pts: Ponto[] = [{ x, y, t }]
   let passo = 0
-  while (y >= 0 && t < 120) {
-    const v = Math.hypot(vx, vy)
-    vx -= k * v * vx * dt
-    vy -= (G + k * v * vy) * dt
+  while (y >= 0 && t < limite) {
+    const freio = 1 + k * Math.hypot(vx, vy) * dt
+    vx /= freio
+    vy = vy / freio - G * dt
     x += vx * dt
     y += vy * dt
     t += dt
     if (++passo % 10 === 0 || y < 0) pts.push({ x, y: Math.max(0, y), t })
   }
-  return pts
+  // voo muito longo: menos amostras, ainda igualmente espaçadas
+  const cada = Math.max(1, Math.floor(pts.length / 12000))
+  return pts.filter((_, i) => i % cada === 0 || i === pts.length - 1)
 }
 
 export const alcance = (pts: Ponto[]) => pts[pts.length - 1].x
 export const alturaMax = (pts: Ponto[]) => Math.max(...pts.map((q) => q.y))
 
 /** altura enorme: voo reto, sem tocar o chão */
-export const vooReto = (p: Projetil, comAr = true) => trajetoria(p, 0, 1e6, comAr)
+export const vooReto = (p: Projetil, comAr = true) => trajetoria(p, 0, 1e6, comAr, 120)
 
 /** posição no instante t, interpolada entre as amostras (igualmente espaçadas, menos a última) */
 export function posicaoEm(pts: Ponto[], t: number): Ponto {

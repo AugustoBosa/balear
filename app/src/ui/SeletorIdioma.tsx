@@ -1,17 +1,16 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { BR, US, ES, FR, DE, IT } from 'country-flag-icons/string/3x2'
 import { IDIOMAS, idioma, idiomaNaoSuportado, tr, trocarIdioma } from '../i18n'
 import { IconeAbrir } from './Icones'
+import { useMenu } from './useMenu'
 
 // ponytail: bandeira = país do IDIOMAS[].pais; idioma novo → um import acima e uma entrada aqui.
 const BANDEIRA: Record<string, string> = Object.fromEntries(Object.entries({ BR, US, ES, FR, DE, IT }).map(([k, svg]) => [k, `data:image/svg+xml,${encodeURIComponent(svg)}`]))
 
 export function SeletorIdioma() {
-  const [aberto, setAberto] = useState(false)
+  const { aberto, setAberto, raiz, botao, onKeyDown } = useMenu()
   // idioma do navegador não suportado: seletor fica destacado por alguns segundos
   const [destaque, setDestaque] = useState(idiomaNaoSuportado)
-  const raiz = useRef<HTMLDivElement>(null)
-  const botao = useRef<HTMLButtonElement>(null)
   const atual = IDIOMAS.find((i) => i.codigo === idioma)!
 
   useEffect(() => {
@@ -20,24 +19,8 @@ export function SeletorIdioma() {
     return () => clearTimeout(t)
   }, [destaque])
 
-  useEffect(() => {
-    if (!aberto) return
-    const fora = (e: PointerEvent) => !raiz.current?.contains(e.target as Node) && setAberto(false)
-    addEventListener('pointerdown', fora)
-    return () => removeEventListener('pointerdown', fora)
-  }, [aberto])
-
   return (
-    <div
-      className="idioma"
-      ref={raiz}
-      onKeyDown={(e) => {
-        if (e.key === 'Escape' && aberto) {
-          setAberto(false)
-          botao.current?.focus()
-        }
-      }}
-    >
+    <div className="idioma" ref={raiz} onKeyDown={onKeyDown}>
       <button
         ref={botao}
         type="button"

@@ -24,6 +24,7 @@ test('toda frase tr() tem pt e en; catálogos (quando existirem) cobrem tudo e m
   for (const { codigo } of IDIOMAS.filter((i) => i.codigo !== 'pt' && i.codigo !== 'en')) {
     const cat = (CATALOGOS as Record<string, Record<string, string>>)[codigo]
     expect(todas.filter((k) => !(k in cat)), `${codigo}: faltam`).toEqual([])
+    expect(Object.keys(cat).filter((k) => !todas.includes(k)), `${codigo}: sobram`).toEqual([])
     for (const [k, v] of Object.entries(cat)) expect(marcadores(v), `${codigo}: ${k}`).toBe(marcadores(k))
   }
 })

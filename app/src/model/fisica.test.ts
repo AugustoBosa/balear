@@ -37,3 +37,12 @@ test('posição no tempo começa na saída, termina na queda e desacelera com o 
   expect(posicaoEm(pts, fim.t + 1)).toBe(fim)
   expect(posicaoEm(pts, fim.t / 2).x).toBeGreaterThan(fim.x / 2)
 })
+
+test('casos extremos da tabela: projétil muito leve não volta para trás; voo longo vai até a queda', () => {
+  const pena = trajetoria({ ...pedra, massaG: 0.1, velocidade: 50, diametroMm: 100, cd: 1 }, 45, 1.7)
+  expect(alcance(pena)).toBeGreaterThan(0)
+  expect(alcance(pena)).toBeLessThan(1)
+  const fuzil = { ...pedra, velocidade: 900 }
+  expect(alcance(trajetoria(fuzil, 45, 0, false)) / (900 ** 2 / G)).toBeCloseTo(1, 5)
+  expect(trajetoria({ ...pedra, massaG: 100000, velocidade: 5000, diametroMm: 0.5, cd: 0.01 }, 89, 0).at(-1)!.y).toBe(0)
+})

@@ -3,10 +3,10 @@ import type { IdMecanica } from '../model/mecanicas'
 
 // Textos das mecânicas. Técnicas atuais vêm da prática dos fundeiros, sem fonte acadêmica: está dito.
 // O que é reconstrução histórica, e não descrição documentada, leva `incerto`.
-export type Epoca = 'atual' | 'tradicional' | 'historica'
-export type Nivel = 1 | 2 | 3
+type Epoca = 'atual' | 'tradicional' | 'historica'
+type Nivel = 1 | 2 | 3
 
-export type TextoMecanica = {
+type TextoMecanica = {
   nome: string
   epoca: Epoca
   nivel: Nivel

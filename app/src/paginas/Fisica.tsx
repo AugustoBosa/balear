@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import { acesso } from '../acesso'
 import { num, tr } from '../i18n'
-import { calc } from '../model/calc'
+import type { Calculo } from '../model/calc'
 import { alcance, alturaMax, energia, energiaPorArea, momento, posicaoEm, tempoAte, trajetoria, velocidadeFunda, vooReto, type Ponto, type Projetil } from '../model/fisica'
 import { FISICA_PADRAO, carregarFisica, salvarFisica, type Estado, type EstadoFisica } from '../store'
 import { IconeRecomecar, IconeRemover } from '../ui/Icones'
@@ -26,7 +26,7 @@ function Numero({ valor, onChange, min, max, passo = 1, rotulo }: { valor: numbe
       defaultValue={valor}
       key={valor}
       onBlur={(e) => {
-        const v = +e.target.value
+        const v = e.target.valueAsNumber // campo vazio = NaN: volta ao valor anterior
         if (v >= min && v <= max) onChange(v)
         else e.target.value = String(valor)
       }}
@@ -42,8 +42,7 @@ const arco = (de: number, ate: number) => {
 }
 
 /** Funda girando em câmera lenta; v = 2πrf. */
-function SuaFunda({ e, onUsar }: { e: Estado; onUsar: (p: Projetil) => void }) {
-  const c = calc(e)
+function SuaFunda({ e, c, onUsar }: { e: Estado; c: Calculo; onUsar: (p: Projetil) => void }) {
   const [braco, setBraco] = useState(Math.round(e.altura * 0.36))
   const [funda, setFunda] = useState(c.ret)
   const [voltas, setVoltas] = useState(3.5)
@@ -55,7 +54,7 @@ function SuaFunda({ e, onUsar }: { e: Estado; onUsar: (p: Projetil) => void }) {
   return (
     <div className="sua-funda">
       <figure className="prancha">
-        <span className="prancha-num mono">{tr('Prancha 2', 'Plate 2')}</span>
+        <span className="prancha-num mono">{tr('Prancha {n}', 'Plate {n}', { n: 2 })}</span>
         <svg viewBox="0 0 320 344" role="img" aria-label={tr('Funda girando em câmera lenta', 'Sling spinning in slow motion')}>
           <circle cx={160} cy={160} r={130} fill="none" stroke="var(--fio)" strokeDasharray="3 5" />
           <g className="gira-funda" style={{ animationDuration: `${(lento / voltas).toFixed(2)}s` }}>
@@ -193,7 +192,7 @@ function Trajetorias({ f, set }: { f: EstadoFisica; set: (f: EstadoFisica) => vo
         </div>
       </div>
       <figure className="prancha" ref={ref}>
-        <span className="prancha-num mono">{tr('Prancha 3', 'Plate 3')}</span>
+        <span className="prancha-num mono">{tr('Prancha {n}', 'Plate {n}', { n: 3 })}</span>
         <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', marginTop: 28 }} role="img" aria-label={tr('Trajetórias dos projéteis escolhidos', 'Trajectories of the chosen projectiles')}>
           <path d={`M${X(0)} ${Y(0)}H${X(xmax)}`} stroke="var(--tinta)" strokeWidth={1} />
           {ticks.map((x) => (
@@ -249,7 +248,7 @@ function Corrida({ lista, comAr }: { lista: { p: Projetil; i: number }[]; comAr:
   const { ref, t: relogio, denovo } = useRelogio<HTMLElement>(Math.max(0, ...tempos.map((x) => x.t).filter(isFinite)) * lento)
   return (
     <figure className="prancha corrida" ref={ref}>
-      <span className="prancha-num mono">{tr('Prancha 4', 'Plate 4')}</span>
+      <span className="prancha-num mono">{tr('Prancha {n}', 'Plate {n}', { n: 4 })}</span>
       <p className="mono muted" style={{ margin: '0 0 12px' }}>{tr('{d} m em câmera lenta {n}×', '{d} m in slow motion {n}×', { d: D, n: lento })}</p>
       {tempos.map(({ p, i, t, pts }) => {
         const x = Math.min(1, posicaoEm(pts, relogio / lento).x / D)
@@ -274,7 +273,7 @@ function Corrida({ lista, comAr }: { lista: { p: Projetil; i: number }[]; comAr:
   )
 }
 
-export function Fisica({ e }: { e: Estado }) {
+export function Fisica({ e, c }: { e: Estado; c: Calculo }) {
   const [f, setF] = useState<EstadoFisica>(carregarFisica)
   const [metrica, setMetrica] = useState<Metrica>('energia')
   const [log, setLog] = useState(true)
@@ -307,7 +306,7 @@ export function Fisica({ e }: { e: Estado }) {
       <div className="conteudo">
         <section id="sua-funda">
           <h2>{tr('A velocidade da sua funda', 'The speed of your sling')}</h2>
-          <SuaFunda e={e} onUsar={usar} />
+          <SuaFunda e={e} c={c} onUsar={usar} />
         </section>
 
         <section id="comparar">

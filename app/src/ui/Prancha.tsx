@@ -6,7 +6,7 @@ import { BOLSA, PONTA, type Calculo } from '../model/calc'
  * a · vista geral em escala (cotas em bronze), b · bolsa ampliada, c · corte da corda, barra de escala.
  * Todo traço tem pathLength=1 para a animação de desenho (.desenha).
  */
-export function PranchaFunda({ c, almas, numero = 1 }: { c: Calculo; almas: number; numero?: number }) {
+export function PranchaFunda({ c, almas }: { c: Calculo; almas: number }) {
   const partes = [5, c.ret, BOLSA, c.rel, PONTA]
   const total = partes.reduce((a, b) => a + b)
   const x0 = 14
@@ -21,7 +21,7 @@ export function PranchaFunda({ c, almas, numero = 1 }: { c: Calculo; almas: numb
   const P = { pathLength: 1 }
   return (
     <figure className="prancha prancha-funda">
-      <span className="prancha-num mono">{tr('Prancha {n}', 'Plate {n}', { n: numero })}</span>
+      <span className="prancha-num mono">{tr('Prancha {n}', 'Plate {n}', { n: 1 })}</span>
       <div>
         <p className="mono muted">{tr('a · vista geral', 'a · general view')}</p>
         <svg className="desenha" viewBox="0 0 440 118" style={{ width: '100%', maxWidth: 820 }} role="img" aria-label={tr('Desenho técnico da sua funda: vista geral com medidas, bolsa e corte da corda', 'Technical drawing of your sling: general view with measurements, pouch and cord cross-section')}>
