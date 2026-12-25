@@ -5,7 +5,9 @@
 
 **Use online:** https://augustobosa.github.io/balear/
 
-Site gratuito e de código aberto sobre a **funda**, em português e inglês, com cinco páginas:
+**Situação:** finalizado em 25/12/2026. Melhorias podem vir no futuro.
+
+Site gratuito e de código aberto sobre a **funda**, em 6 idiomas (português, inglês, espanhol, francês, alemão e italiano), com cinco páginas:
 
 - **Início**: a funda como verbete 001 do acervo, com ficha editável (altura, corda, tamanho, trança) e o desenho técnico da *sua* funda em escala.
 - **História e povos**: verbetes com fonte do Neolítico até hoje (Egito, Assíria, Rodes, Baleares, Roma, Andes, Pacífico, Tibete), com filtro por região; leituras prováveis vêm marcadas.

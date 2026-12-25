@@ -5,7 +5,9 @@
 
 **Use it online:** https://augustobosa.github.io/balear/
 
-Free, open-source website about the **sling**, in Portuguese and English, with five pages:
+**Status:** finished on 2026-12-25. Improvements may come later.
+
+Free, open-source website about the **sling**, in 6 languages (Portuguese, English, Spanish, French, German and Italian), with five pages:
 
 - **Home**: the sling as catalogue entry 001, with an editable data sheet (height, cord, size, braid) and a technical drawing of *your* sling to scale.
 - **History and peoples**: sourced entries from the Neolithic to today (Egypt, Assyria, Rhodes, the Balearics, Rome, the Andes, the Pacific, Tibet), filterable by region; probable readings are marked as such.
