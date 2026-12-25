@@ -356,6 +356,7 @@ ul.tight li, ol.tight li { margin: 6px 0; }
 .palco .controls { align-items: center; }
 .linha-tempo { display: block; width: 100%; min-height: 32px; margin: 8px 0 0; border: 0; background: none; cursor: pointer; }
 .palco .seg button { padding: 8px 12px; }
+@media (pointer: coarse) { .linha-tempo { min-height: 44px; } }
 .quadros { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .quadros > li { border-top: 1px solid var(--tinta); padding-top: 10px; }
 .quadros .mono { color: var(--bronze); margin: 8px 0 4px; }
@@ -369,6 +370,7 @@ ul.tight li, ol.tight li { margin: 6px 0; }
 .quadros + h3 { margin-top: 36px; }
 .palco .vistas { margin-bottom: 10px; padding-right: 6rem; }
 @media (max-width: 600px) { .palco .vistas { padding: 26px 0 0; } .palco .vistas button { flex: 1; padding: 8px 4px; text-align: center; } }
+@media (max-width: 360px) { .palco .controls .btn { flex: 1; padding-inline: 8px; gap: 6px; font-size: 14px; white-space: nowrap; } }
 .vistas-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .vista { margin: 0; }
 .vista svg { display: block; width: 100%; max-height: 68vh; }

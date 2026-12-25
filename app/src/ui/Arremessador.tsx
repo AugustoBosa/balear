@@ -35,10 +35,10 @@ const CHAO: V3[] = [[-140, 0, -150], [280, 0, -150], [280, 0, 150], [-140, 0, 15
 const amostras = (de: number, ate: number, n: number) => Array.from({ length: n + 1 }, (_, i) => de + ((ate - de) * i) / n)
 const TRECHOS = 12 // o rastro é cortado em trechos para ir sumindo
 
-type Props = { m: Mecanica; t: number; camera: Camera; rastro?: number; orbita?: boolean; rotulo: string }
+type Props = { m: Mecanica; t: number; camera: Camera; rastro?: number; orbita?: boolean; /** largura ÷ altura do desenho */ proporcao?: number; rotulo: string }
 
 // memo: os quadros parados não redesenham enquanto a animação principal roda
-export const Arremessador = memo(function Arremessador({ m, t, camera, rastro = 0.14, orbita = true, rotulo }: Props) {
+export const Arremessador = memo(function Arremessador({ m, t, camera, rastro = 0.14, orbita = true, proporcao = 4 / 3, rotulo }: Props) {
   const [giro, setGiro] = useState(GIRO_3D)
   const [arrasto, setArrasto] = useState<{ x: number; y: number; g: Giro } | null>(null)
   const g = camera === '3d' ? giro : CAMERAS[camera]
@@ -73,10 +73,10 @@ export const Arremessador = memo(function Arremessador({ m, t, camera, rastro = 
     const ys = xy.map((p) => -p[1])
     caixa = [Math.min(...xs) - 20, Math.min(...ys) - 20, Math.max(...xs) + 20, Math.max(...ys) + 20]
   }
-  // proporção 4:3 para as vistas ficarem do mesmo tamanho lado a lado
+  // proporção fixa para as vistas ficarem do mesmo tamanho lado a lado
   let [x0, y0, x1, y1] = caixa
-  const w = Math.max(x1 - x0, ((y1 - y0) * 4) / 3)
-  const h = (w * 3) / 4
+  const w = Math.max(x1 - x0, (y1 - y0) * proporcao)
+  const h = w / proporcao
   x0 = (x0 + x1) / 2 - w / 2
   y0 = (y0 + y1) / 2 - h / 2
 
@@ -151,7 +151,11 @@ export const Arremessador = memo(function Arremessador({ m, t, camera, rastro = 
       if (a) setGiro({ yaw: a.g.yaw - (ev.clientX - a.x) * 0.5, pitch: Math.max(-10, Math.min(90, a.g.pitch + (ev.clientY - a.y) * 0.5)) })
     },
     onPointerUp: () => setArrasto(null),
-    onPointerCancel: () => setArrasto(null),
+    // o toque virou rolagem da página: desfaz o pouco que girou
+    onPointerCancel: () => {
+      if (arrasto) setGiro(arrasto.g)
+      setArrasto(null)
+    },
     tabIndex: 0,
     onKeyDown: (ev: React.KeyboardEvent) => {
       const d = { ArrowLeft: [8, 0], ArrowRight: [-8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[ev.key]

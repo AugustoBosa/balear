@@ -6,6 +6,7 @@ import { link } from '../rota'
 import { Arremessador, NOME_CAMERA, type Camera } from '../ui/Arremessador'
 import { IconePausar, IconeProximo, IconeTocar } from '../ui/Icones'
 
+const celular = () => matchMedia('(max-width: 600px)').matches
 const reduzido = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 const CICLO_S = 2.4 // um ciclo em velocidade real, segundos
 const LENTOS = [1, 3, 8]
@@ -37,11 +38,13 @@ export function Arremesso({ ancora }: { ancora?: string }) {
   const [id, setId] = useState<IdMecanica>(() => (MECANICAS.some((m) => m.id === ancora) ? (ancora as IdMecanica) : 'underhand'))
   const [tocando, setTocando] = useState(!reduzido)
   const [lento, setLento] = useState(3)
-  const [vista, setVista] = useState<Camera | 'todas'>(() => (matchMedia('(max-width: 600px)').matches ? mecanica(id).vista : 'todas'))
+  const [vista, setVista] = useState<Camera | 'todas'>(() => (celular() ? mecanica(id).vista : 'todas'))
   const [t, setT] = useFase(tocando, lento)
   const m = mecanica(id)
   const x = TEXTOS[id]
-  const fase = m.fases.reduce((f, ft, i) => (t >= ft - 0.04 ? i : f), 0)
+  // o giro começa logo depois da preparação, não só no quadro que o representa
+  const fase = m.fases.reduce((f, ft, i) => (t >= (i === 1 ? m.fases[0] + 0.08 : ft - 0.04) ? i : f), 0)
+  const proximo = m.fases.find((ft) => ft > t + 0.001) ?? m.fases[0]
 
   const escolher = (novo: IdMecanica) => {
     setId(novo)
@@ -87,7 +90,7 @@ export function Arremesso({ ancora }: { ancora?: string }) {
             <div className={vista === 'todas' ? 'vistas-grade' : undefined}>
               {(vista === 'todas' ? VISTAS : [vista]).map((v) => (
                 <figure key={v} className="vista">
-                  <Arremessador m={m} t={t} camera={v} rotulo={tr('{n}, vista: {v}', '{n}, view: {v}', { n: x.nome, v: NOME_CAMERA[v] })} />
+                  <Arremessador m={m} t={t} camera={v} proporcao={vista !== 'todas' && celular() ? 1 : undefined} rotulo={tr('{n}, vista: {v}', '{n}, view: {v}', { n: x.nome, v: NOME_CAMERA[v] })} />
                   <figcaption className="mono">{LEGENDA_CAMERA[v]}</figcaption>
                 </figure>
               ))}
@@ -112,7 +115,7 @@ export function Arremesso({ ancora }: { ancora?: string }) {
                 {tocando ? <IconePausar size={18} /> : <IconeTocar size={18} />}
                 {tocando ? tr('Pausar', 'Pause') : tr('Tocar', 'Play')}
               </button>
-              <button className="btn" type="button" onClick={() => (setTocando(false), setT(m.fases[(fase + 1) % 4]))}>
+              <button className="btn" type="button" onClick={() => (setTocando(false), setT(proximo))}>
                 <IconeProximo size={18} />
                 {tr('Próximo quadro', 'Next frame')}
               </button>
