@@ -12,10 +12,11 @@ export const IconeTema = (p: P) => (
     <path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" />
   </Base>
 )
+/** Mesmo desenho dos outros simuladores (Lucide "accessibility", licença ISC). */
 export const IconeAcesso = (p: P) => (
   <Base {...p}>
-    <circle cx="12" cy="4.5" r="1.75" />
-    <path d="M4.5 9c5 1.4 10 1.4 15 0M12 10v4.5M12 14.5 8.5 21M12 14.5l3.5 6.5" />
+    <circle cx="16" cy="4" r="1" fill="currentColor" />
+    <path d="m5 8 2.527-2.527a1 1 0 0 1 1.091-.215l4.802 2a.5.5 0 0 1 .215.753L11.14 11.5M18 19v-5.78a1 1 0 0 0-1.196-.98L13 13M13.76 17.5a5 5 0 0 0-6.88-6M4.24 14.5a5 5 0 0 0 6.88 6" />
   </Base>
 )
 export const IconeAbrir = (p: P) => (
