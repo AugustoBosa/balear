@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { acesso, ouvirAcesso } from '../acesso'
 import { tr } from '../i18n'
 import { EPOCAS, FASES, NIVEIS, TEXTOS, TREINO } from '../dados/mecanicas'
 import { MECANICAS, mecanica, type IdMecanica } from '../model/mecanicas'
@@ -7,7 +8,6 @@ import { Arremessador, NOME_CAMERA, type Camera } from '../ui/Arremessador'
 import { IconePausar, IconeProximo, IconeTocar } from '../ui/Icones'
 
 const celular = () => matchMedia('(max-width: 600px)').matches
-const reduzido = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 const CICLO_S = 2.4 // um ciclo em velocidade real, segundos
 const LENTOS = [1, 3, 8]
 const VISTAS: Camera[] = ['lado', 'frente', 'cima', '3d']
@@ -36,10 +36,12 @@ function useFase(tocando: boolean, lento: number) {
 
 export function Arremesso({ ancora }: { ancora?: string }) {
   const [id, setId] = useState<IdMecanica>(() => (MECANICAS.some((m) => m.id === ancora) ? (ancora as IdMecanica) : 'underhand'))
-  const [tocando, setTocando] = useState(!reduzido)
+  const [tocando, setTocando] = useState(!acesso.movimento)
   const [lento, setLento] = useState(3)
   const [vista, setVista] = useState<Camera | 'todas'>(() => (celular() ? mecanica(id).vista : 'todas'))
   const [t, setT] = useFase(tocando, lento)
+  // ligou "menos movimento" com a animação rodando: pausa
+  useEffect(() => ouvirAcesso(() => acesso.movimento && setTocando(false)), [])
   const m = mecanica(id)
   const x = TEXTOS[id]
   // o giro começa logo depois da preparação, não só no quadro que o representa

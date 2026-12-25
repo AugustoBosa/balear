@@ -12,6 +12,12 @@ export const IconeTema = (p: P) => (
     <path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" />
   </Base>
 )
+export const IconeAcesso = (p: P) => (
+  <Base {...p}>
+    <circle cx="12" cy="4.5" r="1.75" />
+    <path d="M4.5 9c5 1.4 10 1.4 15 0M12 10v4.5M12 14.5 8.5 21M12 14.5l3.5 6.5" />
+  </Base>
+)
 export const IconeAbrir = (p: P) => (
   <Base {...p}>
     <path d="m6 9 6 6 6-6" />

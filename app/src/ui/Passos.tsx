@@ -1,3 +1,4 @@
+import { CORES } from '../braid/engine'
 import type { ReactNode } from 'react'
 import { num, tr } from '../i18n'
 import { ALMA_CM, type Calculo } from '../model/calc'
@@ -98,7 +99,7 @@ export function passos(e: Estado, c: Calculo): Etapa[] {
           <T x={316} y={24} a="start" s={16}>{tr('prego ou maçaneta', 'nail or door handle')}</T>
           <ellipse cx={300} cy={40} rx={9} ry={20} fill="none" stroke="var(--rami)" strokeWidth={6} />
           <Reta x1={62} x2={190} y={300} w={18} v />
-          {([[222, '#E4572E'], [246, '#2F80ED'], [354, '#F2C230'], [378, '#8D6E4A']] as const).map(([x, cor]) => (
+          {([[222, CORES[0]], [246, CORES[1]], [354, CORES[2]], [378, CORES[3]]] as const).map(([x, cor]) => (
             <path key={x} d={`M300 192L${x} 252`} stroke={cor} strokeWidth={5} strokeLinecap="round" />
           ))}
           <ellipse cx={234} cy={262} rx={34} ry={16} fill="var(--line)" />
@@ -147,7 +148,7 @@ export function passos(e: Estado, c: Calculo): Etapa[] {
           <div className="two">
             <Painel vb="0 0 240 160" rotulo={tr('Colocar a alma', 'Insert the core')} legenda={<><b>{tr('C · Colocar.', 'C · Insert.')}</b> {tr('A alma fica no meio, entre as duas mãos. 1 cm dela encosta na trança já feita.', 'The core sits in the middle, between both hands. 1 cm of it rests against the finished braid.')}</>}>
               <Reta x1={24} x2={70} y={120} w={24} v />
-              {([[70, '#E4572E'], [92, '#2F80ED'], [148, '#2BB673'], [170, '#8D6E4A']] as const).map(([x, cor]) => (
+              {([[70, CORES[0]], [92, CORES[1]], [148, CORES[4]], [170, CORES[3]]] as const).map(([x, cor]) => (
                 <path key={x} d={`M120 70L${x} 140`} stroke={cor} strokeWidth={5} strokeLinecap="round" />
               ))}
               <Alma d="M120 52V150" cheia />

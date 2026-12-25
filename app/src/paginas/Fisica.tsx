@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react'
+import { acesso } from '../acesso'
 import { num, tr } from '../i18n'
 import { calc } from '../model/calc'
 import { alcance, alturaMax, energia, energiaPorArea, momento, posicaoEm, tempoAte, trajetoria, velocidadeFunda, vooReto, type Ponto, type Projetil } from '../model/fisica'
@@ -8,6 +9,9 @@ import { useRelogio } from '../ui/useRelogio'
 
 type Metrica = 'energia' | 'momento' | 'area'
 const cor = (i: number) => `var(--s${(i % 8) + 1})`
+/** modo daltônico: cada curva ganha também um tracejado próprio */
+const TRACOS = [undefined, '9 5', '2 5', '14 4 2 4']
+const traco = (i: number) => (acesso.cores ? TRACOS[i % 4] : undefined)
 const NOME_GRUPO = { funda: tr('funda', 'sling'), arco: tr('arco e besta', 'bow and crossbow'), arma: tr('arma de fogo', 'firearm'), referencia: tr('referência', 'reference') }
 
 function Numero({ valor, onChange, min, max, passo = 1, rotulo }: { valor: number; onChange: (v: number) => void; min: number; max: number; passo?: number; rotulo: string }) {
@@ -205,7 +209,7 @@ function Trajetorias({ f, set }: { f: EstadoFisica; set: (f: EstadoFisica) => vo
             return (
               <g key={p.id}>
                 <path d={d(pts)} fill="none" stroke={cor(i)} strokeWidth={1.5} opacity={0.3} />
-                <path d={d([...pts.filter((a) => a.t < q.t), q])} fill="none" stroke={cor(i)} strokeWidth={2.5} strokeLinecap="round" />
+                <path d={d([...pts.filter((a) => a.t < q.t), q])} fill="none" stroke={cor(i)} strokeWidth={2.5} strokeDasharray={traco(i)} strokeLinecap={acesso.cores ? 'butt' : 'round'} />
                 {desde > 0 && desde < 0.6 && <ellipse cx={X(fim.x)} cy={Y(0)} rx={6 + desde * 40} ry={2 + desde * 10} fill="none" stroke={cor(i)} strokeWidth={2} opacity={1 - desde / 0.6} />}
                 <circle cx={X(q.x)} cy={Y(q.y)} r={6} fill={cor(i)} stroke="var(--placa)" strokeWidth={2} />
                 <title>{`${p.nome}: ${num(alcance(pts))} m, ${num(fim.t, 1)} s`}</title>
@@ -223,7 +227,13 @@ function Trajetorias({ f, set }: { f: EstadoFisica; set: (f: EstadoFisica) => vo
       <ul className="legenda-series">
         {curvas.map(({ p, i, pts }) => (
           <li key={p.id}>
-            <i style={{ background: cor(i) }} />
+            {acesso.cores ? (
+              <svg width={34} height={12} aria-hidden="true">
+                <path d="M0 6H34" stroke={cor(i)} strokeWidth={3} strokeDasharray={traco(i)} />
+              </svg>
+            ) : (
+              <i style={{ background: cor(i) }} />
+            )}
             {p.nome} <span className="m">{num(alcance(pts))} m</span>
           </li>
         ))}

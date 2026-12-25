@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { acesso, ouvirAcesso } from './acesso'
 import { idioma, tr } from './i18n'
 import { calc } from './model/calc'
 import { Arremesso } from './paginas/Arremesso'
@@ -13,6 +14,7 @@ import { NOMES, Nav } from './ui/Nav'
 
 export default function App() {
   const { rota, ancora } = useRota()
+  useSyncExternalStore(ouvirAcesso, () => acesso) // trocar uma opção redesenha a tela
   const [e, setE] = useState<Estado>(carregarEstado)
   const [feitos, setFeitos] = useState<string[]>(carregarChecklist)
   const [tema, setTema] = useState(carregarTema)
@@ -28,6 +30,13 @@ export default function App() {
     document.title = rota ? `${NOMES[rota]} · Balear` : tr('Balear — a funda: história, física e como fazer', 'Balear — the sling: history, physics and how to make one')
   }, [rota])
 
+  // troca de página: o leitor de tela e o teclado seguem para o conteúdo novo
+  const rotaAntes = useRef(rota)
+  useEffect(() => {
+    if (rotaAntes.current !== rota) document.getElementById('conteudo')!.focus({ preventScroll: true })
+    rotaAntes.current = rota
+  }, [rota])
+
   const alternarTema = () => {
     const escuroAgora = tema ? tema === 'escuro' : matchMedia('(prefers-color-scheme: dark)').matches
     const novo = escuroAgora ? 'claro' : 'escuro'
@@ -38,7 +47,7 @@ export default function App() {
   return (
     <>
       <Nav rota={rota} alternarTema={alternarTema} />
-      <main>
+      <main id="conteudo" tabIndex={-1}>
         {rota === '' && <Inicio e={e} set={setE} feitos={itens.filter((i) => feitos.includes(i.id)).length} totalItens={itens.length} />}
         {rota === 'guia' && <Guia e={e} set={setE} c={c} feitos={feitos} setFeitos={setFeitos} ancora={ancora} />}
         {rota === 'historia' && <Historia />}

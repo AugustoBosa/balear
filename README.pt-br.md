@@ -17,6 +17,8 @@ Site gratuito e de código aberto sobre a **funda**, em português e inglês, co
 - passos ilustrados: laço do dedo, alma para engrossar a corda, bolsa fendida, afinamento e ponta de chicote;
 - checklist que fica salva no navegador.
 
+**Acessibilidade:** um menu ao lado do idioma liga o modo daltônico (cores conferidas para protanopia, deuteranopia e tritanopia), mais contraste e menos movimento; os dois últimos seguem o sistema até você escolher. O site todo funciona pelo teclado.
+
 **Cordas:** rami (Tex 990), nylon torcido, linho/cânhamo, barbante de algodão nº 6 e nº 8, juta, lã, paracord 550 ou corda personalizada (diâmetro e metros do rolo). Os diâmetros são médias de mercado: meça a sua.
 
 **Tamanhos:** curta, média e longa. Diodoro Sículo conta que os fundeiros baleares levavam três fundas para distâncias diferentes; a fonte não dá medidas, então os fatores (braço × 0,75 / 1,0 / 1,3) são estimativas e ficam em `app/src/model/tamanhos.ts` para calibrar.

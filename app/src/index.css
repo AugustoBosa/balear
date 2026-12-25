@@ -212,6 +212,22 @@ ul.tight li, ol.tight li { margin: 6px 0; }
 .anim .r7 { animation: r7 12s infinite; } @keyframes r7 { 0%, 62.5% { opacity: 0; } 65.5%, 92% { opacity: 1; } 100% { opacity: 0; } }
 .anim .r8 { animation: r8 12s infinite; } @keyframes r8 { 0%, 70.8% { opacity: 0; } 73.8%, 92% { opacity: 1; } 100% { opacity: 0; } }
 
+/* acessibilidade */
+main:focus { outline: none; }
+.pular { position: absolute; left: var(--pad); top: 8px; z-index: 40; background: var(--fundo); }
+.pular:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; }
+.acesso { position: relative; }
+.acesso-lista { position: absolute; right: 0; top: calc(100% + 6px); width: min(20rem, calc(100vw - 32px)); padding: 4px; background: var(--fundo); border: 1px solid var(--fio); border-radius: 3px; z-index: 30; }
+.acesso-lista button { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; text-align: left; font: 500 15px/1.35 var(--sans); color: var(--tinta); background: none; border: 0; border-radius: 2px; padding: 10px; cursor: pointer; }
+.acesso-lista button:hover { background: var(--placa); }
+.acesso-lista small { display: block; font-size: 13px; font-weight: 400; color: var(--tinta-2); }
+.trilho { flex: none; width: 40px; height: 22px; padding: 3px; border: 1px solid var(--tinta-2); border-radius: 11px; }
+.trilho::before { content: ''; display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--tinta-2); transition: transform 0.2s var(--ease); }
+[aria-checked='true'] > .trilho { background: var(--bronze); border-color: var(--bronze); }
+[aria-checked='true'] > .trilho::before { background: var(--fundo); transform: translateX(18px); }
+@media (max-width: 600px) { .acesso { position: static; } .acesso-lista { right: 16px; top: 60px; } }
+@media (max-width: 360px) { .nav-linha { gap: 6px; } .marca { letter-spacing: 0.1em; } }
+
 /* idioma */
 .idioma { position: relative; }
 .idioma img { display: block; width: 20px; height: 14px; object-fit: cover; border-radius: 1px; flex: none; }
@@ -259,11 +275,9 @@ ul.tight li, ol.tight li { margin: 6px 0; }
 .barra-trilho i { display: block; height: 100%; background: var(--tinta); }
 .barra.g-funda .barra-trilho i { background: var(--bronze); }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  .draw, .nova path, .desenha path, .desenha ellipse, .desenha circle { stroke-dashoffset: 0; }
-  .pop { opacity: 1; }
-}
+:root[data-movimento] :is(*, *::before, *::after), :root[data-movimento] { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+:root[data-movimento] :is(.draw, .nova path, .desenha path, .desenha ellipse, .desenha circle) { stroke-dashoffset: 0; }
+:root[data-movimento] .pop { opacity: 1; }
 @media print {
   .nav, .controls, .stage, .seg, footer.rodape, .noprint { display: none !important; }
   body { background: #fff; color: #000; }
@@ -337,6 +351,7 @@ ul.tight li, ol.tight li { margin: 6px 0; }
 .tabela-fisica td { vertical-align: middle; padding: 6px; }
 .legenda-series { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; }
 .legenda-series i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.legenda-series svg { display: inline-block; margin-right: 6px; vertical-align: 1px; }
 .raia { display: grid; grid-template-columns: minmax(8rem, 13rem) 1fr 6rem; gap: 12px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--fio); font-size: 15px; }
 .raia .m { text-align: right; }
 .raia-pista { position: relative; height: 14px; }
@@ -417,3 +432,19 @@ ul.tight li, ol.tight li { margin: 6px 0; }
 @media print { .wiz-nav, .wiz-botoes, .concluido { display: none !important; } .wizard { display: block; } }
 /* abaixo de 16px o iOS dá zoom ao focar o campo */
 @media (max-width: 600px) { input, select { font-size: 16px; } }
+
+/* ---------- opções de acessibilidade (no fim: vencem os temas) ---------- */
+/* cores escolhidas simulando protanopia, deuteranopia e tritanopia; os fios mantêm os nomes que os textos usam */
+:root[data-cores] {
+  --fio0: #b01d07; --fio1: #2e6299; --fio2: #f6c500; --fio3: #523829; --fio4: #00cc7f; --fio5: #ca88f2; --fio6: #e77e2e; --fio7: #a3cbcc;
+  --s1: #004df2; --s2: #1a1511; --s3: #49978a; --s4: #4e2d00; --s5: #7b0f57; --s6: #526b46; --s7: #7330b1; --s8: #f20e05;
+}
+@media (prefers-color-scheme: dark) { :root[data-cores]:not([data-theme='light']) { --fio0: #c50002; --fio1: #004fff; --fio2: #ffe600; --fio3: #ad7656; --fio4: #66cca5; --fio5: #b106b4; --fio6: #ef7a00; --fio7: #ccf3ff; --s1: #8aa310; --s2: #9619ff; --s3: #f36dff; --s4: #3e9d9b; --s5: #f0f72d; --s6: #89633c; --s7: #cafbff; --s8: #3dff93; } }
+:root[data-cores][data-theme='dark'] { --fio0: #c50002; --fio1: #004fff; --fio2: #ffe600; --fio3: #ad7656; --fio4: #66cca5; --fio5: #b106b4; --fio6: #ef7a00; --fio7: #ccf3ff; --s1: #8aa310; --s2: #9619ff; --s3: #f36dff; --s4: #3e9d9b; --s5: #f0f72d; --s6: #89633c; --s7: #cafbff; --s8: #3dff93; }
+
+:root[data-contraste] { --tinta: #000000; --tinta-2: #2e2e2b; --fio: #75736c; --bronze: #2a4a2e; --alerta: #7d1409; --rami-d: #55431f; --chao: #d9d7d0; }
+@media (prefers-color-scheme: dark) { :root[data-contraste]:not([data-theme='light']) { --fundo: #000000; --placa: #0e0e0d; --tinta: #ffffff; --tinta-2: #dedbd3; --fio: #8f8c84; --bronze: #c8ecca; --alerta: #ffb5a8; --rami-d: #d9be85; --chao: #34332f; } }
+:root[data-contraste][data-theme='dark'] { --fundo: #000000; --placa: #0e0e0d; --tinta: #ffffff; --tinta-2: #dedbd3; --fio: #8f8c84; --bronze: #c8ecca; --alerta: #ffb5a8; --rami-d: #d9be85; --chao: #34332f; }
+:root[data-contraste] :focus-visible { outline-width: 3px; }
+/* alto contraste do Windows: mantém as cores que carregam informação */
+@media (forced-colors: active) { .trilho, .dot, .legenda-series i, .raia-pista, .gbarra-trilho i, input[type='range'] { forced-color-adjust: none; } }

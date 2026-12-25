@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
+import { acesso, ouvirAcesso } from '../acesso'
 import { tr } from '../i18n'
 import { ALTURA_LINHA, CORES, TOPO, explicar, gerar, intro, nomeCor, regra, titulo, type Linha, type TipoTranca } from '../braid/engine'
 import { T } from './fig'
 import { IconePausar, IconeProximo, IconeRecomecar, IconeTocar } from './Icones'
 
 const MAX_LINHAS = 9
-const reduzido = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** Uma linha da trança em 3 camadas: por trás, passivos, por cima. `entre` vai entre trás e passivos (a alma). */
 function Camadas({ l, entre }: { l: Linha; entre?: React.ReactNode }) {
@@ -36,7 +36,10 @@ function Camadas({ l, entre }: { l: Linha; entre?: React.ReactNode }) {
 export function Trancas({ inicial = '4' }: { inicial?: TipoTranca }) {
   const [tipo, setTipo] = useState<TipoTranca>(inicial)
   const [qtd, setQtd] = useState(4)
-  const [tocando, setTocando] = useState(!reduzido)
+  const [tocando, setTocando] = useState(!acesso.movimento)
+
+  // ligou "menos movimento" com a animação rodando: pausa
+  useEffect(() => ouvirAcesso(() => acesso.movimento && setTocando(false)), [])
 
   useEffect(() => {
     if (!tocando) return
@@ -64,7 +67,7 @@ export function Trancas({ inicial = '4' }: { inicial?: TipoTranca }) {
           <svg viewBox="0 0 220 470" aria-label={tr('Animação da trança', 'Braid animation')}>
             <g className="mov" style={{ transform: `translateY(${-desloc}px)` }}>
               {linhas.map((l, i) => (
-                <g key={`${tipo}-${i}`} className={i === linhas.length - 1 && !reduzido ? 'nova' : undefined}>
+                <g key={`${tipo}-${i}`} className={i === linhas.length - 1 && !acesso.movimento ? 'nova' : undefined}>
                   <Camadas l={l} />
                 </g>
               ))}
@@ -106,7 +109,7 @@ export function Trancas({ inicial = '4' }: { inicial?: TipoTranca }) {
 /** Redonda de 4 com a alma entrando no 3º cruzamento; repete sozinha só com CSS. */
 export function TrancaComAlma() {
   // fio amarelo vira verde para não confundir com a alma amarela
-  const linhas = gerar('4', MAX_LINHAS, (id) => (id === 2 ? '#2BB673' : CORES[id]))
+  const linhas = gerar('4', MAX_LINHAS, (id) => (id === 2 ? CORES[4] : CORES[id]))
   const rot = (i: number, y0: number) =>
     i === 2 ? (
       <>

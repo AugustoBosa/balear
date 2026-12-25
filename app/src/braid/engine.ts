@@ -28,7 +28,8 @@ export function aplicar(ordem: number[], p: Passo): number[] {
   return nova
 }
 
-export const CORES = ['#E4572E', '#2F80ED', '#F2C230', '#8D6E4A', '#2BB673', '#C04FD8', '#FF9F1C', '#7FD6E6']
+// o modo daltônico troca as cores em index.css, mantendo os nomes
+export const CORES = ['#E4572E', '#2F80ED', '#F2C230', '#8D6E4A', '#2BB673', '#C04FD8', '#FF9F1C', '#7FD6E6'].map((c, i) => `var(--fio${i}, ${c})`)
 export const nomeCor = (i: number) =>
   [
     tr('vermelho', 'red'),

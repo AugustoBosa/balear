@@ -168,7 +168,7 @@ export const Arremessador = memo(function Arremessador({ m, t, camera, rastro = 
 
   return (
     <svg viewBox={`${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`} role="img" aria-label={rotulo} className={camera === '3d' ? 'giravel' : undefined} {...(arrastar || {})}>
-      <path d={linha(CHAO) + 'Z'} fill="var(--fio)" opacity={0.35} stroke="var(--fio)" vectorEffect="non-scaling-stroke" />
+      <path d={linha(CHAO) + 'Z'} fill="var(--chao, var(--fio))" opacity={0.35} stroke="var(--fio)" vectorEffect="non-scaling-stroke" />
       <path d={linha([[60, 0, 0], [180, 0, 0]])} stroke="var(--tinta-2)" strokeWidth={1.5} strokeDasharray="6 5" {...fino} />
       {orbita && <path d={linha(caminho)} stroke="var(--fio)" strokeWidth={1.2} {...fino} />}
       {caudaPts.length > 1 && <path d={linha(caudaPts)} stroke="var(--tinta)" strokeWidth={2} opacity={0.35} {...fino} />}

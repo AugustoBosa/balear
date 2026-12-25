@@ -17,6 +17,8 @@ Free, open-source website about the **sling**, in Portuguese and English, with f
 - illustrated steps: finger loop, adding a core to thicken the cord, split pouch, taper and the cracker tip;
 - a checklist that is saved in the browser.
 
+**Accessibility:** a menu next to the language turns on color blind mode (colors checked for protanopia, deuteranopia and tritanopia), more contrast and less motion; the last two follow your system until you choose. The whole site works with the keyboard.
+
 **Cords:** ramie (Tex 990), twisted nylon, linen/hemp, cotton twine no. 6 and no. 8, jute, wool, paracord 550, or a custom cord (diameter and roll length). Diameters are market averages: measure yours.
 
 **Sizes:** short, medium and long. Diodorus Siculus says Balearic slingers carried three slings for different ranges; the source gives no measurements, so the factors (arm × 0.75 / 1.0 / 1.3) are estimates and live in `app/src/model/tamanhos.ts` for calibration.
