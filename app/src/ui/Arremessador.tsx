@@ -92,17 +92,47 @@ export const Arremessador = memo(function Arremessador({ m, t, camera, rastro = 
   const traco = { stroke: 'var(--tinta)', strokeWidth: 3, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, vectorEffect: 'non-scaling-stroke' as const }
   const fio = { fill: 'none', stroke: 'var(--rami-d)', strokeWidth: 2, strokeLinecap: 'round' as const, vectorEffect: 'non-scaling-stroke' as const }
 
+  const fino = { fill: 'none', vectorEffect: 'non-scaling-stroke' as const }
+
+  // corda em pedaços, cada um na sua profundidade; o contorno na cor do fundo mostra o que passa na frente do quê
+  const cordao = (nome: string, pts: V3[], partes: number, largura: number) =>
+    pts.slice(1).flatMap((b, i) =>
+      Array.from({ length: partes }, (_, j) => {
+        const em = (u: number) => pts[i].map((v, k) => v + (b[k] - v) * u) as V3
+        const d = linha([em(j / partes), em((j + 1) / partes)])
+        return {
+          z: pr(em((j + 0.5) / partes))[2],
+          el: (
+            <g key={`${nome}${i}-${j}`}>
+              {nome === 'funda' && <path d={d} {...fio} stroke="var(--placa)" strokeWidth={largura + 5} strokeLinecap="butt" />}
+              <path d={d} {...fio} strokeWidth={largura} />
+            </g>
+          ),
+        }
+      }),
+    )
+  const rastros =
+    rastro > 0
+      ? Array.from({ length: TRECHOS }, (_, i) => {
+          const de = t - rastro + (rastro * i) / TRECHOS
+          const pts = amostras(de, de + rastro / TRECHOS, 4).map((u) => pose(m, u).bolsa)
+          return { z: pr(pts[2])[2], el: <path key={'r' + i} d={linha(pts)} stroke="var(--bronze)" strokeWidth={1 + (2.5 * i) / TRECHOS} opacity={(i + 1) / TRECHOS} {...fino} /> }
+        })
+      : []
+
   // pintor: o mais longe primeiro
   const pecas: { z: number; el: ReactNode }[] = [
     ...ossos(p).map(([a, b, longe], i) => ({ z: (pr(a)[2] + pr(b)[2]) / 2, el: <path key={'c' + i} d={linha([a, b])} {...traco} opacity={longe ? 0.5 : 1} /> })),
     { z: pr(c.cabeca)[2], el: <circle key="cab" cx={pr(c.cabeca)[0]} cy={-pr(c.cabeca)[1]} r={11} fill="var(--placa)" {...traco} /> },
     { z: pr(c.nariz)[2] + 1, el: <path key="nar" d={linha([c.cabeca, c.nariz])} {...traco} strokeWidth={2} /> },
+    ...cordao('funda', [p.mao, p.bolsa], 6, 2),
+    ...cordao('solta', solta, 1, 1.5),
+    ...rastros,
     {
-      z: (pr(p.mao)[2] + pr(p.bolsa)[2]) / 2,
+      // logo acima da ponta da corda, para o contorno dela não cortar a bolsa
+      z: Math.max(pr(p.bolsa)[2], pr(p.bolsa)[2] + (pr(p.mao)[2] - pr(p.bolsa)[2]) / 6),
       el: (
-        <g key="funda">
-          <path d={linha([p.mao, p.bolsa])} {...fio} />
-          {solta.length > 0 && <path d={linha(solta)} {...fio} strokeWidth={1.5} />}
+        <g key="bolsa">
           <circle cx={pr(p.bolsa)[0]} cy={-pr(p.bolsa)[1]} r={largou ? 4 : 7} {...fio} />
           {!largou && <circle cx={pr(p.bolsa)[0]} cy={-pr(p.bolsa)[1]} r={5} fill="var(--tinta)" />}
         </g>
@@ -111,7 +141,6 @@ export const Arremessador = memo(function Arremessador({ m, t, camera, rastro = 
     ...(voo ? [{ z: pr(voo)[2], el: <circle key="pedra" cx={pr(voo)[0]} cy={-pr(voo)[1]} r={5} fill="var(--tinta)" /> }] : []),
   ].sort((a, b) => a.z - b.z)
 
-  const fino = { fill: 'none', vectorEffect: 'non-scaling-stroke' as const }
   const arrastar = camera === '3d' && {
     onPointerDown: (ev: React.PointerEvent<SVGSVGElement>) => {
       ev.currentTarget.setPointerCapture(ev.pointerId)
@@ -138,11 +167,6 @@ export const Arremessador = memo(function Arremessador({ m, t, camera, rastro = 
       <path d={linha(CHAO) + 'Z'} fill="var(--fio)" opacity={0.35} stroke="var(--fio)" vectorEffect="non-scaling-stroke" />
       <path d={linha([[60, 0, 0], [180, 0, 0]])} stroke="var(--tinta-2)" strokeWidth={1.5} strokeDasharray="6 5" {...fino} />
       {orbita && <path d={linha(caminho)} stroke="var(--fio)" strokeWidth={1.2} {...fino} />}
-      {rastro > 0 &&
-        Array.from({ length: TRECHOS }, (_, i) => {
-          const de = t - rastro + (rastro * i) / TRECHOS
-          return <path key={i} d={linha(amostras(de, de + rastro / TRECHOS, 4).map((u) => pose(m, u).bolsa))} stroke="var(--bronze)" strokeWidth={1 + (2.5 * i) / TRECHOS} opacity={(i + 1) / TRECHOS} {...fino} />
-        })}
       {caudaPts.length > 1 && <path d={linha(caudaPts)} stroke="var(--tinta)" strokeWidth={2} opacity={0.35} {...fino} />}
       {largou && desde < 0.1 && <circle cx={pr(rel)[0]} cy={-pr(rel)[1]} r={5 + desde * 260} stroke="var(--bronze)" strokeWidth={2} opacity={1 - desde * 10} {...fino} />}
       {pecas.map((x) => x.el)}

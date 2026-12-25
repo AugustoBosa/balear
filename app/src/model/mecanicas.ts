@@ -28,6 +28,8 @@ export type Mecanica = {
   oito?: boolean
   /** plano horizontal: altura da mão, cm */
   altura?: number
+  /** plano horizontal: graus que o círculo inclina, mais baixo por fora e mais alto do lado do corpo */
+  inclina?: number
 }
 
 // ombro direito; no plano: vista de lado (x, y) e vista de cima (x, −z)
@@ -70,51 +72,54 @@ export const MECANICAS: Mecanica[] = [
       [1, -80, -810],
     ],
   },
-  { id: 'oito', vista: 'lado', braco: 50, funda: 65, giro: 8, soltura: 0.62, fases: [0.06, 0.4, 0.62, 0.8], // 4 voltas (não 3) para a bolsa voltar ao lado de cá e o ciclo fechar
-    chaves: [...RASTEIRO.slice(0, 5).map(([t, b, f]): Chave => [t, b + 25, f]), [0.76, -5, 960], [0.9, -45, 1260], [1, -55, 1345]],
+  { id: 'oito', vista: 'lado', braco: 48, funda: 65, giro: 8, soltura: 0.62, fases: [0.06, 0.4, 0.62, 0.8], // 4 voltas (não 3) para a bolsa voltar ao lado de cá e o ciclo fechar
+    chaves: [...RASTEIRO.slice(0, 5).map(([t, b, f]): Chave => [t, b + 37, f]), [0.76, 7, 960], [0.9, -33, 1260], [1, -43, 1345]],
     oito: true },
   {
     id: 'lateral',
     vista: 'cima',
-    altura: 125,
-    braco: 52,
+    altura: 144,
+    // a corda alcança o tronco: só inclinado o círculo passa por cima do ombro sem atravessar o corpo
+    inclina: 30,
+    braco: 54,
     funda: 65,
     giro: 6,
     soltura: 0.62,
     fases: [0.06, 0.4, 0.62, 0.8],
     // anti-horário visto de cima: a bolsa passa pela direita indo para a frente (−90°)
+    // depois da soltura a funda passa à frente e volta por fora, sem dar outra volta em torno do corpo
     chaves: [
       [0, -80, -180, 0.3],
       [0.12, -80, -180, 0.3],
-      [0.25, -65, -20, 0.9],
-      [0.4, -60, 220, 1],
-      [0.52, -60, 430, 1],
-      [0.62, -50, 630, 1],
-      [0.74, -20, 820, 1],
-      [0.88, -60, 900, 0.4],
-      [1, -80, 900, 0.3],
+      [0.22, -90, -20, 1],
+      [0.4, -90, 220, 1],
+      [0.52, -90, 430, 1],
+      [0.62, -80, 630, 1],
+      [0.74, -40, 735, 1],
+      [0.9, -60, 560, 0.4],
+      [1, -80, 540, 0.3],
     ],
   },
   {
     id: 'helicoptero',
     vista: 'cima',
-    altura: 205,
-    braco: 18,
+    altura: 203,
+    braco: 16,
     funda: 70,
     giro: 8,
     soltura: 0.7,
     fases: [0.05, 0.45, 0.7, 0.82],
     chaves: [
-      [0, 60, -180, 0.3],
-      [0.1, 60, -180, 0.3],
+      [0, 60, -180, 0.4],
+      [0.1, 60, -180, 0.4],
       [0.22, 60, 0, 1],
       [0.36, 60, 270, 1],
       [0.48, 60, 540, 1],
       [0.6, 60, 780, 1],
       [0.7, 60, 990, 1],
       [0.8, 60, 1170, 1],
-      [0.9, 60, 1260, 0.4],
-      [1, 60, 1260, 0.3],
+      [0.9, 60, 1260, 0.5],
+      [1, 60, 1260, 0.4],
     ],
   },
   {
@@ -209,18 +214,27 @@ export function pose(m: Mecanica, tBruto: number): Pose {
     const h = (m.altura ?? 145) + dy
     // alcance < 1: a funda gira inclinada, a bolsa pende abaixo da mão
     const queda = m.funda * Math.sqrt(Math.max(0, 1 - alcance * alcance))
+    const inc = rad(m.inclina ?? 0)
+    const lado = b[1] - mao[1] // > 0: para o lado do corpo
     mao3 = [mao[0] + dx, h, -mao[1]]
-    bolsa3 = [b[0] + dx, h - queda, -b[1]]
+    const corda = [b[0] - mao[0], lado * Math.sin(inc) - queda, -lado * Math.cos(inc)]
+    const k = m.funda / Math.hypot(...corda)
+    bolsa3 = mao3.map((v, i) => v + corda[i] * k) as V3
   } else {
-    // figura 8: a cada volta a bolsa passa para o outro lado do corpo
-    const lado = m.oito ? Math.cos(rad((funda + 95) / 2)) : 1
-    mao3 = [mao[0] + dx, mao[1] + dy, m.oito ? 6 + 8 * lado : 22]
-    bolsa3 = [b[0] + dx, b[1] + dy, m.oito ? 32 * lado : 24]
+    // figura 8: a cada volta mão e bolsa passam para o outro lado do corpo, cruzando depressa à frente dele
+    const lado = m.oito ? Math.tanh(2.2 * Math.cos(rad((funda + 120) / 2))) : 1
+    const zm = m.oito ? 14 + 18 * lado : 28
+    const zb = m.oito ? 60 * lado : 34
+    // a corda não estica: o que ela anda de lado, perde no plano do giro
+    const k = Math.sqrt(m.funda ** 2 - (zb - zm) ** 2) / m.funda
+    mao3 = [mao[0] + dx, mao[1] + dy, zm]
+    bolsa3 = [mao3[0] + (b[0] - mao[0]) * k, mao3[1] + (b[1] - mao[1]) * k, zb]
   }
 
   const ombroE: V3 = [px - 20 * Math.sin(yaw), py, -20 * Math.cos(yaw)]
   // braço livre: aponta o alvo enquanto carrega e recolhe quando o outro lança
-  const maoE: V3 = [ombroE[0] + 34 - 22 * p, py - 28 - 16 * p, ombroE[2] - 6]
+  // (na figura 8 ele fica para trás, junto ao quadril, fora do caminho da funda)
+  const maoE: V3 = m.oito ? [px - 10, py - 46, -20] : [ombroE[0] + 34 - 22 * p, py - 28 - 16 * p, ombroE[2] - 6]
   const quadrilE: V3 = [qx - 10 * Math.sin(bacia), qy, -10 * Math.cos(bacia)]
   const quadrilD: V3 = [qx + 10 * Math.sin(bacia), qy, 10 * Math.cos(bacia)]
   const peE: V3 = [18 + 16 * passada, 5 + 20 * passada * (1 - passada), -13]
@@ -231,9 +245,9 @@ export function pose(m: Mecanica, tBruto: number): Pose {
     pescoco: [px, py + 2, 0],
     quadril: [qx, qy, 0],
     ombroE,
-    cotoveloE: dobra(ombroE, maoE, 28, [0, -1, -0.4]),
+    cotoveloE: dobra(ombroE, maoE, 28, m.oito ? [-1, 0, 0] : [0, -1, -0.4]),
     maoE,
-    cotoveloD: dobra(ombro, mao3, 31, m.vista === 'cima' ? [0.3, -0.3, 1] : [-1, -0.3, 0.3]),
+    cotoveloD: dobra(ombro, mao3, 31, m.vista === 'cima' || m.oito ? [0.3, -0.3, 1] : [-1, -0.3, 0.3]),
     quadrilE,
     quadrilD,
     joelhoE: dobra(quadrilE, peE, 48, [1, 0, 0]),
