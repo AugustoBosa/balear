@@ -66,9 +66,25 @@ export function trajetoria(p: Projetil, anguloGraus: number, alturaM = 1.5, comA
 export const alcance = (pts: Ponto[]) => pts[pts.length - 1].x
 export const alturaMax = (pts: Ponto[]) => Math.max(...pts.map((q) => q.y))
 
+/** altura enorme: voo reto, sem tocar o chão */
+export const vooReto = (p: Projetil, comAr = true) => trajetoria(p, 0, 1e6, comAr)
+
+/** posição no instante t, interpolada entre as amostras (igualmente espaçadas, menos a última) */
+export function posicaoEm(pts: Ponto[], t: number): Ponto {
+  const fim = pts[pts.length - 1]
+  if (t >= fim.t || pts.length < 2) return fim
+  const i = Math.min(pts.length - 2, Math.max(0, Math.floor(t / pts[1].t)))
+  const [a, b] = [pts[i], pts[i + 1]]
+  const u = Math.min(1, Math.max(0, (t - a.t) / (b.t - a.t)))
+  return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, t }
+}
+
 /** tempo para cruzar `distancia` metros em linha reta, com ou sem arrasto */
 export function tempoAte(p: Projetil, distancia: number, comAr = true): number {
-  const pts = trajetoria(p, 0, 1e6, comAr) // altura enorme: voo reto, sem tocar o chão
+  const pts = vooReto(p, comAr)
   const i = pts.findIndex((q) => q.x >= distancia)
-  return i < 0 ? Infinity : pts[i].t
+  if (i < 0) return Infinity
+  const a = pts[i - 1]
+  const b = pts[i]
+  return a.t + ((b.t - a.t) * (distancia - a.x)) / (b.x - a.x)
 }

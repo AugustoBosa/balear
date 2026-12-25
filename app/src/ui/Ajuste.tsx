@@ -18,9 +18,9 @@ export function Ajuste() {
             <path d="M110 58V170M110 170L80 260M110 170L140 260M110 76H300M110 76L92 100L110 110" stroke="var(--ink)" strokeWidth={3} fill="none" strokeLinecap="round" />
             <path d="M112 108C170 112 240 100 286 80" stroke="var(--rami)" strokeWidth={5} fill="none" />
             <ellipse cx={300} cy={80} rx={12} ry={9} fill="var(--muted)" stroke="var(--rami)" strokeWidth={3} />
-            <T x={122} y={130} a="start">{tr('laço + nó no peito', 'loop + knot at chest')}</T>
-            <T x={300} y={44} cor="var(--mark)" s={13}>{tr('bolsa na ponta', 'pouch at the')}</T>
-            <T x={300} y={60} cor="var(--mark)" s={13}>{tr('dos dedos', 'fingertips')}</T>
+            <T x={114} y={132} a="start" s={14}>{tr('laço + nó no peito', 'loop + knot at chest')}</T>
+            <T x={286} y={40} cor="var(--mark)" s={15}>{tr('bolsa na ponta', 'pouch at the')}</T>
+            <T x={286} y={59} cor="var(--mark)" s={15}>{tr('dos dedos', 'fingertips')}</T>
           </Painel>
         </div>
         <div className="panel">

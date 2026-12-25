@@ -110,7 +110,7 @@ export function TrancaComAlma() {
   const rot = (i: number, y0: number) =>
     i === 2 ? (
       <>
-        <path d={`M110 ${y0 - 14}V${y0}`} stroke="var(--mark)" strokeWidth={6} strokeLinecap="round" />
+        <path d={`M110 ${y0 - 14}V${y0}`} stroke="var(--alma)" strokeWidth={6} strokeLinecap="round" />
         <T x={178} y={y0 + 10} a="start" s={13} cor="var(--mark)">{tr('← alma entra', '← core goes')}</T>
         <T x={178} y={y0 + 26} a="start" s={13} cor="var(--mark)">{tr('no meio', 'in the middle')}</T>
       </>
@@ -128,7 +128,7 @@ export function TrancaComAlma() {
     ) : null
   return (
     <figure className="fig anim">
-      <svg viewBox="0 0 330 470" role="img" aria-label={tr('Animação: alma entrando no meio da trança redonda de 4', 'Animation: core going into the middle of a 4-strand round braid')} style={{ maxHeight: 470, margin: '0 auto' }}>
+      <svg viewBox="0 0 364 470" role="img" aria-label={tr('Animação: alma entrando no meio da trança redonda de 4', 'Animation: core going into the middle of a 4-strand round braid')} style={{ maxHeight: 470, margin: '0 auto' }}>
         <rect x={40} y={14} width={140} height={14} rx={3} fill="var(--rami-d)" />
         {linhas.map((l, i) => (
           <g key={i} className={`r r${i}`}>
@@ -138,7 +138,7 @@ export function TrancaComAlma() {
                 i >= 2 && (
                   <>
                     <path d={`M110 ${l.y0}V${l.y1}`} stroke="#1b1407" strokeWidth={9} opacity={0.35} />
-                    <path d={`M110 ${l.y0}V${l.y1}`} stroke="var(--mark)" strokeWidth={6} />
+                    <path d={`M110 ${l.y0}V${l.y1}`} stroke="var(--alma)" strokeWidth={6} />
                   </>
                 )
               }

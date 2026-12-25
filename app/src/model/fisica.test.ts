@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { G, PRESETS, alcance, energia, energiaPorArea, momento, tempoAte, trajetoria, velocidadeFunda, type Projetil } from './fisica'
+import { G, PRESETS, alcance, energia, energiaPorArea, momento, posicaoEm, tempoAte, trajetoria, velocidadeFunda, type Projetil } from './fisica'
 
 const pedra = PRESETS.find((p) => p.id === 'pedra')!
 
@@ -27,5 +27,13 @@ test('o ar encurta o alcance; projétil leve e largo perde mais', () => {
 
 test('v = 2πrf e tempo de voo em linha reta', () => {
   expect(velocidadeFunda(1, 1)).toBeCloseTo(2 * Math.PI)
-  expect(tempoAte({ ...pedra, velocidade: 50 }, 50, false)).toBeCloseTo(1, 1) // amostras a cada 10 ms
+  expect(tempoAte({ ...pedra, velocidade: 50 }, 50, false)).toBeCloseTo(1, 3)
+})
+
+test('posição no tempo começa na saída, termina na queda e desacelera com o ar', () => {
+  const pts = trajetoria(pedra, 35, 1.7, true)
+  const fim = pts[pts.length - 1]
+  expect(posicaoEm(pts, 0)).toMatchObject({ x: 0, y: 1.7 })
+  expect(posicaoEm(pts, fim.t + 1)).toBe(fim)
+  expect(posicaoEm(pts, fim.t / 2).x).toBeGreaterThan(fim.x / 2)
 })

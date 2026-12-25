@@ -16,7 +16,7 @@ export const Reta = ({ x1, x2, y, w, v }: { x1: number; x2: number; y: number; w
 )
 
 export const Alma = ({ d, cheia }: { d: string; cheia?: boolean }) => (
-  <path d={d} stroke="var(--mark)" strokeWidth={4} fill="none" strokeLinecap="round" strokeDasharray={cheia ? undefined : '7 4'} />
+  <path d={d} stroke="var(--alma)" strokeWidth={4} fill="none" strokeLinecap="round" strokeDasharray={cheia ? undefined : '7 4'} />
 )
 
 export function T({ x, y, children, cor = 'var(--muted)', a = 'middle', s = 12 }: { x: number; y: number; children: ReactNode; cor?: string; a?: 'start' | 'middle' | 'end'; s?: number }) {

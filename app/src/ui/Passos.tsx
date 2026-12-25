@@ -32,11 +32,11 @@ export function passos(e: Estado, c: Calculo): Etapa[] {
         </ul>
         <Painel vb="0 0 400 90" rotulo={tr('Barbantes lado a lado, sem torcer', 'Strings side by side, not twisted')} legenda={tr('1 fio da trança = barbantes juntos, retos, sem torcer.', '1 braid strand = strings together, straight, not twisted.')}>
           <path d="M20 30H200M20 38H200" stroke="var(--rami)" strokeWidth={4} strokeLinecap="round" />
-          <T x={110} y={62} cor="var(--ok)" s={13}>{tr('certo: lado a lado', 'right: side by side')}</T>
+          <T x={110} y={64} cor="var(--ok)" s={15}>{tr('certo: lado a lado', 'right: side by side')}</T>
           <path d="M230 34C250 22 260 46 280 34S310 22 330 34S360 46 380 34" stroke="var(--rami)" strokeWidth={4} fill="none" />
           <path d="M230 46C250 34 260 58 280 46S310 34 330 46S360 58 380 46" stroke="var(--rami-d)" strokeWidth={4} fill="none" />
           <path d="M290 20L340 60M340 20L290 60" stroke="var(--warn)" strokeWidth={3} />
-          <T x={305} y={80} cor="var(--warn)" s={13}>{tr('errado: torcido', 'wrong: twisted')}</T>
+          <T x={305} y={82} cor="var(--warn)" s={15}>{tr('errado: torcido', 'wrong: twisted')}</T>
         </Painel>
         <figure className="fig">
           <FioMarcado c={c} />
@@ -54,24 +54,31 @@ export function passos(e: Estado, c: Calculo): Etapa[] {
           <li>{tr('Os rabos de 8 cm ficam deitados junto aos fios principais.', 'The 8 cm tails lie along the main strands.')}</li>
           <li>{tr('Enrole o pedaço de 60 cm bem apertado por 2 cm logo abaixo do laço (amarração). Passe a ponta por baixo das voltas e puxe.', 'Wrap the 60 cm piece tightly for 2 cm just below the loop (whipping). Tuck the end under the turns and pull.')}</li>
         </ol>
-        <Painel vb="0 0 900 200" rotulo={tr('Três etapas do laço', 'Three stages of the loop')} legenda={tr('Os rabos ficam dentro da trança principal nos primeiros 6 cm e depois são cortados rente. É o mesmo truque da alma (passo 4).', 'The tails stay inside the main braid for the first 6 cm and are then cut flush. Same trick as the core (step 4).')}>
-          <T x={10} y={26} s={23} a="start">{tr('A · trança 10 cm', 'A · braid 10 cm')}</T>
+        <div className="tres">
+          <Painel vb="5 0 285 180" rotulo={tr('A · trança 10 cm', 'A · braid 10 cm')}>
+          <T x={10} y={26} s={18} a="start">{tr('A · trança 10 cm', 'A · braid 10 cm')}</T>
           <path d="M20 110 H60" stroke="var(--rami-d)" strokeWidth={4} strokeDasharray="2 4" />
           <Corda d="M60 110 H220" w={12} />
           <path d="M220 104 H280 M220 110 H280 M220 116 H280" stroke="var(--rami)" strokeWidth={3} />
-          <Cota x1={60} x2={220} y={150} s={20}>10 cm</Cota>
-          <T x={320} y={26} s={23} a="start">{tr('B · dobra ao meio', 'B · fold in half')}</T>
+          <Cota x1={60} x2={220} y={150} s={18}>10 cm</Cota>
+          </Painel>
+          <Painel vb="315 0 255 180" rotulo={tr('B · dobra ao meio', 'B · fold in half')}>
+          <T x={320} y={26} s={18} a="start">{tr('B · dobra ao meio', 'B · fold in half')}</T>
           <Corda d="M430 92 H360 a18 18 0 0 0 0 36 H430" w={12} />
           <path d="M430 104 H560 M430 110 H560 M430 116 H560" stroke="var(--rami)" strokeWidth={3} />
           <path d="M430 92 H500 M430 128 H490" stroke="var(--rami-d)" strokeWidth={3} strokeDasharray="2 4" />
-          <T x={440} y={172} s={20} a="start">{tr('rabos juntos', 'tails along')}</T>
-          <T x={610} y={26} s={23} a="start">{tr('C · amarração 2 cm', 'C · whip 2 cm')}</T>
+          <T x={562} y={158} s={18} a="end">{tr('rabos juntos', 'tails along')}</T>
+          </Painel>
+          <Painel vb="605 0 285 180" rotulo={tr('C · amarração 2 cm', 'C · whip 2 cm')}>
+          <T x={610} y={26} s={18} a="start">{tr('C · amarração 2 cm', 'C · whip 2 cm')}</T>
           <Corda d="M720 92 H650 a18 18 0 0 0 0 36 H720" w={12} />
           <rect x={720} y={88} width={44} height={44} rx={6} fill="var(--rami-d)" />
           <path d="M724 88 V132 M732 88 V132 M740 88 V132 M748 88 V132 M756 88 V132" stroke="var(--rami)" strokeWidth={3} />
           <Corda d="M764 110 H880" w={12} />
-          <Cota x1={720} x2={764} y={152} s={20}>2 cm</Cota>
-        </Painel>
+          <Cota x1={720} x2={764} y={152} s={18}>2 cm</Cota>
+          </Painel>
+        </div>
+        <p className="legend">{tr('Os rabos ficam dentro da trança principal nos primeiros 6 cm e depois são cortados rente. É o mesmo truque da alma.', 'The tails stay inside the main braid for the first 6 cm and are then cut flush. Same trick as the core.')}</p>
         </>
         ) },
 
@@ -86,9 +93,9 @@ export function passos(e: Estado, c: Calculo): Etapa[] {
           <li>{tr('Prenda o laço num prego ou na maçaneta. As duas mãos ficam livres.', 'Hook the loop on a nail or a door handle. Both hands stay free.')}</li>
           <li>{tr('A cada 10 cm, meça e aperte a trança com os dedos, de cima para baixo.', 'Every 10 cm, measure and squeeze the braid with your fingers, top to bottom.')}</li>
         </ul>
-        <Painel vb="0 0 600 300" rotulo={tr('Montagem para trançar', 'Braiding setup')} legenda={tr('Laço preso no prego, fios divididos entre as mãos. Puxe todos com a mesma força a cada cruzamento.', 'Loop on the nail, strands split between the hands. Pull them all with the same force at every crossing.')}>
+        <Painel vb="50 0 500 304" rotulo={tr('Montagem para trançar', 'Braiding setup')} legenda={tr('Laço preso no prego, fios divididos entre as mãos. Puxe todos com a mesma força a cada cruzamento.', 'Loop on the nail, strands split between the hands. Pull them all with the same force at every crossing.')}>
           <circle cx={300} cy={18} r={7} fill="var(--muted)" />
-          <T x={318} y={22} a="start">{tr('prego ou maçaneta', 'nail or door handle')}</T>
+          <T x={316} y={24} a="start" s={16}>{tr('prego ou maçaneta', 'nail or door handle')}</T>
           <ellipse cx={300} cy={40} rx={9} ry={20} fill="none" stroke="var(--rami)" strokeWidth={6} />
           <Reta x1={62} x2={190} y={300} w={18} v />
           {([[222, '#E4572E'], [246, '#2F80ED'], [354, '#F2C230'], [378, '#8D6E4A']] as const).map(([x, cor]) => (
@@ -96,20 +103,20 @@ export function passos(e: Estado, c: Calculo): Etapa[] {
           ))}
           <ellipse cx={234} cy={262} rx={34} ry={16} fill="var(--line)" />
           <ellipse cx={366} cy={262} rx={34} ry={16} fill="var(--line)" />
-          <T x={234} y={294}>{tr('mão esquerda', 'left hand')}</T>
-          <T x={366} y={294}>{tr('mão direita', 'right hand')}</T>
-          <T x={140} y={236} cor="var(--ok)" s={13}>{tr('mesma força ↙', 'same force ↙')}</T>
-          <T x={460} y={236} cor="var(--ok)" s={13}>{tr('↘ mesma força', '↘ same force')}</T>
+          <T x={222} y={296} s={17}>{tr('mão esquerda', 'left hand')}</T>
+          <T x={378} y={296} s={17}>{tr('mão direita', 'right hand')}</T>
+          <T x={132} y={232} cor="var(--ok)" s={17}>{tr('mesma força ↙', 'same force ↙')}</T>
+          <T x={468} y={232} cor="var(--ok)" s={17}>{tr('↘ mesma força', '↘ same force')}</T>
           <path d="M340 70V190" stroke="var(--mark)" strokeWidth={2} />
           {[110, 150, 190].map((y, i) => (
             <g key={y}>
               <path d={`M340 ${y}h10`} stroke="var(--mark)" strokeWidth={2} />
-              <T x={356} y={y + 4} a="start" cor="var(--mark)">{(i + 1) * 10} cm</T>
+              <T x={356} y={y + 5} a="start" cor="var(--mark)" s={17}>{(i + 1) * 10} cm</T>
             </g>
           ))}
-          <T x={150} y={120} s={13}>{tr('a cada 10 cm:', 'every 10 cm:')}</T>
-          <T x={150} y={138} s={13}>{tr('meça e aperte', 'measure, squeeze')}</T>
-          <path d="M210 128H285" stroke="var(--muted)" strokeWidth={1.5} strokeDasharray="3 3" />
+          <T x={60} y={112} s={17} a="start">{tr('a cada 10 cm:', 'every 10 cm:')}</T>
+          <T x={60} y={134} s={17} a="start">{tr('meça e aperte', 'measure, squeeze')}</T>
+          <path d="M222 118H285" stroke="var(--muted)" strokeWidth={1.5} strokeDasharray="3 3" />
         </Painel>
         </>
         ) },
@@ -130,7 +137,7 @@ export function passos(e: Estado, c: Calculo): Etapa[] {
             <Painel vb="0 0 240 160" rotulo={tr('Afinar as pontas', 'Taper the ends')} legenda={<><b>{tr('B · Afinar as pontas.', 'B · Taper the ends.')}</b> {tr('Desfie 2 cm em cada ponta com a agulha e corte metade das fibras. A ponta fina não faz calombo.', 'Fray 2 cm at each end with a needle and cut half the fibers. A thin end leaves no lump.')}</>}>
               <Alma d="M60 70H180" cheia />
               {[-6, -3, 0, 3, 6].map((k) => (
-                <path key={k} d={`M60 70L22 ${70 + k}M180 70L218 ${70 + k}`} stroke="var(--mark)" strokeWidth={1.2} />
+                <path key={k} d={`M60 70L22 ${70 + k}M180 70L218 ${70 + k}`} stroke="var(--alma)" strokeWidth={1.2} />
               ))}
               <Cota x1={22} x2={60} y={100}>2 cm</Cota>
               <Cota x1={180} x2={218} y={100}>2 cm</Cota>
@@ -146,7 +153,7 @@ export function passos(e: Estado, c: Calculo): Etapa[] {
               <Alma d="M120 52V150" cheia />
               <path d="M134 52H160" stroke="var(--mark)" strokeWidth={1.5} />
               <T x={164} y={50} a="start" cor="var(--mark)" s={13}>1 cm</T>
-              <T x={164} y={66} a="start" cor="var(--mark)">{tr('para trás', 'backward')}</T>
+              <T x={150} y={68} a="start" cor="var(--mark)">{tr('para trás', 'backward')}</T>
               <T x={81} y={157}>{tr('mão E', 'L hand')}</T>
               <T x={159} y={157}>{tr('mão D', 'R hand')}</T>
             </Painel>
@@ -156,7 +163,7 @@ export function passos(e: Estado, c: Calculo): Etapa[] {
               <path d="M150 70V120" stroke="var(--mark)" strokeWidth={2} />
               <T x={158} y={98} a="start" cor="var(--mark)" s={13}>{tr('3 cruzam.', '3 cross.')}</T>
               <Tesoura x={100} y={30} />
-              <T x={84} y={30} a="end" cor="var(--warn)">{tr('corte rente', 'cut flush')}</T>
+              <T x={139} y={30} a="start" s={11.5} cor="var(--warn)">{tr('corte rente', 'cut flush')}</T>
             </Painel>
           </div>
           <div className="two">
@@ -207,16 +214,16 @@ export function passos(e: Estado, c: Calculo): Etapa[] {
           <li>{tr('Trance a tira de baixo 12 cm, com o mesmo número de cruzamentos da primeira (conte!).', 'Braid the bottom band 12 cm, with the same number of crossings as the first (count!).')}</li>
           <li>{tr('Junte as 2 tiras e volte à trança {t}. Os 3 primeiros cruzamentos bem apertados fecham a bolsa.', 'Join the 2 bands and go back to the {t} braid. The first 3 tight crossings close the pouch.', { t: tipo })}</li>
         </ol>
-        <Painel vb="0 0 700 230" rotulo={tr('Bolsa fendida aberta com uma pedra', 'Split pouch opened with a stone')} legenda={tr('Pedra para começar: 3 a 4 cm, lisa, 40 a 80 g. A bolsa abraça a pedra sem deixar escorregar para o lado.', 'Starter stone: 3 to 4 cm, smooth, 40 to 80 g. The pouch cradles it without letting it slip sideways.')}>
-          <Corda d="M20 110 H170" w={16} />
+        <Painel vb="80 0 540 246" rotulo={tr('Bolsa fendida aberta com uma pedra', 'Split pouch opened with a stone')} legenda={tr('Pedra para começar: 3 a 4 cm, lisa, 40 a 80 g. A bolsa abraça a pedra sem deixar escorregar para o lado.', 'Starter stone: 3 to 4 cm, smooth, 40 to 80 g. The pouch cradles it without letting it slip sideways.')}>
+          <Corda d="M92 110 H170" w={16} />
           <Corda d="M170 110 C230 30 470 30 530 110" w={11} />
           <Corda d="M170 110 C230 190 470 190 530 110" w={11} />
-          <Corda d="M530 110 H680" w={16} />
+          <Corda d="M530 110 H608" w={16} />
           <ellipse cx={350} cy={110} rx={46} ry={34} fill="var(--muted)" opacity={0.85} />
-          <Cota x1={170} x2={530} y={208} s={15}>{tr('12 cm por tira', '12 cm per band')}</Cota>
-          <T x={350} y={20} s={13}>{tr('tira de cima', 'top band')}</T>
-          <T x={40} y={90} a="start" s={13}>{tr('retenção', 'retention')}</T>
-          <T x={580} y={90} a="start" s={13}>{tr('soltura', 'release')}</T>
+          <Cota x1={170} x2={530} y={206} s={20}>{tr('12 cm por tira', '12 cm per band')}</Cota>
+          <T x={350} y={26} s={20}>{tr('tira de cima', 'top band')}</T>
+          <T x={88} y={82} a="start" s={20}>{tr('retenção', 'retention')}</T>
+          <T x={612} y={82} a="end" s={20}>{tr('soltura', 'release')}</T>
         </Painel>
         </>
         ) },
@@ -230,12 +237,12 @@ export function passos(e: Estado, c: Calculo): Etapa[] {
         {e.almas > 0 && (
           <p>{tr('Logo depois da bolsa, coloque de novo {n} alma(s), igual antes. Tire uma a cada 5 cm, a partir de 10 cm depois da bolsa.', 'Right after the pouch, put {n} core(s) back in, as before. Remove one every 5 cm, starting 10 cm after the pouch.', { n: e.almas })}</p>
         )}
-        <Painel vb="0 0 620 172" rotulo={tr('Comprimento das duas cordas', 'Length of both cords')} legenda={tr('As duas cordas saem da bolsa. A soltura passa 8 cm da retenção.', 'Both cords leave the pouch. The release cord is 8 cm longer than the retention cord.')}>
+        <Painel vb="10 0 580 172" rotulo={tr('Comprimento das duas cordas', 'Length of both cords')} legenda={tr('As duas cordas saem da bolsa. A soltura passa 8 cm da retenção.', 'Both cords leave the pouch. The release cord is 8 cm longer than the retention cord.')}>
           <ellipse cx={40} cy={80} rx={22} ry={40} fill="none" stroke="var(--rami)" strokeWidth={6} />
           <Reta x1={62} x2={524} y={50} w={10} />
           <Reta x1={62} x2={572} y={110} w={10} />
-          <T x={70} y={30} a="start" s={19}>{tr('retenção (vai até o laço)', 'retention (to the loop)')}</T>
-          <T x={70} y={146} a="start" s={19}>{tr('soltura (vai até o nó)', 'release (to the knot)')}</T>
+          <T x={70} y={30} a="start" s={22}>{tr('retenção (vai até o laço)', 'retention (to the loop)')}</T>
+          <T x={70} y={146} a="start" s={22}>{tr('soltura (vai até o nó)', 'release (to the knot)')}</T>
           <rect x={524} y={96} width={48} height={28} fill="none" stroke="var(--mark)" strokeWidth={2} strokeDasharray="4 3" />
           <T x={548} y={160} cor="var(--mark)" s={21}>+8 cm</T>
         </Painel>
@@ -252,7 +259,7 @@ export function passos(e: Estado, c: Calculo): Etapa[] {
             <Painel vb="0 0 240 160" rotulo={tr('Puxar a alma', 'Pull the core')} legenda={<><b>{tr('B · Puxar.', 'B · Pull.')}</b> {tr('Abra os fios com a agulha e puxe a alma 1 cm para fora.', 'Open the strands with a needle and pull the core out 1 cm.')}</>}>
               <Reta x1={10} x2={230} y={80} w={24} />
               <Alma d="M10 80H100" />
-              <path d="M100 80C104 40 120 40 122 64" stroke="var(--mark)" strokeWidth={4} fill="none" />
+              <path d="M100 80C104 40 120 40 122 64" stroke="var(--alma)" strokeWidth={4} fill="none" />
               <T x={132} y={40} a="start" cor="var(--ok)" s={13}>{tr('↖ puxe 1 cm', '↖ pull 1 cm')}</T>
             </Painel>
             <Painel vb="0 0 240 160" rotulo={tr('Cortar a alma', 'Cut the core')} legenda={<><b>{tr('C · Cortar.', 'C · Cut.')}</b> {tr('Corte rente e continue trançando: a ponta volta para dentro. Próxima alma: 5 cm depois.', 'Cut flush and keep braiding: the end slips back inside. Next core: 5 cm later.')}</>}>
@@ -280,18 +287,18 @@ export function passos(e: Estado, c: Calculo): Etapa[] {
           <Escada c={c} />
           <figcaption>{tr('Cada degrau é um barbante a menos. Alterne o lado: um da esquerda, o próximo da direita.', 'Each step is one string fewer. Alternate sides: one from the left, the next from the right.')}</figcaption>
         </figure>
-        <Painel vb="0 0 600 170" rotulo={tr('Animação: como tirar um barbante', 'Animation: how to remove a string')} legenda={tr('Animação: o barbante amarelo deixa de ser trançado, entra para o centro, anda 2 cruzamentos escondido e é cortado rente.', 'Animation: the yellow string stops being braided, goes into the center, runs hidden for 2 crossings and is cut flush.')}>
+        <Painel vb="10 0 580 172" rotulo={tr('Animação: como tirar um barbante', 'Animation: how to remove a string')} legenda={tr('Animação: o barbante amarelo deixa de ser trançado, entra para o centro, anda 2 cruzamentos escondido e é cortado rente.', 'Animation: the yellow string stops being braided, goes into the center, runs hidden for 2 crossings and is cut flush.')}>
           <Reta x1={20} x2={300} y={90} w={30} />
           <Reta x1={300} x2={580} y={90} w={24} />
-          <path className="draw" pathLength={1} d="M20 78H250" stroke="var(--mark)" strokeWidth={7} fill="none" />
-          <path className="draw d2" pathLength={1} d="M250 80C270 80 280 92 320 92" stroke="var(--mark)" strokeWidth={7} fill="none" opacity={0.55} />
+          <path className="draw" pathLength={1} d="M20 78H250" stroke="var(--alma)" strokeWidth={7} fill="none" />
+          <path className="draw d2" pathLength={1} d="M250 80C270 80 280 92 320 92" stroke="var(--alma)" strokeWidth={7} fill="none" opacity={0.55} />
           <g className="pop">
             <Tesoura x={322} y={36} />
             <T x={340} y={36} a="start" cor="var(--warn)" s={21}>{tr('corte rente', 'cut flush')}</T>
           </g>
           <Cota x1={250} x2={320} y={135} s={21}>{tr('2 cruzamentos', '2 crossings')}</Cota>
           <T x={130} y={50} cor="var(--mark)" s={21}>{tr('1 barbante sai', '1 string leaves')}</T>
-          <T x={470} y={50} s={21}>{tr('1 ponta a menos', '1 end fewer')}</T>
+          <T x={485} y={134} s={21}>{tr('1 ponta a menos', '1 end fewer')}</T>
         </Painel>
         <div className="tip">{tr('Para tirar um barbante: na hora de cruzar, separe 1 barbante do fio, deixe ele para dentro da trança, faça mais 2 cruzamentos e corte rente. A ponta fica escondida.', 'To remove a string: as you cross, separate 1 string from the strand, leave it inside the braid, make 2 more crossings and cut flush. The end stays hidden.')}</div>
         </>
@@ -307,18 +314,18 @@ export function passos(e: Estado, c: Calculo): Etapa[] {
           <li>{tr('Apare para ficar com 4 cm de pincel. Total da ponta: 10 cm.', 'Trim to a 4 cm tuft. Total cracker: 10 cm.')}</li>
         </ol>
         {mat && mat.ponta !== 'boa' && <div className="tip">{tr('Esta corda não desfia bem. Faça só a ponta com um pedaço de nylon ou rami amarrado depois do nó.', 'This cord does not fray well. Make just the cracker from a piece of nylon or ramie tied on after the knot.')}</div>}
-        <Painel vb="0 0 700 220" rotulo={tr('Animação da ponta de chicote estalando', 'Animation of the cracker snapping')} legenda={tr('Na hora de soltar, a ponta leve chicoteia mais rápido que o som e estala. Ponta grossa ou longa demais não estala.', 'On release, the light tip whips faster than sound and cracks. A tip that is too thick or too long will not crack.')}>
-          <Corda d="M20 110 H260" w={10} />
+        <Painel vb="120 20 540 200" rotulo={tr('Animação da ponta de chicote estalando', 'Animation of the cracker snapping')} legenda={tr('Na hora de soltar, a ponta leve chicoteia mais rápido que o som e estala. Ponta grossa ou longa demais não estala.', 'On release, the light tip whips faster than sound and cracks. A tip that is too thick or too long will not crack.')}>
+          <Corda d="M130 110 H260" w={10} />
           <circle cx={270} cy={110} r={13} fill="var(--rami-d)" />
           <g className="whipg">
             <path stroke="var(--rami)" strokeWidth={4} fill="none" d="M283 110 C350 110 400 110 450 110" />
             <path d="M450 110 l40 -10 M450 110 l44 0 M450 110 l40 10 M450 110 l34 -18 M450 110 l34 18" stroke="var(--rami)" strokeWidth={2} opacity={0.9} />
           </g>
           <path className="spark" d="M520 120 l30 -16 M524 140 l34 4 M518 158 l26 22" stroke="var(--mark)" strokeWidth={3} />
-          <T x={140} y={150} s={13}>{tr('fim da soltura', 'end of release cord')}</T>
-          <T x={270} y={150} s={13}>{tr('nó duplo', 'double knot')}</T>
-          <T x={370} y={200} cor="var(--mark)" s={14}>{tr('5 cm trança fina + 5 cm pincel', '5 cm thin braid + 5 cm tuft')}</T>
-          <text x={600} y={110} fill="var(--mark)" fontSize={22} fontFamily="var(--display)">{tr('CRAC!', 'CRACK!')}</text>
+          <T x={128} y={84} a="start" s={20}>{tr('fim da soltura', 'end of release cord')}</T>
+          <T x={270} y={152} s={20}>{tr('nó duplo', 'double knot')}</T>
+          <T x={390} y={208} cor="var(--mark)" s={20}>{tr('5 cm trança fina + 5 cm pincel', '5 cm thin braid + 5 cm tuft')}</T>
+          <T x={652} y={96} a="end" cor="var(--mark)" s={24}>{tr('CRAC!', 'CRACK!')}</T>
         </Painel>
         </>
         ) },

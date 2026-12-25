@@ -1,5 +1,5 @@
 // Mecânicas de arremesso como funções de fase t ∈ [0,1) → pose. A animação e as pranchas saem do mesmo modelo.
-// ponytail: cinemática 2D esquemática (braço reto, chaves com interpolação linear), não biomecânica.
+// ponytail: cinemática esquemática (chaves interpoladas + articulações por geometria), não biomecânica.
 // Cada mecânica gira num plano: vertical (vista natural 'lado') ou horizontal (vista natural 'cima').
 // As chaves são 2D no plano; pose() ergue para 3D: x = para o alvo, y = para cima, z = direita do arremessador.
 
@@ -146,30 +146,122 @@ const dir = (g: number, r = 1): P => [r * Math.cos(rad(g)), r * Math.sin(rad(g))
 const soma = (a: P, b: P): P => [a[0] + b[0], a[1] + b[1]]
 const ciclo = (t: number) => ((t % 1) + 1) % 1
 
-function interpolar(chaves: Chave[], t: number) {
+/** cúbica monótona (Fritsch–Carlson): passa por todas as chaves sem trancos de velocidade e sem passar do ponto */
+function suave(xs: number[], ys: number[], x: number) {
+  const n = xs.length
+  const inc = (i: number) => (ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i])
+  // parado nas duas pontas: o ciclo emenda sem salto
+  const tangente = (i: number) => {
+    if (i === 0 || i === n - 1) return 0
+    const a = inc(i - 1)
+    const b = inc(i)
+    return a * b <= 0 ? 0 : (2 * a * b) / (a + b)
+  }
   let i = 0
-  while (i < chaves.length - 2 && chaves[i + 1][0] <= t) i++
-  const [t0, b0, f0, a0 = 1] = chaves[i]
-  const [t1, b1, f1, a1 = 1] = chaves[i + 1]
-  const u = t1 > t0 ? Math.min(1, Math.max(0, (t - t0) / (t1 - t0))) : 0
-  return { braco: b0 + (b1 - b0) * u, funda: f0 + (f1 - f0) * u, alcance: a0 + (a1 - a0) * u }
+  while (i < n - 2 && xs[i + 1] <= x) i++
+  const h = xs[i + 1] - xs[i]
+  const u = Math.min(1, Math.max(0, (x - xs[i]) / h))
+  const u2 = u * u
+  const u3 = u2 * u
+  return ys[i] * (2 * u3 - 3 * u2 + 1) + h * tangente(i) * (u3 - 2 * u2 + u) + ys[i + 1] * (3 * u2 - 2 * u3) + h * tangente(i + 1) * (u3 - u2)
 }
 
-export type Pose = { ombro: V3; mao: V3; bolsa: V3 }
+/** articulação do meio (cotovelo, joelho) entre a e b, com ossos de comprimento l, dobrando para o lado de `para` */
+function dobra(a: V3, b: V3, l: number, para: V3): V3 {
+  const d = b.map((v, i) => v - a[i])
+  const dist = Math.hypot(...d) || 1
+  const u = d.map((v) => v / dist)
+  const alt = Math.sqrt(Math.max(0, l * l - (dist * dist) / 4))
+  const k = para.reduce((s, v, i) => s + v * u[i], 0)
+  const perp = para.map((v, i) => v - k * u[i])
+  const n = Math.hypot(...perp) || 1
+  return a.map((v, i) => v + d[i] / 2 + (perp[i] / n) * alt) as V3
+}
+
+export type Corpo = Record<'cabeca' | 'nariz' | 'pescoco' | 'quadril' | 'ombroE' | 'cotoveloE' | 'maoE' | 'cotoveloD' | 'quadrilE' | 'quadrilD' | 'joelhoE' | 'joelhoD' | 'peE' | 'peD' | 'pontaE' | 'pontaD', V3>
+export type Pose = { ombro: V3; mao: V3; bolsa: V3; corpo: Corpo }
 
 export function pose(m: Mecanica, tBruto: number): Pose {
-  const { braco, funda, alcance } = interpolar(m.chaves, ciclo(tBruto))
+  const t = ciclo(tBruto)
+  const ts = m.chaves.map((c) => c[0])
+  const braco = suave(ts, m.chaves.map((c) => c[1]), t)
+  const funda = suave(ts, m.chaves.map((c) => c[2]), t)
+  const alcance = suave(ts, m.chaves.map((c) => c[3] ?? 1), t)
+
+  // o corpo todo participa: carrega para trás no giro (−1), descarrega para a frente na soltura (+1) e volta
+  const [f0, f1, f2, f3] = m.fases
+  const p = suave([0, f0, f1, f2, f3, 1], [0, 0, -1, 0.6, 1, 0], t)
+  const passada = suave([0, f0, f1, (f1 + f2) / 2, f3, 1], [0, 0, 0, 1, 1, 0], t)
+  const yaw = rad(32 * p)
+  const bacia = rad(14 * p)
+  const qx = 7 * p
+  const qy = 93 - 3 * Math.abs(p)
+  const px = 13 * p // ombros à frente do quadril: o tronco inclina
+  const py = 145 - 4 * Math.abs(p)
+
+  const ombro: V3 = [px + 20 * Math.sin(yaw), py, 20 * Math.cos(yaw)]
+  const [dx, dy] = [ombro[0] - OMBRO3[0], ombro[1] - OMBRO3[1]]
   const mao = soma(soma(OMBRO[m.vista], dir(braco, m.braco)), dir(funda, m.giro))
   const b = soma(mao, dir(funda, m.funda * alcance))
+  let mao3: V3
+  let bolsa3: V3
   if (m.vista === 'cima') {
-    const h = m.altura ?? 145
+    const h = (m.altura ?? 145) + dy
     // alcance < 1: a funda gira inclinada, a bolsa pende abaixo da mão
     const queda = m.funda * Math.sqrt(Math.max(0, 1 - alcance * alcance))
-    return { ombro: OMBRO3, mao: [mao[0], h, -mao[1]], bolsa: [b[0], h - queda, -b[1]] }
+    mao3 = [mao[0] + dx, h, -mao[1]]
+    bolsa3 = [b[0] + dx, h - queda, -b[1]]
+  } else {
+    // figura 8: a cada volta a bolsa passa para o outro lado do corpo
+    const lado = m.oito ? Math.cos(rad((funda + 95) / 2)) : 1
+    mao3 = [mao[0] + dx, mao[1] + dy, m.oito ? 6 + 8 * lado : 22]
+    bolsa3 = [b[0] + dx, b[1] + dy, m.oito ? 32 * lado : 24]
   }
-  // figura 8: a cada volta a bolsa passa para o outro lado do corpo
-  const lado = m.oito ? Math.cos(rad((funda + 95) / 2)) : 1
-  return { ombro: OMBRO3, mao: [mao[0], mao[1], m.oito ? 6 + 8 * lado : 22], bolsa: [b[0], b[1], m.oito ? 32 * lado : 24] }
+
+  const ombroE: V3 = [px - 20 * Math.sin(yaw), py, -20 * Math.cos(yaw)]
+  // braço livre: aponta o alvo enquanto carrega e recolhe quando o outro lança
+  const maoE: V3 = [ombroE[0] + 34 - 22 * p, py - 28 - 16 * p, ombroE[2] - 6]
+  const quadrilE: V3 = [qx - 10 * Math.sin(bacia), qy, -10 * Math.cos(bacia)]
+  const quadrilD: V3 = [qx + 10 * Math.sin(bacia), qy, 10 * Math.cos(bacia)]
+  const peE: V3 = [18 + 16 * passada, 5 + 20 * passada * (1 - passada), -13]
+  const peD: V3 = [-26 + 3 * Math.max(0, p), 5 + 7 * Math.max(0, p), 14]
+  const corpo: Corpo = {
+    cabeca: [px + 3, py + 20, 0],
+    nariz: [px + 15, py + 18, 0],
+    pescoco: [px, py + 2, 0],
+    quadril: [qx, qy, 0],
+    ombroE,
+    cotoveloE: dobra(ombroE, maoE, 28, [0, -1, -0.4]),
+    maoE,
+    cotoveloD: dobra(ombro, mao3, 31, m.vista === 'cima' ? [0.3, -0.3, 1] : [-1, -0.3, 0.3]),
+    quadrilE,
+    quadrilD,
+    joelhoE: dobra(quadrilE, peE, 48, [1, 0, 0]),
+    joelhoD: dobra(quadrilD, peD, 48, [1, 0, 0]),
+    peE,
+    peD,
+    pontaE: [peE[0] + 15, peE[1] - 5, -14],
+    pontaD: [peD[0] + 14, 0, 16],
+  }
+  return { ombro, mao: mao3, bolsa: bolsa3, corpo }
+}
+
+/** depois da soltura a corda solta voa atrás da bolsa, pelo caminho por onde ela passou; vazio enquanto a mão a segura */
+export function cordaSolta(m: Mecanica, tBruto: number): V3[] {
+  const t = ciclo(tBruto)
+  const abre = suave([0, m.soltura, m.soltura + 0.05, 0.93, 1], [0, 0, 1, 1, 0], t)
+  let resta = m.funda * abre
+  let a = pose(m, t).bolsa
+  const pts: V3[] = [a]
+  for (let u = t - 0.004; resta > 0 && u >= m.soltura - 0.1; u -= 0.004) {
+    const b = pose(m, u).bolsa
+    const d = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2])
+    const k = d > resta ? resta / d : 1
+    pts.push(a.map((v, i) => v + (b[i] - v) * k) as V3)
+    resta -= d
+    a = b
+  }
+  return pts.length > 1 ? pts : []
 }
 
 /** velocidade da bolsa em cm por unidade de t (derivada numérica) */

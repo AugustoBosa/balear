@@ -35,6 +35,7 @@ export function Calculadora({ e, set }: Props) {
             max={215}
             inputMode="numeric"
             defaultValue={e.altura}
+            onBlur={(ev) => (ev.target.value = String(e.altura))}
             onChange={(ev) => {
               const v = +ev.target.value
               if (v >= 120 && v <= 215) set({ ...e, altura: v })
@@ -72,6 +73,7 @@ export function Calculadora({ e, set }: Props) {
               step={0.1}
               inputMode="decimal"
               defaultValue={e.diametroMm}
+              onBlur={(ev) => (ev.target.value = String(e.diametroMm))}
               onChange={(ev) => {
                 const v = +ev.target.value
                 if (v >= 0.3 && v <= 8) comSugestao({ ...e, diametroMm: v })
@@ -89,6 +91,7 @@ export function Calculadora({ e, set }: Props) {
             max={1000}
             inputMode="numeric"
             defaultValue={e.roloM}
+            onBlur={(ev) => (ev.target.value = String(e.roloM))}
             onChange={(ev) => {
               const v = +ev.target.value
               if (v >= 1 && v <= 1000) set({ ...e, roloM: v })

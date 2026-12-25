@@ -1,7 +1,7 @@
 import { num, tr } from '../i18n'
 import { AFINA, BOLSA, PONTA, type Calculo } from '../model/calc'
 import { CORES } from '../braid/engine'
-import { Corda, Cota, T } from './fig'
+import { Corda, Cota, T, larguraMax } from './fig'
 
 /** A funda inteira, em escala, com cotas. */
 export function Anatomia({ c, almas }: { c: Calculo; almas: number }) {
@@ -60,25 +60,24 @@ export function Anatomia({ c, almas }: { c: Calculo; almas: number }) {
   )
 }
 
-/** Um fio esticado, com as marcas de caneta. */
+/** Um fio esticado, com as marcas de caneta (fora de escala: o trecho longo vai interrompido). */
 export function FioMarcado({ c }: { c: Calculo }) {
-  const k = 900 / c.L
-  const x0 = 50
-  const y = 60
-  const at = (cm: number) => x0 + cm * k
+  const y = 50
   return (
-    <svg viewBox="0 0 1000 150" role="img" aria-label={tr('Marcações no fio', 'Marks on the strand')}>
-      <path d={`M${x0} ${y}H${at(c.L)}`} stroke="var(--rami)" strokeWidth={5} strokeLinecap="round" />
-      {([[0, '0'], [8, tr('8 rabo', '8 tail')], [18, tr('18 laço', '18 loop')]] as const).map(([cm, txt]) => (
-        <g key={cm}>
-          <path d={`M${at(cm)} ${y - 14}V${y + 14}`} stroke="var(--mark)" strokeWidth={2} />
-          <T x={at(cm)} y={y - 22} a={cm ? 'middle' : 'start'} cor="var(--mark)" s={15}>{txt}</T>
+    <svg viewBox="0 0 440 112" role="img" aria-label={tr('Marcações no fio', 'Marks on the strand')} style={{ maxWidth: larguraMax('0 0 440 112') }}>
+      <path d={`M20 ${y}H300M316 ${y}H420`} stroke="var(--rami)" strokeWidth={5} strokeLinecap="round" />
+      <path d={`M298 ${y + 10}l8 -20M310 ${y + 10}l8 -20`} stroke="var(--muted)" strokeWidth={1.5} />
+      {([[20, '0'], [110, tr('8 rabo', '8 tail')], [220, tr('18 laço', '18 loop')]] as const).map(([x, txt]) => (
+        <g key={x}>
+          <path d={`M${x} ${y - 12}V${y + 12}`} stroke="var(--mark)" strokeWidth={2} />
+          <T x={x} y={y - 20} a={x > 20 ? 'middle' : 'start'} cor="var(--mark)" s={15}>{txt}</T>
         </g>
       ))}
-      <T x={at(c.L)} y={y - 22} a="end" cor="var(--mark)" s={15}>{c.L} cm</T>
-      <Cota x1={at(18)} x2={at(c.L)} y={100} s={15}>
+      <T x={420} y={y - 20} a="end" cor="var(--mark)" s={15}>{c.L} cm</T>
+      <Cota x1={220} x2={420} y={78} s={15} />
+      <T x={420} y={102} a="end" cor="var(--mark)" s={15}>
         {tr('{n} cm vão para trança + ponta', '{n} cm go into braid + tip', { n: c.L - 18 })}
-      </Cota>
+      </T>
     </svg>
   )
 }
@@ -86,27 +85,29 @@ export function FioMarcado({ c }: { c: Calculo }) {
 /** Escada do afinamento: quantas pontas em cada trecho dos últimos 25 cm. */
 export function Escada({ c }: { c: Calculo }) {
   const degraus = c.retiradas + 1
-  const x0 = 40
-  const x1 = 880
+  const x0 = 10
+  const x1 = 370
   const w = (x1 - x0) / degraus
+  const s = Math.min(17, w * 0.75)
   return (
-    <svg viewBox="0 0 1000 215" role="img" aria-label={tr('Escada de afinamento', 'Taper staircase')}>
+    <svg viewBox="0 0 440 190" role="img" aria-label={tr('Escada de afinamento', 'Taper staircase')} style={{ maxWidth: larguraMax('0 0 440 190') }}>
       {Array.from({ length: degraus }, (_, i) => {
         const n = c.pontas - i
-        const h = 20 + n * 6
+        const h = 12 + n * 4
         return (
           <g key={i}>
-            <rect x={x0 + i * w} y={100 - h / 2} width={w + 1} height={h} fill="var(--rami)" opacity={0.9 - i * 0.04} />
-            <T x={x0 + i * w + w / 2} y={100 + h / 2 + 22} cor="var(--ink)" s={20}>{n}</T>
+            <rect x={x0 + i * w} y={64 - h / 2} width={w + 0.5} height={h} fill="var(--rami)" opacity={0.95 - (i * 0.4) / degraus} />
+            <T x={x0 + i * w + w / 2} y={64 + h / 2 + 18} cor="var(--ink)" s={s}>{n}</T>
           </g>
         )
       })}
-      <circle cx={x1 + 14} cy={100} r={14} fill="var(--rami-d)" />
-      <T x={x1 + 14} y={140} s={16}>{tr('nó', 'knot')}</T>
+      <circle cx={x1 + 9} cy={64} r={9} fill="var(--rami-d)" />
+      <T x={x1 + 12} y={92} s={15}>{tr('nó', 'knot')}</T>
       {[-8, -3, 2, 7].map((dy) => (
-        <path key={dy} d={`M${x1 + 28} 100L990 ${100 + dy}`} stroke="var(--rami)" strokeWidth={1.5} />
+        <path key={dy} d={`M${x1 + 18} 64L432 ${64 + dy}`} stroke="var(--rami)" strokeWidth={1.5} />
       ))}
-      <Cota x1={x0} x2={x1} y={180} s={17}>{tr('25 cm · número = pontas naquele trecho', '25 cm · number = ends in that stretch')}</Cota>
+      <Cota x1={x0} x2={x1} y={150} />
+      <T x={x0} y={176} a="start" cor="var(--mark)" s={15}>{tr('25 cm · número = pontas naquele trecho', '25 cm · number = ends in that stretch')}</T>
     </svg>
   )
 }
@@ -125,7 +126,7 @@ export function CorteTransversal({ pontas }: { pontas: number }) {
         })}
       </g>
       <g className="coreIn">
-        <circle cx={100} cy={100} r={11} fill="var(--mark)" stroke="#1b1407" strokeWidth={1.5} />
+        <circle cx={100} cy={100} r={11} fill="var(--alma)" stroke="#1b1407" strokeWidth={1.5} />
       </g>
       <T x={100} y={192} s={11}>{tr('fios em volta, alma no meio', 'strands around, core inside')}</T>
     </svg>

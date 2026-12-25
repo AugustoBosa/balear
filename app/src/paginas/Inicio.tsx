@@ -58,6 +58,7 @@ export function Inicio({ e, set, feitos, totalItens }: { e: Estado; set: (e: Est
                   max={215}
                   inputMode="numeric"
                   defaultValue={e.altura}
+                  onBlur={(ev) => (ev.target.value = String(e.altura))}
                   onChange={(ev) => {
                     const v = +ev.target.value
                     if (v >= 120 && v <= 215) set({ ...e, altura: v })

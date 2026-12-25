@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { tr } from '../i18n'
 import { EPOCAS, FASES, NIVEIS, TEXTOS, TREINO } from '../dados/mecanicas'
 import { MECANICAS, mecanica, type IdMecanica } from '../model/mecanicas'
+import { link } from '../rota'
 import { Arremessador, NOME_CAMERA, type Camera } from '../ui/Arremessador'
 import { IconePausar, IconeProximo, IconeTocar } from '../ui/Icones'
 
@@ -23,7 +24,7 @@ function useFase(tocando: boolean, lento: number) {
     if (!tocando) return
     let antes = performance.now()
     let id = requestAnimationFrame(function passo(agora) {
-      setT((x) => (x + (agora - antes) / 1000 / (CICLO_S * lento)) % 1)
+      setT((x) => (x + Math.max(0, agora - antes) / 1000 / (CICLO_S * lento)) % 1)
       antes = agora
       id = requestAnimationFrame(passo)
     })
@@ -36,11 +37,20 @@ export function Arremesso({ ancora }: { ancora?: string }) {
   const [id, setId] = useState<IdMecanica>(() => (MECANICAS.some((m) => m.id === ancora) ? (ancora as IdMecanica) : 'underhand'))
   const [tocando, setTocando] = useState(!reduzido)
   const [lento, setLento] = useState(3)
-  const [vista, setVista] = useState<Camera | 'todas'>('todas')
+  const [vista, setVista] = useState<Camera | 'todas'>(() => (matchMedia('(max-width: 600px)').matches ? mecanica(id).vista : 'todas'))
   const [t, setT] = useFase(tocando, lento)
   const m = mecanica(id)
   const x = TEXTOS[id]
   const fase = m.fases.reduce((f, ft, i) => (t >= ft - 0.04 ? i : f), 0)
+
+  const escolher = (novo: IdMecanica) => {
+    setId(novo)
+    setT(0)
+    // no celular, uma vista por vez: abre na que mostra melhor o plano do giro
+    if (vista === 'lado' || vista === 'cima') setVista(mecanica(novo).vista)
+    // link compartilhável sem disparar a rolagem da troca de rota
+    history.replaceState(null, '', link('arremesso', novo))
+  }
 
   return (
     <>
@@ -58,7 +68,7 @@ export function Arremesso({ ancora }: { ancora?: string }) {
       <div className="conteudo">
         <div className="seg filtro" role="group" aria-label={tr('Escolher mecânica', 'Choose technique')}>
           {MECANICAS.map((mm) => (
-            <button key={mm.id} type="button" aria-pressed={id === mm.id} onClick={() => (setId(mm.id), setT(0))}>
+            <button key={mm.id} type="button" aria-pressed={id === mm.id} onClick={() => escolher(mm.id)}>
               {TEXTOS[mm.id].nome} <span className="mono muted">· {EPOCAS[TEXTOS[mm.id].epoca]}</span>
             </button>
           ))}
@@ -66,7 +76,7 @@ export function Arremesso({ ancora }: { ancora?: string }) {
 
         <div className="mecanica">
           <figure className="prancha palco">
-            <span className="prancha-num mono">{tr('Prancha {n}', 'Plate {n}', { n: MECANICAS.indexOf(m) + 3 })}</span>
+            <span className="prancha-num mono">{tr('Prancha {n}', 'Plate {n}', { n: MECANICAS.indexOf(m) + 5 })}</span>
             <div className="seg vistas" role="group" aria-label={tr('Vista', 'View')}>
               {(['todas', ...VISTAS] as const).map((v) => (
                 <button key={v} type="button" aria-pressed={vista === v} onClick={() => setVista(v)}>
@@ -84,8 +94,19 @@ export function Arremesso({ ancora }: { ancora?: string }) {
             </div>
             <figcaption>
               <span className="mono">{FASES[fase]}</span>
-              <span>{tr('pontilhado: caminho da bolsa · círculo: ponto de soltura', 'dashed: pouch path · circle: release point')}</span>
+              <span>{tr('rastro verde: caminho da bolsa · círculo: ponto de soltura', 'green trail: pouch path · circle: release point')}</span>
             </figcaption>
+            <input
+              className="linha-tempo"
+              type="range"
+              min={0}
+              max={0.999}
+              step={0.001}
+              value={t}
+              aria-label={tr('Posição no movimento', 'Position in the motion')}
+              aria-valuetext={FASES[fase]}
+              onChange={(ev) => (setTocando(false), setT(+ev.target.value))}
+            />
             <div className="controls">
               <button className="btn primary" type="button" onClick={() => setTocando(!tocando)}>
                 {tocando ? <IconePausar size={18} /> : <IconeTocar size={18} />}
@@ -137,7 +158,7 @@ export function Arremesso({ ancora }: { ancora?: string }) {
           <h2 id="quadros">{tr('Quadro a quadro', 'Frame by frame')}</h2>
           <ol className="quadros">
             {m.fases.map((ft, i) => (
-              <li key={i}>
+              <li key={i} aria-current={fase === i ? 'step' : undefined}>
                 <button type="button" className="quadro" aria-label={tr('Ver quadro: {f}', 'Show frame: {f}', { f: FASES[i] })} onClick={() => (setTocando(false), setT(ft))}>
                   <Arremessador m={m} t={ft} camera={m.vista} rastro={0.18} orbita={false} rotulo={`${x.nome}: ${FASES[i]}`} />
                 </button>

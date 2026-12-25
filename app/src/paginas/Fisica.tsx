@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import { num, tr } from '../i18n'
 import { calc } from '../model/calc'
-import { alcance, alturaMax, energia, energiaPorArea, momento, tempoAte, trajetoria, velocidadeFunda, type Projetil } from '../model/fisica'
+import { alcance, alturaMax, energia, energiaPorArea, momento, posicaoEm, tempoAte, trajetoria, velocidadeFunda, vooReto, type Ponto, type Projetil } from '../model/fisica'
 import { FISICA_PADRAO, carregarFisica, salvarFisica, type Estado, type EstadoFisica } from '../store'
 import { IconeRecomecar, IconeRemover } from '../ui/Icones'
-import { ESCALA_MAX } from '../ui/fig'
+import { useRelogio } from '../ui/useRelogio'
 
 type Metrica = 'energia' | 'momento' | 'area'
 const cor = (i: number) => `var(--s${(i % 8) + 1})`
@@ -31,6 +31,12 @@ function Numero({ valor, onChange, min, max, passo = 1, rotulo }: { valor: numbe
   )
 }
 
+/** trecho da órbita da bolsa, em graus (o rastro vem atrás dela) */
+const arco = (de: number, ate: number) => {
+  const q = (g: number) => `${(160 + 130 * Math.cos((g * Math.PI) / 180)).toFixed(1)} ${(160 + 130 * Math.sin((g * Math.PI) / 180)).toFixed(1)}`
+  return `M${q(de)}A130 130 0 0 1 ${q(ate)}`
+}
+
 /** Funda girando em câmera lenta; v = 2πrf. */
 function SuaFunda({ e, onUsar }: { e: Estado; onUsar: (p: Projetil) => void }) {
   const c = calc(e)
@@ -46,16 +52,19 @@ function SuaFunda({ e, onUsar }: { e: Estado; onUsar: (p: Projetil) => void }) {
     <div className="sua-funda">
       <figure className="prancha">
         <span className="prancha-num mono">{tr('Prancha 2', 'Plate 2')}</span>
-        <svg viewBox="0 0 320 320" role="img" aria-label={tr('Funda girando em câmera lenta', 'Sling spinning in slow motion')}>
+        <svg viewBox="0 0 320 344" role="img" aria-label={tr('Funda girando em câmera lenta', 'Sling spinning in slow motion')}>
           <circle cx={160} cy={160} r={130} fill="none" stroke="var(--fio)" strokeDasharray="3 5" />
           <g className="gira-funda" style={{ animationDuration: `${(lento / voltas).toFixed(2)}s` }}>
             <line x1={160} y1={160} x2={160 + 130 * (braco / (braco + funda))} y2={160} stroke="var(--tinta)" strokeWidth={4} strokeLinecap="round" />
             <line x1={160 + 130 * (braco / (braco + funda))} y1={160} x2={290} y2={160} stroke="var(--rami-d)" strokeWidth={2} />
             <circle cx={290} cy={160} r={10} fill="var(--bronze)" />
-            <path d="M290 160V60" stroke="var(--bronze)" strokeWidth={1.5} strokeDasharray="4 4" />
+            {[0, 1, 2, 3].map((i) => (
+              <path key={i} d={arco(-20 * (i + 1), -20 * i)} fill="none" stroke="var(--bronze)" strokeWidth={5 - i} opacity={0.5 - i * 0.12} />
+            ))}
+            <path d="M290 160V245" stroke="var(--bronze)" strokeWidth={1.5} strokeDasharray="4 4" />
           </g>
           <circle cx={160} cy={160} r={5} fill="var(--tinta)" />
-          <text x={160} y={312} textAnchor="middle" fontSize={13} fill="var(--tinta-2)">
+          <text x={160} y={334} textAnchor="middle" fontSize={13} fill="var(--tinta-2)">
             {tr('câmera lenta {n}×', 'slow motion {n}×', { n: lento })}
           </text>
         </svg>
@@ -134,19 +143,32 @@ function Barras({ lista, metrica, log }: { lista: Projetil[]; metrica: Metrica; 
 }
 
 function Trajetorias({ f, set }: { f: EstadoFisica; set: (f: EstadoFisica) => void }) {
-  const ativos = f.projeteis.map((p, i) => ({ p, i })).filter(({ p }) => f.trajetoria.includes(p.id))
-  const curvas = useMemo(() => ativos.map(({ p, i }) => ({ p, i, pts: trajetoria(p, f.angulo, f.altura, f.comAr) })), [ativos, f.angulo, f.altura, f.comAr])
-  const W = 720
-  const H = 300
+  const curvas = useMemo(
+    () => f.projeteis.map((p, i) => ({ p, i })).filter(({ p }) => f.trajetoria.includes(p.id)).map(({ p, i }) => ({ p, i, pts: trajetoria(p, f.angulo, f.altura, f.comAr) })),
+    [f],
+  )
+  const { ref, t, denovo } = useRelogio<HTMLElement>(Math.max(0, ...curvas.map((c) => c.pts[c.pts.length - 1].t)))
+  // o gráfico é desenhado na largura real da prancha: texto e traços ficam do mesmo tamanho em qualquer tela
+  const [W, setW] = useState(720)
+  useLayoutEffect(() => {
+    const svg = ref.current!.querySelector('svg')!
+    const medir = () => setW(Math.max(200, Math.round(svg.getBoundingClientRect().width)))
+    medir()
+    const o = new ResizeObserver(medir)
+    o.observe(svg)
+    return () => o.disconnect()
+  }, [ref])
   const xmax = Math.max(10, ...curvas.map((c) => alcance(c.pts))) * 1.05
-  const ymax = Math.max(2, ...curvas.map((c) => alturaMax(c.pts))) * 1.15
-  const k = Math.min((W - 60) / xmax, (H - 40) / ymax)
-  const X = (x: number) => 50 + x * k
+  const ymax = Math.max(2, ...curvas.map((c) => alturaMax(c.pts))) * 1.1
+  const H = Math.round(Math.min(460, Math.max(180, (ymax * (W - 40)) / xmax + 50)))
+  const k = Math.min((W - 40) / xmax, (H - 50) / ymax)
+  const esq = Math.max(20, (W - xmax * k) / 2)
+  const X = (x: number) => esq + x * k
   const Y = (y: number) => H - 30 - y * k
-  // marcas redondas, no máximo ~7 no eixo
-  const passo = [5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000].find((p) => xmax / p <= 7) ?? 10000
+  // marcas redondas, com pelo menos ~64 px entre elas
+  const passo = [5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000].find((p) => p * k >= 64) ?? 10000
   const ticks = Array.from({ length: Math.floor(xmax / passo) + 1 }, (_, i) => i * passo)
-  const [rodada, setRodada] = useState(0)
+  const d = (pts: Ponto[]) => pts.map((q, j) => `${j ? 'L' : 'M'}${X(q.x).toFixed(1)} ${Y(q.y).toFixed(1)}`).join('')
   return (
     <>
       <div className="calc-grid">
@@ -166,33 +188,34 @@ function Trajetorias({ f, set }: { f: EstadoFisica; set: (f: EstadoFisica) => vo
           </div>
         </div>
       </div>
-      <figure className="prancha">
+      <figure className="prancha" ref={ref}>
         <span className="prancha-num mono">{tr('Prancha 3', 'Plate 3')}</span>
-        <svg key={rodada} viewBox={`0 0 ${W} ${H}`} style={{ maxWidth: W * ESCALA_MAX }} role="img" aria-label={tr('Trajetórias dos projéteis escolhidos', 'Trajectories of the chosen projectiles')}>
-          <path d={`M50 ${Y(0)}H${W - 10}`} stroke="var(--tinta)" strokeWidth={1} />
-          {ticks.map((t) => (
-            <g key={t}>
-              <path d={`M${X(t)} ${Y(0)}v5`} stroke="var(--tinta)" />
-              <text x={X(t)} y={Y(0) + 20} fontSize={12} textAnchor="middle" fill="var(--tinta-2)">{t} m</text>
+        <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', marginTop: 28 }} role="img" aria-label={tr('Trajetórias dos projéteis escolhidos', 'Trajectories of the chosen projectiles')}>
+          <path d={`M${X(0)} ${Y(0)}H${X(xmax)}`} stroke="var(--tinta)" strokeWidth={1} />
+          {ticks.map((x) => (
+            <g key={x}>
+              <path d={`M${X(x)} ${Y(0)}v5`} stroke="var(--tinta)" />
+              <text x={X(x)} y={Y(0) + 20} fontSize={12} textAnchor="middle" fill="var(--tinta-2)">{x} m</text>
             </g>
           ))}
           {curvas.map(({ p, i, pts }) => {
-            const d = pts.map((q, j) => `${j ? 'L' : 'M'}${X(q.x).toFixed(1)} ${Y(q.y).toFixed(1)}`).join('')
-            const ultimo = pts[pts.length - 1]
+            const fim = pts[pts.length - 1]
+            const q = posicaoEm(pts, t)
+            const desde = t - fim.t // segundos desde a queda
             return (
               <g key={p.id}>
-                <path d={d} fill="none" stroke={cor(i)} strokeWidth={2} />
-                <circle r={6} fill={cor(i)} stroke="var(--placa)" strokeWidth={2}>
-                  <animateMotion dur={`${Math.max(0.3, ultimo.t)}s`} path={d} fill="freeze" />
-                </circle>
-                <title>{`${p.nome}: ${num(alcance(pts))} m, ${num(ultimo.t, 1)} s`}</title>
+                <path d={d(pts)} fill="none" stroke={cor(i)} strokeWidth={1.5} opacity={0.3} />
+                <path d={d([...pts.filter((a) => a.t < q.t), q])} fill="none" stroke={cor(i)} strokeWidth={2.5} strokeLinecap="round" />
+                {desde > 0 && desde < 0.6 && <ellipse cx={X(fim.x)} cy={Y(0)} rx={6 + desde * 40} ry={2 + desde * 10} fill="none" stroke={cor(i)} strokeWidth={2} opacity={1 - desde / 0.6} />}
+                <circle cx={X(q.x)} cy={Y(q.y)} r={6} fill={cor(i)} stroke="var(--placa)" strokeWidth={2} />
+                <title>{`${p.nome}: ${num(alcance(pts))} m, ${num(fim.t, 1)} s`}</title>
               </g>
             )
           })}
         </svg>
         <figcaption className="mono">
           <span>{tr('Tempo real: cada ponto voa no tempo do voo de verdade.', 'Real time: each dot flies for the real flight time.')}</span>
-          <button className="btn-icone" type="button" onClick={() => setRodada((r) => r + 1)} aria-label={tr('Lançar de novo', 'Launch again')}>
+          <button className="btn-icone" type="button" onClick={denovo} aria-label={tr('Lançar de novo', 'Launch again')}>
             <IconeRecomecar size={18} />
           </button>
         </figcaption>
@@ -212,24 +235,28 @@ function Trajetorias({ f, set }: { f: EstadoFisica; set: (f: EstadoFisica) => vo
 function Corrida({ lista, comAr }: { lista: { p: Projetil; i: number }[]; comAr: boolean }) {
   const D = 50
   const lento = 20
-  const [rodada, setRodada] = useState(0)
-  const tempos = lista.map(({ p, i }) => ({ p, i, t: tempoAte(p, D, comAr) }))
+  const tempos = useMemo(() => lista.map(({ p, i }) => ({ p, i, t: tempoAte(p, D, comAr), pts: vooReto(p, comAr) })), [lista, comAr])
+  const { ref, t: relogio, denovo } = useRelogio<HTMLElement>(Math.max(0, ...tempos.map((x) => x.t).filter(isFinite)) * lento)
   return (
-    <figure className="prancha corrida" key={rodada}>
+    <figure className="prancha corrida" ref={ref}>
       <span className="prancha-num mono">{tr('Prancha 4', 'Plate 4')}</span>
       <p className="mono muted" style={{ margin: '0 0 12px' }}>{tr('{d} m em câmera lenta {n}×', '{d} m in slow motion {n}×', { d: D, n: lento })}</p>
-      {tempos.map(({ p, i, t }) => (
-        <div key={p.id} className="raia">
-          <span className="raia-nome">{p.nome}</span>
-          <span className="raia-pista">
-            <i style={{ background: cor(i), animationDuration: `${isFinite(t) ? t * lento : 0}s` }} />
-          </span>
-          <span className="m">{isFinite(t) ? `${num(t * 1000)} ms` : '—'}</span>
-        </div>
-      ))}
+      {tempos.map(({ p, i, t, pts }) => {
+        const x = Math.min(1, posicaoEm(pts, relogio / lento).x / D)
+        return (
+          <div key={p.id} className={`raia${x >= 1 ? ' chegou' : ''}`}>
+            <span className="raia-nome">{p.nome}</span>
+            <span className="raia-pista" style={{ color: cor(i) }}>
+              <b style={{ width: `${x * 100}%` }} />
+              <i style={{ left: `calc(${x} * (100% - 12px))` }} />
+            </span>
+            <span className="m">{isFinite(t) ? `${num(t * 1000)} ms` : '—'}</span>
+          </div>
+        )
+      })}
       <figcaption className="mono">
         <span>{tr('Linha reta, sem gravidade no tempo.', 'Straight line, gravity ignored for timing.')}</span>
-        <button className="btn-icone" type="button" onClick={() => setRodada((r) => r + 1)} aria-label={tr('Correr de novo', 'Run again')}>
+        <button className="btn-icone" type="button" onClick={denovo} aria-label={tr('Correr de novo', 'Run again')}>
           <IconeRecomecar size={18} />
         </button>
       </figcaption>
@@ -252,7 +279,7 @@ export function Fisica({ e }: { e: Estado }) {
     const id = 'p' + Date.now().toString(36)
     setF({ ...f, projeteis: [...f.projeteis, { id, nome: tr('Novo projétil', 'New projectile'), grupo: 'referencia', massaG: 50, velocidade: 50, diametroMm: 30, cd: 0.47 }] })
   }
-  const naCorrida = f.projeteis.map((p, i) => ({ p, i })).filter(({ p }) => f.trajetoria.includes(p.id))
+  const naCorrida = useMemo(() => f.projeteis.map((p, i) => ({ p, i })).filter(({ p }) => f.trajetoria.includes(p.id)), [f])
 
   return (
     <>
@@ -327,10 +354,14 @@ export function Fisica({ e }: { e: Estado }) {
                       />
                     </td>
                     <td>
-                      <input className="nome" aria-label={tr('Nome', 'Name')} defaultValue={p.nome} onBlur={(ev) => ev.target.value.trim() && mudar(p.id, 'nome', ev.target.value.trim().slice(0, 60))} />
+                      <input className="nome" aria-label={tr('Nome', 'Name')} key={p.nome} defaultValue={p.nome} onBlur={(ev) => {
+                        const nome = ev.target.value.trim().slice(0, 60)
+                        if (nome) mudar(p.id, 'nome', nome)
+                        else ev.target.value = p.nome
+                      }} />
                     </td>
                     <td><Numero valor={p.massaG} onChange={(v) => mudar(p.id, 'massaG', v)} min={0.1} max={100000} passo={0.1} rotulo={tr('Massa em gramas', 'Mass in grams')} /></td>
-                    <td><Numero valor={p.velocidade} onChange={(v) => mudar(p.id, 'velocidade', v)} min={0.1} max={5000} rotulo={tr('Velocidade em m/s', 'Speed in m/s')} /></td>
+                    <td><Numero valor={p.velocidade} onChange={(v) => mudar(p.id, 'velocidade', v)} min={0.1} max={5000} passo={0.1} rotulo={tr('Velocidade em m/s', 'Speed in m/s')} /></td>
                     <td><Numero valor={p.diametroMm} onChange={(v) => mudar(p.id, 'diametroMm', v)} min={0.5} max={1000} passo={0.1} rotulo={tr('Diâmetro em mm', 'Diameter in mm')} /></td>
                     <td><Numero valor={p.cd} onChange={(v) => mudar(p.id, 'cd', v)} min={0.01} max={5} passo={0.01} rotulo={tr('Coeficiente de arrasto', 'Drag coefficient')} /></td>
                     <td className="n">{num(energia(p))}</td>

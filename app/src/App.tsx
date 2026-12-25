@@ -8,6 +8,7 @@ import { Historia } from './paginas/Historia'
 import { Inicio } from './paginas/Inicio'
 import { useRota } from './rota'
 import { carregarChecklist, carregarEstado, carregarTema, salvarChecklist, salvarEstado, salvarTema, type Estado } from './store'
+import { itensChecklist } from './ui/Checklist'
 import { NOMES, Nav } from './ui/Nav'
 
 export default function App() {
@@ -16,6 +17,7 @@ export default function App() {
   const [feitos, setFeitos] = useState<string[]>(carregarChecklist)
   const [tema, setTema] = useState(carregarTema)
   const c = calc(e)
+  const itens = itensChecklist(e, c)
 
   useEffect(() => void salvarEstado(e), [e])
   useEffect(() => void salvarChecklist(feitos), [feitos])
@@ -37,11 +39,11 @@ export default function App() {
     <>
       <Nav rota={rota} alternarTema={alternarTema} />
       <main>
-        {rota === '' && <Inicio e={e} set={setE} feitos={feitos.length} totalItens={e.almas ? 10 : 9} />}
+        {rota === '' && <Inicio e={e} set={setE} feitos={itens.filter((i) => feitos.includes(i.id)).length} totalItens={itens.length} />}
         {rota === 'guia' && <Guia e={e} set={setE} c={c} feitos={feitos} setFeitos={setFeitos} ancora={ancora} />}
         {rota === 'historia' && <Historia />}
         {rota === 'fisica' && <Fisica e={e} />}
-        {rota === 'arremesso' && <Arremesso ancora={ancora} />}
+        {rota === 'arremesso' && <Arremesso key={ancora} ancora={ancora} />}
       </main>
       <footer className="rodape">
         <div>
