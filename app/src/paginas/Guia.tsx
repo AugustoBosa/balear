@@ -95,7 +95,7 @@ export function Guia({ e, set, c, feitos, setFeitos, ancora }: Props) {
   const item = itens.find((x) => x.id === atual.id)
   const feito = (id: string) => feitos.includes(id)
   const concluidos = itens.filter((x) => feito(x.id)).length
-  const nav = useRef<HTMLElement>(null)
+  const nav = useRef<HTMLDivElement>(null)
   useEffect(() => {
     // no celular as etapas são uma faixa horizontal: centraliza a atual
     const n = nav.current
@@ -123,30 +123,32 @@ export function Guia({ e, set, c, feitos, setFeitos, ancora }: Props) {
       </header>
 
       <div id={atual.id} className="conteudo wizard">
-        <nav ref={nav} className="wiz-nav" aria-label={tr('Etapas do guia', 'Guide steps')}>
+        <nav className="wiz-nav" aria-label={tr('Etapas do guia', 'Guide steps')}>
           <p className="mono wiz-progresso">
             {tr('{f} de {t} concluídas', '{f} of {t} done', { f: concluidos, t: itens.length })}
             <span className="meter">
               <i style={{ width: `${(concluidos / itens.length) * 100}%` }} />
             </span>
           </p>
-          {(Object.keys(FASES) as Fase[]).map((f) => (
-            <div key={f}>
-              <p className="mono wiz-fase">{FASES[f]}</p>
-              <ol>
-                {etapas.map((p, n) =>
-                  p.fase !== f ? null : (
-                    <li key={p.id}>
-                      <a href={link('guia', p.id)} aria-current={n === i ? 'step' : undefined} className={feito(p.id) ? 'feito' : undefined}>
-                        <span className="wiz-n mono">{feito(p.id) ? <IconeOk size={14} /> : n + 1}</span>
-                        {p.titulo}
-                      </a>
-                    </li>
-                  ),
-                )}
-              </ol>
-            </div>
-          ))}
+          <div ref={nav} className="wiz-fases">
+            {(Object.keys(FASES) as Fase[]).map((f) => (
+              <div key={f}>
+                <p className="mono wiz-fase">{FASES[f]}</p>
+                <ol>
+                  {etapas.map((p, n) =>
+                    p.fase !== f ? null : (
+                      <li key={p.id}>
+                        <a href={link('guia', p.id)} aria-current={n === i ? 'step' : undefined} className={feito(p.id) ? 'feito' : undefined}>
+                          <span className="wiz-n mono">{feito(p.id) ? <IconeOk size={14} /> : n + 1}</span>
+                          {p.titulo}
+                        </a>
+                      </li>
+                    ),
+                  )}
+                </ol>
+              </div>
+            ))}
+          </div>
         </nav>
 
         <section className="wiz-etapa" aria-labelledby="wiz-titulo">

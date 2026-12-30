@@ -53,7 +53,7 @@ export function Trancas({ inicial = '4' }: { inicial?: TipoTranca }) {
 
   return (
     <>
-      <div className="seg" role="group" aria-label={tr('Escolher trança', 'Choose braid')} style={{ marginBottom: 14 }}>
+      <div className="seg abas" role="group" aria-label={tr('Escolher trança', 'Choose braid')} style={{ marginBottom: 14 }}>
         {tipos.map((t) => (
           <button key={t} type="button" aria-pressed={t === tipo} onClick={() => (setTipo(t), setQtd(4))}>
             {rotuloTipo[t]}

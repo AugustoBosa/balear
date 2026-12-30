@@ -22,7 +22,7 @@ export function Historia() {
       </header>
 
       <div className="conteudo">
-        <div className="seg filtro" role="group" aria-label={tr('Filtrar por região', 'Filter by region')}>
+        <div className="seg filtro abas" role="group" aria-label={tr('Filtrar por região', 'Filter by region')}>
           <button type="button" aria-pressed={regiao === 'todas'} onClick={() => setRegiao('todas')}>
             {tr('Todas as regiões', 'All regions')}
           </button>

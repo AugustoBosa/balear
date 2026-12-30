@@ -119,7 +119,7 @@ export function ListaCorte({ e, c }: { e: Estado; c: Calculo }) {
   return (
     <>
       <div className="tablewrap">
-        <table>
+        <table className="corte">
           <thead>
             <tr>
               <th>{tr('O que cortar', 'What to cut')}</th>

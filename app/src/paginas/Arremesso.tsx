@@ -69,7 +69,7 @@ export function Arremesso({ ancora }: { ancora?: string }) {
       </header>
 
       <div className="conteudo">
-        <div className="seg filtro" role="group" aria-label={tr('Escolher mecânica', 'Choose technique')}>
+        <div className="seg filtro abas" role="group" aria-label={tr('Escolher mecânica', 'Choose technique')}>
           {MECANICAS.map((mm) => (
             <button key={mm.id} type="button" aria-pressed={id === mm.id} onClick={() => escolher(mm.id)}>
               {TEXTOS[mm.id].nome} <span className="mono muted">· {EPOCAS[TEXTOS[mm.id].epoca]}</span>
